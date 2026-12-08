@@ -1,0 +1,9 @@
+﻿group,item,material,material_ar,palm_part,qty,volume_m3,mass_kg,size_mm,note
+10 Frame,"Front leg / arm rail (continuous, laminated)",M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),2,0.0025,1.4,684 x 403 x 72,
+10 Frame,Rear leg / back upright (laminated),M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),2,0.0018,1.0,650 x 184 x 64,
+20 Backrest,Back lower rail (bent-laminated),M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0006,0.3,561 x 165 x 35,
+20 Backrest,Back upper rail (bent-laminated),M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0008,0.4,561 x 165 x 45,
+20 Backrest,"Backrest panel, woven khoos (palm leaflet) webbing",M_PalmFrond_Woven,خوص سعف النخيل المنسوج,Frond (Saaf/Khoos),1,0.0006,0.1,535 x 150 x 144,
+30 Seat,Seat frame rail,M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),4,0.0027,1.5,500 x 45 x 35,
+30 Seat,"Seat panel, woven khoos over lif-fibre pad",M_PalmFrond_Woven,خوص سعف النخيل المنسوج,Frond (Saaf/Khoos),1,0.0054,1.4,472 x 383 x 46,
+60 Hardware,Floor glide (felt / polymer pad),M_Steel_Bronze,حديد مجلفن مطلي برونزي (مادة مساندة),Supporting,4,0.0,0.1,32 x 32 x 6,

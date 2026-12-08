@@ -1,0 +1,14 @@
+{
+  "name": "مدار الأثر | Madar Al-Athar",
+  "short_name": "مدار الأثر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#3D4A26",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

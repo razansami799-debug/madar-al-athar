@@ -1,0 +1,25 @@
+{
+ "base": "r01-woven-palm-chair",
+ "glb": "r01-woven-palm-chair.glb",
+ "glb_bytes": 542548,
+ "usdz": "r01-woven-palm-chair.usdz",
+ "usdz_bytes": 482936,
+ "dims_m": [
+  0.615,
+  0.596,
+  0.792
+ ],
+ "bbox_min": [
+  -0.308,
+  -0.279,
+  -0.005
+ ],
+ "bbox_max": [
+  0.308,
+  0.317,
+  0.792
+ ],
+ "triangles": 7696,
+ "objects": 16,
+ "removed_below_ground": 0
+}

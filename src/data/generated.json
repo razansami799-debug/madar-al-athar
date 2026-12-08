@@ -1,0 +1,1933 @@
+{
+ "meta": {
+  "yield_finished_over_raw": {
+   "frond": 0.75,
+   "jareed": 0.7,
+   "trunk": 0.45,
+   "lif": 0.8,
+   "composite": 0.4705882352941177
+  },
+  "residue_per_palm_kg": 20
+ },
+ "products": {
+  "D01": {
+   "code": "D01",
+   "slug": "d01-palm-shade-pavilion",
+   "folder": "D01_Palm_Shade_Pavilion",
+   "reconstruction": false,
+   "model": "/models/d01-palm-shade-pavilion.glb",
+   "usdz": "/models/d01-palm-shade-pavilion.usdz",
+   "dims_m": [
+    7.0,
+    7.0,
+    3.67
+   ],
+   "triangles": 94528,
+   "glb_bytes": 4596556,
+   "palm_mass_kg": {
+    "jareed": 72.0,
+    "lif": 116.8,
+    "trunk": 543.9,
+    "frond": 458.1,
+    "composite": 41.8
+   },
+   "raw_residue_kg": {
+    "jareed": 102.9,
+    "lif": 146.0,
+    "trunk": 1208.7,
+    "frond": 610.8,
+    "composite": 88.8
+   },
+   "supporting_mass_kg": 18487.6,
+   "bom": [
+    {
+     "group": "10 Foundation",
+     "item": "Limestone pavers 600x300x30",
+     "material": "M_Limestone_Paver",
+     "material_ar": "بلاط حجر جيري محلي",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 3322.7,
+     "size_mm": "6940 x 6940 x 30"
+    },
+    {
+     "group": "10 Foundation",
+     "item": "Pad footing 700x700x500 (precast / cast in situ)",
+     "material": "M_Concrete_Footing",
+     "material_ar": "قاعدة خرسانية مسبقة الصب",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 2349.9,
+     "size_mm": "700 x 700 x 500"
+    },
+    {
+     "group": "10 Foundation",
+     "item": "Platform plinth (lime-plaster finish on RC slab)",
+     "material": "M_Hijazi_LimePlaster",
+     "material_ar": "لياسة جيرية بيضاء دافئة",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 10578.3,
+     "size_mm": "7000 x 7000 x 120"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Column pedestal, lime plaster on blockwork",
+     "material": "M_Hijazi_LimePlaster",
+     "material_ar": "لياسة جيرية بيضاء دافئة",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 856.9,
+     "size_mm": "520 x 520 x 460"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Jareed rod capital collar (18 rods, 26 mm)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 72,
+     "mass_kg": 3.6,
+     "size_mm": "370 x 365 x 200"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Lif rope lashing 10 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 8,
+     "mass_kg": 2.3,
+     "size_mm": "390 x 380 x 54"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Palm-trunk cladding sleeve (2 split halves, cored) - non-structural",
+     "material": "M_PalmTrunk_Stripped",
+     "material_ar": "جذع نخيل مقشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 4,
+     "mass_kg": 168.8,
+     "size_mm": "2080 x 323 x 320"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Steel SHS 120x120x6 column core (galvanised)",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 231.6,
+     "size_mm": "2700 x 120 x 120"
+    },
+    {
+     "group": "20 Structure",
+     "item": "Steel cap plate 400x400x20",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 100.2,
+     "size_mm": "400 x 400 x 20"
+    },
+    {
+     "group": "30 Roof frame",
+     "item": "Glulam joist 90x240 L=6.0 m",
+     "material": "M_Glulam_Timber",
+     "material_ar": "خشب مُصفّح (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 5,
+     "mass_kg": 310.6,
+     "size_mm": "6000 x 240 x 90"
+    },
+    {
+     "group": "30 Roof frame",
+     "item": "Glulam primary beam 140x360 L=6.0 m",
+     "material": "M_Glulam_Timber",
+     "material_ar": "خشب مُصفّح (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 290.0,
+     "size_mm": "6000 x 360 x 140"
+    },
+    {
+     "group": "40 Roof cassettes",
+     "item": "Cassette frame, Al/steel 40x50 angle, powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 64,
+     "mass_kg": 300.8,
+     "size_mm": "1490 x 1490 x 50"
+    },
+    {
+     "group": "40 Roof cassettes",
+     "item": "Frond leaflet underlay (areesh), borate + FR treated",
+     "material": "M_PalmFrond_Leaflets",
+     "material_ar": "وريقات السعف المتراكبة",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 16,
+     "mass_kg": 216.5,
+     "size_mm": "1410 x 1410 x 35"
+    },
+    {
+     "group": "40 Roof cassettes",
+     "item": "Spacer post 60x60 (ventilation step)",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 32,
+     "mass_kg": 27.1,
+     "size_mm": "150 x 60 x 60"
+    },
+    {
+     "group": "40 Roof cassettes",
+     "item": "Woven khoos frond mat 25 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 16,
+     "mass_kg": 241.6,
+     "size_mm": "1470 x 1470 x 25"
+    },
+    {
+     "group": "50 Jareed lattice",
+     "item": "Jareed lattice strip 22x10 (diagonal roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 448,
+     "mass_kg": 30.1,
+     "size_mm": "1435 x 565 x 38"
+    },
+    {
+     "group": "50 Jareed lattice",
+     "item": "Valance frame 30x30 steel",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 16,
+     "mass_kg": 118.6,
+     "size_mm": "1490 x 620 x 30"
+    },
+    {
+     "group": "60 Fixings",
+     "item": "Stainless M20 bolt cap",
+     "material": "M_Stainless_Steel",
+     "material_ar": "ستانلس ستيل (مثبتات)",
+     "palm_part": "Supporting",
+     "qty": 16,
+     "mass_kg": 0.9,
+     "size_mm": "24 x 21 x 20"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Back cushion, canvas cover, lif-fibre filling",
+     "material": "M_Fabric_Olive",
+     "material_ar": "وسادة قماش زيتوني بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 6,
+     "mass_kg": 18.8,
+     "size_mm": "650 x 400 x 140"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Back cushion, canvas cover, lif-fibre filling",
+     "material": "M_Fabric_OffWhite",
+     "material_ar": "وسادة قماش أبيض دافئ بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 5,
+     "mass_kg": 15.6,
+     "size_mm": "650 x 400 x 140"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Back top rail, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 15.3,
+     "size_mm": "4300 x 70 x 50"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Jareed rod seat deck (28 mm rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 34,
+     "mass_kg": 38.3,
+     "size_mm": "4260 x 498 x 28"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Lif-cord woven back panel",
+     "material": "M_PalmFibre_LifWebbing",
+     "material_ar": "نسيج الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 40.7,
+     "size_mm": "4200 x 420 x 30"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Palm-trunk timber block 340x560x350 (kiln dried, sealed)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 8,
+     "mass_kg": 297.9,
+     "size_mm": "560 x 350 x 340"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Pouf body, woven lif cord on jareed hoops",
+     "material": "M_PalmFibre_LifWebbing",
+     "material_ar": "نسيج الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 6.8,
+     "size_mm": "480 x 480 x 300"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Pouf cushion",
+     "material": "M_Fabric_OffWhite",
+     "material_ar": "وسادة قماش أبيض دافئ بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 1.4,
+     "size_mm": "470 x 470 x 90"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Pouf cushion",
+     "material": "M_Fabric_Olive",
+     "material_ar": "وسادة قماش زيتوني بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 1.4,
+     "size_mm": "470 x 470 x 90"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Seat cushion, canvas cover, lif-fibre + latex core",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 11,
+     "mass_kg": 29.8,
+     "size_mm": "690 x 500 x 90"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Seat rail, palm-trunk timber 60x70",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 4,
+     "mass_kg": 36.8,
+     "size_mm": "4300 x 70 x 60"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Table leg slab, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 25.1,
+     "size_mm": "520 x 360 x 120"
+    },
+    {
+     "group": "60 Seating",
+     "item": "Table top, date-seed bio-composite 40 mm",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 41.8,
+     "size_mm": "1200 x 700 x 40"
+    }
+   ],
+   "title_en": "Palm Shade Pavilion",
+   "title_ar": "المظلة السياحية",
+   "concept_en": "A 6 x 6 m shade pavilion for farm-stays and heritage trails. Sixteen replaceable frond cassettes sit at two levels in a checkerboard: the 150 mm steps let hot air escape while keeping full shade. A diagonal jareed valance reinterprets the Hijazi roshan without copying it. Columns are steel cores wrapped in split palm-trunk sleeves on lime-plaster pedestals; an L-bench and table complete the majlis.",
+   "concept_ar": "مظلة بمساحة 6×6 م للمزارع السياحية والمسارات التراثية، سقفها من 16 وحدة سعف قابلة للاستبدال بمستويين متناوبين للتهوية الطبيعية، مع شريط زخرفي من الجريد مستوحى من الروشان الحجازي، وأعمدة حديدية مكسوة بجذوع النخيل، وجلسة مدمجة على شكل حرف L.",
+   "structure_en": "Primary structure: 4 galvanised SHS 120x120x6 columns on 700x700x500 pad footings, glulam 140x360 beams and 90x240 joists, bolted connections. Palm materials are cladding/infill only. Design wind load and uplift on cassettes to be verified (cassettes are mechanically clipped).",
+   "assembly_en": [
+    "Set out and cast 4 pad footings with anchor bolts; build plinth slab, lay limestone pavers.",
+    "Erect steel column cores, plumb and grout base plates.",
+    "Build lime-plaster pedestals; fit split palm-trunk sleeves around cores (2 halves, stainless screws).",
+    "Fix cap plates; lift and bolt glulam primary beams (M20), then joists at 1.5 m centres.",
+    "Clip 8 low cassettes onto joists; fix spacer posts and clip 8 raised cassettes.",
+    "Hang 16 valance lattice panels on perimeter brackets.",
+    "Install jareed capital collars and lif lashings (decorative).",
+    "Place bench trunk blocks, rails, jareed rod decks, back panels; add cushions, table and poufs."
+   ],
+   "manufacturing_en": [
+    "Cassettes are identical 1.5 m modules - weave mats in local workshops, frame in batches.",
+    "All palm parts are borate treated, dried and fire-retardant finished before assembly.",
+    "Replace woven mats every 3-5 years; jareed lattice every 6-8 years; frames are permanent.",
+    "Design for disassembly: no adhesives between palm parts and steel; all bolted/clipped."
+   ],
+   "files": [
+    {
+     "kind": "pdf",
+     "label": "Technical drawings PDF (A3)",
+     "path": "/files/D01/D01_Palm_Shade_Pavilion_Technical_Drawings.pdf",
+     "bytes": 8878429
+    },
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/D01/D01_Palm_Shade_Pavilion_BOM.csv",
+     "bytes": 5213
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/d01-palm-shade-pavilion.glb",
+     "bytes": 4596556
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/d01-palm-shade-pavilion.usdz",
+     "bytes": 3003160
+    }
+   ],
+   "images": {
+    "hero": "/img/products/d01-palm-shade-pavilion-hero.jpg",
+    "closeup": "/img/products/d01-palm-shade-pavilion-closeup.jpg",
+    "context": "/img/products/d01-palm-shade-pavilion-context.jpg",
+    "exploded": "/img/products/d01-palm-shade-pavilion-exploded.jpg",
+    "board": "/img/products/d01-palm-shade-pavilion-board.jpg",
+    "cutout": "/img/products/d01-palm-shade-pavilion-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/D01/D01_front.webp",
+    "/img/drawings/D01/D01_iso.webp",
+    "/img/drawings/D01/D01_side.webp",
+    "/img/drawings/D01/D01_top.webp"
+   ]
+  },
+  "D02": {
+   "code": "D02",
+   "slug": "d02-palm-outdoor-furniture",
+   "folder": "D02_Palm_Outdoor_Furniture",
+   "reconstruction": false,
+   "model": "/models/d02-palm-outdoor-furniture.glb",
+   "usdz": "/models/d02-palm-outdoor-furniture.usdz",
+   "dims_m": [
+    3.452,
+    3.231,
+    0.85
+   ],
+   "triangles": 21348,
+   "glb_bytes": 2620112,
+   "palm_mass_kg": {
+    "lif": 51.0,
+    "trunk": 223.1,
+    "jareed": 8.3,
+    "composite": 20.7,
+    "frond": 8.8
+   },
+   "raw_residue_kg": {
+    "lif": 63.8,
+    "trunk": 495.8,
+    "jareed": 11.9,
+    "composite": 44.0,
+    "frond": 11.7
+   },
+   "supporting_mass_kg": 376.5,
+   "bom": [
+    {
+     "group": "10 Lounge chair",
+     "item": "Back cushion, canvas + lif-fibre filling",
+     "material": "M_Fabric_Olive",
+     "material_ar": "وسادة قماش زيتوني بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 2,
+     "mass_kg": 4.9,
+     "size_mm": "550 x 400 x 130"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Back top rail, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 1.6,
+     "size_mm": "660 x 50 x 45"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Jareed rod 21 mm side infill",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 52,
+     "mass_kg": 4.5,
+     "size_mm": "591 x 535 x 21"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Lif rope lashing 8 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 4,
+     "mass_kg": 0.1,
+     "size_mm": "88 x 86 x 42"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Lif-cord woven back panel",
+     "material": "M_PalmFibre_LifWebbing",
+     "material_ar": "نسيج الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 5.8,
+     "size_mm": "610 x 450 x 25"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Lif-cord woven seat panel",
+     "material": "M_PalmFibre_LifWebbing",
+     "material_ar": "نسيج الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 6.5,
+     "size_mm": "610 x 580 x 22"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Seat cross rail, palm-trunk timber 45x60",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 4,
+     "mass_kg": 3.7,
+     "size_mm": "620 x 60 x 45"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Seat cushion 110 mm, canvas + lif-fibre/latex core",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 2,
+     "mass_kg": 6.8,
+     "size_mm": "600 x 590 x 110"
+    },
+    {
+     "group": "10 Lounge chair",
+     "item": "Side frame, palm-trunk timber (legs, runner, rail, armrest)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 20,
+     "mass_kg": 18.4,
+     "size_mm": "760 x 617 x 85"
+    },
+    {
+     "group": "20 Long bench",
+     "item": "Jareed rod stretcher bundle (3 x 32 mm)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 3,
+     "mass_kg": 1.5,
+     "size_mm": "1300 x 68 x 60"
+    },
+    {
+     "group": "20 Long bench",
+     "item": "Leg slab, laminated palm-trunk timber 110x400x410",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 20.1,
+     "size_mm": "410 x 400 x 110"
+    },
+    {
+     "group": "20 Long bench",
+     "item": "Lif rope lashing 8 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 3,
+     "mass_kg": 0.1,
+     "size_mm": "92 x 90 x 57"
+    },
+    {
+     "group": "20 Long bench",
+     "item": "Seat pad 50 mm, canvas + lif-fibre core",
+     "material": "M_Fabric_OffWhite",
+     "material_ar": "وسادة قماش أبيض دافئ بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 1.8,
+     "size_mm": "1100 x 380 x 50"
+    },
+    {
+     "group": "20 Long bench",
+     "item": "Seat slat, palm-trunk timber 72x35 L=1800",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 5,
+     "mass_kg": 12.5,
+     "size_mm": "1800 x 412 x 35"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Jareed rod 25 mm drum (34 rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 34,
+     "mass_kg": 2.3,
+     "size_mm": "595 x 593 x 290"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Lif rope band 10 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 1,
+     "mass_kg": 0.3,
+     "size_mm": "616 x 601 x 44"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Lif rope edge wrap 13 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 0.4,
+     "size_mm": "869 x 869 x 13"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Lower disc, palm-trunk timber dia 620",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 6.7,
+     "size_mm": "620 x 620 x 40"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Table top dia 840 x 30, date-seed bio-composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 20.7,
+     "size_mm": "840 x 840 x 30"
+    },
+    {
+     "group": "30 Coffee table",
+     "item": "Upper disc, palm-trunk timber dia 620",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 6.7,
+     "size_mm": "620 x 620 x 40"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Arm frame, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 4,
+     "mass_kg": 6.7,
+     "size_mm": "850 x 445 x 100"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Back cushion, canvas + lif-fibre filling",
+     "material": "M_Fabric_Olive",
+     "material_ar": "وسادة قماش زيتوني بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 2,
+     "mass_kg": 8.8,
+     "size_mm": "720 x 420 x 170"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Back frame, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 6,
+     "mass_kg": 9.8,
+     "size_mm": "900 x 550 x 90"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Base box, palm-trunk timber boards on frame",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 136.9,
+     "size_mm": "900 x 850 x 160"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Recessed plinth, steel powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 376.5,
+     "size_mm": "800 x 750 x 40"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Scatter pillow, canvas",
+     "material": "M_Fabric_OffWhite",
+     "material_ar": "وسادة قماش أبيض دافئ بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 1.5,
+     "size_mm": "400 x 380 x 120"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Seat cushion 140 mm, canvas + lif-fibre/latex core",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 2,
+     "mass_kg": 14.0,
+     "size_mm": "780 x 730 x 140"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Woven khoos arm panel",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 2,
+     "mass_kg": 3.7,
+     "size_mm": "710 x 400 x 25"
+    },
+    {
+     "group": "40 Seating module",
+     "item": "Woven khoos back panel",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 2,
+     "mass_kg": 5.1,
+     "size_mm": "780 x 500 x 25"
+    }
+   ],
+   "title_en": "Palm Outdoor Furniture",
+   "title_ar": "مجموعة الأثاث السياحي",
+   "concept_en": "A four-piece outdoor majlis family: lounge chair, long bench, round jareed-drum coffee table and a modular seating unit (left / right / armless). The signature is the jareed-rod side frame - a refined version of the traditional palm-rib crate - paired with planed palm-trunk timber and woven lif. Cushions use a rubberised lif-fibre core in natural canvas.",
+   "concept_ar": "مجموعة جلسات خارجية من أربع قطع: كرسي استرخاء، مقعد طويل، طاولة دائرية من الجريد، ووحدة جلوس معيارية. تعتمد على إطارات جانبية من أعواد الجريد وخشب جذع النخيل ونسيج الليف، مع وسائد بحشوة ليف طبيعية.",
+   "structure_en": "Furniture frames in kiln-dried palm-trunk timber (density-graded >500 kg/m3) with mortise-tenon joints + stainless screws. Jareed rods are infill (non-load-bearing). Prototype to be tested to EN 581-2 / EN 16139-equivalent loads before production.",
+   "assembly_en": [
+    "Machine side-frame members; drill rod holes at 47 mm centres in seat rail and armrest.",
+    "Insert jareed rods, glue-free; close frame with tenon joints and stainless screws.",
+    "Join side frames with cross rails; staple lif webbing panels into rebates.",
+    "Table: fix 34 rods between trunk-timber discs; wrap lif band; screw composite top from below.",
+    "Module: assemble base box on plinth, add back/arm frames with woven khoos panels; place cushions.",
+    "Bench: bolt seat slats to leg slabs; lash jareed stretcher bundle with lif rope."
+   ],
+   "manufacturing_en": [
+    "Batch production in a small joinery: CNC-cut trunk timber parts from standard templates.",
+    "Jareed rods are graded by diameter (20-25 mm) and length; offcuts go to the screen system.",
+    "Covers are removable and washable; cores recyclable / compostable at end of life.",
+    "Store under cover in winter rains; re-oil timber annually."
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/D02/D02_Palm_Outdoor_Furniture_BOM.csv",
+     "bytes": 4590
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/d02-palm-outdoor-furniture.glb",
+     "bytes": 2620112
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/d02-palm-outdoor-furniture.usdz",
+     "bytes": 2092777
+    }
+   ],
+   "images": {
+    "hero": "/img/products/d02-palm-outdoor-furniture-hero.jpg",
+    "closeup": "/img/products/d02-palm-outdoor-furniture-closeup.jpg",
+    "context": "/img/products/d02-palm-outdoor-furniture-context.jpg",
+    "exploded": "/img/products/d02-palm-outdoor-furniture-exploded.jpg",
+    "cutout": "/img/products/d02-palm-outdoor-furniture-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/D02/D02_10_LOUNGE_CHAIR_A_front.webp",
+    "/img/drawings/D02/D02_10_LOUNGE_CHAIR_A_iso.webp",
+    "/img/drawings/D02/D02_10_LOUNGE_CHAIR_A_side.webp",
+    "/img/drawings/D02/D02_10_LOUNGE_CHAIR_A_top.webp",
+    "/img/drawings/D02/D02_20_LONG_BENCH_front.webp",
+    "/img/drawings/D02/D02_20_LONG_BENCH_iso.webp",
+    "/img/drawings/D02/D02_20_LONG_BENCH_side.webp",
+    "/img/drawings/D02/D02_20_LONG_BENCH_top.webp",
+    "/img/drawings/D02/D02_30_COFFEE_TABLE_front.webp",
+    "/img/drawings/D02/D02_30_COFFEE_TABLE_iso.webp",
+    "/img/drawings/D02/D02_30_COFFEE_TABLE_side.webp",
+    "/img/drawings/D02/D02_30_COFFEE_TABLE_top.webp",
+    "/img/drawings/D02/D02_40_SEATING_MODULE_L_front.webp",
+    "/img/drawings/D02/D02_40_SEATING_MODULE_L_iso.webp",
+    "/img/drawings/D02/D02_40_SEATING_MODULE_L_side.webp",
+    "/img/drawings/D02/D02_40_SEATING_MODULE_L_top.webp"
+   ]
+  },
+  "D03": {
+   "code": "D03",
+   "slug": "d03-palm-eco-rest-stop",
+   "folder": "D03_Palm_Eco_Rest_Stop",
+   "reconstruction": false,
+   "model": "/models/d03-palm-eco-rest-stop.glb",
+   "usdz": "/models/d03-palm-eco-rest-stop.usdz",
+   "dims_m": [
+    3.28,
+    2.807,
+    2.939
+   ],
+   "triangles": 26336,
+   "glb_bytes": 3297364,
+   "palm_mass_kg": {
+    "composite": 344.8,
+    "trunk": 161.5,
+    "frond": 123.8,
+    "jareed": 36.3,
+    "lif": 9.3
+   },
+   "raw_residue_kg": {
+    "composite": 732.7,
+    "trunk": 358.9,
+    "frond": 165.1,
+    "jareed": 51.9,
+    "lif": 11.6
+   },
+   "supporting_mass_kg": 3259.1,
+   "bom": [
+    {
+     "group": "10 Base",
+     "item": "Deck board 140x25 L=3200, date-seed / palm-fibre composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 17,
+     "mass_kg": 237.2,
+     "size_mm": "3200 x 2590 x 25"
+    },
+    {
+     "group": "10 Base",
+     "item": "Deck joist, galvanised steel C 50x100",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 5,
+     "mass_kg": 509.1,
+     "size_mm": "2600 x 100 x 50"
+    },
+    {
+     "group": "10 Base",
+     "item": "Precast concrete skid 300x2600x120 (no excavation)",
+     "material": "M_Concrete_Footing",
+     "material_ar": "قاعدة خرسانية مسبقة الصب",
+     "palm_part": "Supporting",
+     "qty": 3,
+     "mass_kg": 671.4,
+     "size_mm": "2600 x 300 x 120"
+    },
+    {
+     "group": "20 Frame",
+     "item": "Base plate 200x200x12 + 4 M12 bolts",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 5,
+     "mass_kg": 18.8,
+     "size_mm": "200 x 200 x 12"
+    },
+    {
+     "group": "20 Frame",
+     "item": "Post cladding, palm-trunk timber 4 boards (non-structural)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 35.8,
+     "size_mm": "1900 x 130 x 130"
+    },
+    {
+     "group": "20 Frame",
+     "item": "Post, steel SHS 80x80x4, bolted base plate",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 5,
+     "mass_kg": 575.8,
+     "size_mm": "2440 x 80 x 80"
+    },
+    {
+     "group": "20 Frame",
+     "item": "Roof beam, steel RHS 80x160",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 642.5,
+     "size_mm": "3200 x 160 x 80"
+    },
+    {
+     "group": "30 Roof",
+     "item": "Cassette frame, steel 40x50 angle, powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 12,
+     "mass_kg": 356.0,
+     "size_mm": "2800 x 1080 x 50"
+    },
+    {
+     "group": "30 Roof",
+     "item": "Frond leaflet underlay (areesh), borate + FR treated",
+     "material": "M_PalmFrond_Leaflets",
+     "material_ar": "وريقات السعف المتراكبة",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 3,
+     "mass_kg": 51.4,
+     "size_mm": "2720 x 1000 x 35"
+    },
+    {
+     "group": "30 Roof",
+     "item": "Jareed lattice strip 22x10 (roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 56,
+     "mass_kg": 2.3,
+     "size_mm": "3145 x 285 x 38"
+    },
+    {
+     "group": "30 Roof",
+     "item": "Valance frame 30x30 steel",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 48.9,
+     "size_mm": "3200 x 340 x 30"
+    },
+    {
+     "group": "30 Roof",
+     "item": "Woven khoos frond mat 25 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 3,
+     "mass_kg": 57.3,
+     "size_mm": "2780 x 1060 x 25"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Jareed lattice strip 22x10 (roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 58,
+     "mass_kg": 9.1,
+     "size_mm": "2065 x 1875 x 38"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Jareed rod 24 mm (vertical infill)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 58,
+     "mass_kg": 11.9,
+     "size_mm": "1294 x 970 x 24"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Module frame 1349x1050, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 145.3,
+     "size_mm": "1350 x 1050 x 50"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Module frame 1349x1100, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 148.5,
+     "size_mm": "1350 x 1100 x 50"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Module frame 2139x1950, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 125.6,
+     "size_mm": "2140 x 1950 x 50"
+    },
+    {
+     "group": "40 Screens",
+     "item": "Woven khoos frond mat 22 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 2,
+     "mass_kg": 15.1,
+     "size_mm": "1280 x 1030 x 22"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Bag hook, stainless steel 14 mm",
+     "material": "M_Stainless_Steel",
+     "material_ar": "ستانلس ستيل (مثبتات)",
+     "palm_part": "Supporting",
+     "qty": 5,
+     "mass_kg": 0.6,
+     "size_mm": "104 x 14 x 14"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Hook rail, palm-trunk timber 60x80",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 3.3,
+     "size_mm": "1250 x 80 x 60"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Jareed rod seat deck (28 mm rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 17,
+     "mass_kg": 13.0,
+     "size_mm": "2660 x 398 x 28"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Luggage shelf 360x1250x30, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 16.8,
+     "size_mm": "1250 x 360 x 30"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Palm-trunk timber block 340x560x350 (kiln dried, sealed)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 3,
+     "mass_kg": 97.0,
+     "size_mm": "460 x 370 x 340"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Seat cushion, canvas cover, lif-fibre + latex core",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 4,
+     "mass_kg": 9.3,
+     "size_mm": "645 x 460 x 90"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Seat rail, palm-trunk timber 60x70",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 12.6,
+     "size_mm": "2700 x 70 x 60"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Shelf bracket, steel flat 30x30",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 5.0,
+     "size_mm": "358 x 30 x 30"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Shelf lip, palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 1.0,
+     "size_mm": "1250 x 60 x 25"
+    },
+    {
+     "group": "50 Seating & bags",
+     "item": "Under-bench bag shelf, date-seed composite 25 mm",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 2,
+     "mass_kg": 23.3,
+     "size_mm": "850 x 440 x 25"
+    },
+    {
+     "group": "60 Interpretation",
+     "item": "Interpretive panel 600x50x1800, date-seed composite, UV-printed both faces",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 67.5,
+     "size_mm": "1800 x 600 x 50"
+    },
+    {
+     "group": "60 Interpretation",
+     "item": "Totem base, palm-trunk timber block",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 11.8,
+     "size_mm": "660 x 200 x 160"
+    },
+    {
+     "group": "60 Interpretation",
+     "item": "Totem cap, steel powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 11.6,
+     "size_mm": "660 x 90 x 25"
+    }
+   ],
+   "title_en": "Palm Eco Rest Stop",
+   "title_ar": "وحدة الاستراحة السياحية",
+   "concept_en": "A 3.0 x 2.4 m rest stop for trails and farms that can be repeated anywhere: it sits on precast skids (no excavation), bolts together from a flat-pack kit and is fully demountable. It offers shade, a bench with bag cubbies, a luggage shelf and hook rail, partial privacy from woven-frond and roshan-lattice screens, and an interpretive totem that tells the palm-waste journey.",
+   "concept_ar": "وحدة استراحة 3.0×2.4 م قابلة للتكرار في المسارات والمزارع، تُركّب على قواعد خرسانية جاهزة دون حفر، وتوفر الظل والجلوس ومكاناً للحقائب وحواجز للخصوصية الجزئية، مع لوحة تعريفية تشرح رحلة تحويل مخلفات النخيل.",
+   "structure_en": "Steel SHS 80x80 posts + RHS 80x160 beams, bolted base plates on steel deck joists over 3 precast skids; add ground anchors or ballast for wind uplift per site assessment. Palm screens and cassettes are non-structural infill.",
+   "assembly_en": [
+    "Level site; place 3 precast skids; bolt deck joists; screw composite deck boards.",
+    "Bolt 5 posts with base plates; fix front and back roof beams.",
+    "Clip 3 sloping frond cassettes; hang roshan valance.",
+    "Slide back-screen modules (woven frond lower, jareed rod upper) and side lattice into post channels.",
+    "Install bench, under-bench bag shelves, luggage shelf, hook rail.",
+    "Erect interpretive totem; fit post cladding."
+   ],
+   "manufacturing_en": [
+    "Whole kit fits on one flatbed truck; max. part weight < 60 kg (2-person handling).",
+    "Shares cassette, screen module and bench components with D01 / D04.",
+    "Interpretive panel UV-printed on date-seed composite (replaceable / bilingual).",
+    "Typical install: 1 day, 3 workers, small crane not required."
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/D03/D03_Palm_Eco_Rest_Stop_BOM.csv",
+     "bytes": 5407
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/d03-palm-eco-rest-stop.glb",
+     "bytes": 3297364
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/d03-palm-eco-rest-stop.usdz",
+     "bytes": 1887780
+    }
+   ],
+   "images": {
+    "hero": "/img/products/d03-palm-eco-rest-stop-hero.jpg",
+    "closeup": "/img/products/d03-palm-eco-rest-stop-closeup.jpg",
+    "context": "/img/products/d03-palm-eco-rest-stop-context.jpg",
+    "exploded": "/img/products/d03-palm-eco-rest-stop-exploded.jpg",
+    "cutout": "/img/products/d03-palm-eco-rest-stop-cutout.webp"
+   },
+   "drawings": []
+  },
+  "D04": {
+   "code": "D04",
+   "slug": "d04-palm-screen-shade-system",
+   "folder": "D04_Palm_Screen_and_Shade_System",
+   "reconstruction": false,
+   "palm_mass_kg": {
+    "trunk": 183.5,
+    "jareed": 79.4,
+    "frond": 195.5,
+    "lif": 8.6
+   },
+   "raw_residue_kg": {
+    "trunk": 407.8,
+    "jareed": 113.4,
+    "frond": 260.7,
+    "lif": 10.7
+   },
+   "supporting_mass_kg": 7062.3,
+   "bom": [
+    {
+     "group": "10 Frame",
+     "item": "Base plate 280x280x15 on anchor bolts",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 73.7,
+     "size_mm": "280 x 280 x 15"
+    },
+    {
+     "group": "10 Frame",
+     "item": "Cross tie, steel RHS 80x100",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 602.0,
+     "size_mm": "2400 x 100 x 80"
+    },
+    {
+     "group": "10 Frame",
+     "item": "Edge beam, steel RHS 80x180",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 1694.3,
+     "size_mm": "7500 x 180 x 80"
+    },
+    {
+     "group": "10 Frame",
+     "item": "Post foot sleeve, palm-trunk timber (impact + touch)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 8,
+     "mass_kg": 78.6,
+     "size_mm": "900 x 140 x 140"
+    },
+    {
+     "group": "10 Frame",
+     "item": "Slotted post, steel SHS 100x100x5 (module channel both faces)",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 1579.4,
+     "size_mm": "2520 x 100 x 100"
+    },
+    {
+     "group": "20 Side screens",
+     "item": "Flattened jareed louvre blade 75x14",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 22,
+     "mass_kg": 12.0,
+     "size_mm": "2288 x 1000 x 70"
+    },
+    {
+     "group": "20 Side screens",
+     "item": "Jareed lattice strip 22x10 (roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 96,
+     "mass_kg": 10.9,
+     "size_mm": "2325 x 1005 x 38"
+    },
+    {
+     "group": "20 Side screens",
+     "item": "Jareed rod 24 mm (vertical infill)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 46,
+     "mass_kg": 22.6,
+     "size_mm": "2320 x 1024 x 24"
+    },
+    {
+     "group": "20 Side screens",
+     "item": "Module frame 1080x2400, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 24,
+     "mass_kg": 639.0,
+     "size_mm": "2400 x 1080 x 50"
+    },
+    {
+     "group": "20 Side screens",
+     "item": "Woven khoos frond mat 22 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 13.5,
+     "size_mm": "2330 x 1010 x 22"
+    },
+    {
+     "group": "30 Overhead modules",
+     "item": "Frond leaflet underlay (areesh), borate + FR treated",
+     "material": "M_PalmFrond_Leaflets",
+     "material_ar": "وريقات السعف المتراكبة",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 3,
+     "mass_kg": 49.1,
+     "size_mm": "2320 x 1120 x 35"
+    },
+    {
+     "group": "30 Overhead modules",
+     "item": "Overhead module frame 1200x2400, steel 40x60",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 24,
+     "mass_kg": 792.1,
+     "size_mm": "2400 x 1200 x 60"
+    },
+    {
+     "group": "30 Overhead modules",
+     "item": "Woven khoos frond mat 25 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 3,
+     "mass_kg": 54.0,
+     "size_mm": "2370 x 1170 x 25"
+    },
+    {
+     "group": "30 Overhead modules",
+     "item": "Woven-frond louvre blade 160x2300 on jareed core",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 27,
+     "mass_kg": 51.3,
+     "size_mm": "2300 x 1115 x 111"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Jareed lattice strip 22x10 (roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 44,
+     "mass_kg": 5.1,
+     "size_mm": "1925 x 1125 x 38"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Jareed rod 24 mm (vertical infill)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 25,
+     "mass_kg": 10.2,
+     "size_mm": "1920 x 1144 x 24"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Jareed rod seat deck (28 mm rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 17,
+     "mass_kg": 12.5,
+     "size_mm": "2560 x 378 x 28"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Module frame 1200x2000, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 12,
+     "mass_kg": 293.2,
+     "size_mm": "2000 x 1200 x 50"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Palm-trunk timber block 340x560x350 (kiln dried, sealed)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 3,
+     "mass_kg": 92.8,
+     "size_mm": "440 x 370 x 340"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Seat cushion, canvas cover, lif-fibre + latex core",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 3,
+     "mass_kg": 8.6,
+     "size_mm": "833 x 440 x 90"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Seat rail, palm-trunk timber 60x70",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 12.1,
+     "size_mm": "2600 x 70 x 60"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Weighted base foot 1250x550 steel + ballast",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 3,
+     "mass_kg": 970.6,
+     "size_mm": "1250 x 550 x 60"
+    },
+    {
+     "group": "40 Privacy screens",
+     "item": "Woven khoos frond mat 22 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 12.5,
+     "size_mm": "1930 x 1130 x 22"
+    },
+    {
+     "group": "50 Facade cladding",
+     "item": "Jareed lattice strip 22x10 (roshan pattern)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 50,
+     "mass_kg": 6.1,
+     "size_mm": "2325 x 1125 x 38"
+    },
+    {
+     "group": "50 Facade cladding",
+     "item": "Module frame 1200x2400, steel 40x50 powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 8,
+     "mass_kg": 220.5,
+     "size_mm": "2400 x 1200 x 50"
+    },
+    {
+     "group": "50 Facade cladding",
+     "item": "Stand-off bracket rail 140 mm, steel",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 197.5,
+     "size_mm": "900 x 140 x 50"
+    },
+    {
+     "group": "50 Facade cladding",
+     "item": "Woven khoos frond mat 22 mm, UV + FR coated",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 15.1,
+     "size_mm": "2330 x 1130 x 22"
+    }
+   ],
+   "title_en": "Palm Screen and Shade System",
+   "title_ar": "نظام التظليل والحواجز المعمارية",
+   "concept_en": "One modular kit, four uses: walkway shading, side screens, free-standing privacy screens and facade cladding. Every infill is a replaceable 1200 x 2400 cassette that slides into slotted posts or hangs on stand-off rails: A vertical jareed rods, B woven frond mat, C roshan jareed lattice, D jareed louvres; overhead L woven-frond louvres and M woven mat.",
+   "concept_ar": "نظام معياري واحد بأربعة استخدامات: تظليل الممرات، الحواجز الجانبية، حواجز الخصوصية للجلسات، وكسوة الواجهات. كل وحدة 1200×2400 مم قابلة للفك والتركيب والاستبدال بأربعة أنماط حشو من الجريد والسعف.",
+   "structure_en": "Walkway: steel SHS 100x100 slotted posts at 2.4 m, RHS 80x180 edge beams, cross ties; anchor-bolted base plates. Free-standing screens on ballasted feet (check overturning for site wind). Facade modules on stand-off rails into masonry with chemical anchors.",
+   "assembly_en": [
+    "Set anchor bolts; erect posts; bolt edge beams and cross ties.",
+    "Lower overhead modules onto beams; secure with 4 stainless clips each.",
+    "Slide side-screen cassettes into post channels; lock with top clips.",
+    "Free-standing: bolt module frames to ballast feet; place bench.",
+    "Facade: fix stand-off rails; hang modules; secure anti-lift screws."
+   ],
+   "manufacturing_en": [
+    "Single frame size (1200 x 2400) = one jig, one welding fixture, interchangeable infill.",
+    "Infill cassettes produced by craft workshops; frames by a local steel fabricator.",
+    "Damaged cassette replaced in minutes without tools beyond a hex key.",
+    "Jareed offcuts from other products feed the louvre and lattice types."
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/D04/D04_Palm_Screen_and_Shade_System_BOM.csv",
+     "bytes": 4701
+    }
+   ],
+   "images": {},
+   "drawings": []
+  },
+  "D05": {
+   "code": "D05",
+   "slug": "d05-palm-urban-elements",
+   "folder": "D05_Palm_Waste_Urban_Elements",
+   "reconstruction": false,
+   "title_en": "Palm Waste Urban Elements",
+   "title_ar": "العناصر الحضرية والسياحية",
+   "concept_en": "A family of street furniture for tourist plazas, trails and farm entrances: square and round planters, a backless bench, a dual-stream waste bin, a bilingual wayfinding totem, a jareed-cage LED bollard and a lantern post. Shared details - jareed rods, lif bands, date-seed composite caps, bronze steel - make the set read as one identity.",
+   "concept_ar": "مجموعة عناصر حضرية للساحات والمسارات السياحية: أحواض زراعة مربعة ودائرية، مقعد، سلة نفايات بفرز مزدوج، لوحة إرشادية ثنائية اللغة، وحدات إنارة من أقفاص الجريد، وعمود فانوس. تجمعها تفاصيل موحدة من الجريد والليف ومركبات نوى التمر.",
+   "structure_en": "Planters and bin use galvanised inner liners (palm parts never in soil/waste contact). Bench legs in cast date-seed composite require load and weathering tests; fallback: steel-cored legs. Lighting: IP65 LED, 24 V, by licensed electrician.",
+   "assembly_en": [
+    "Planters: fix liner to plinth; screw cladding slats / insert jareed rods; fit cap; add drainage layer.",
+    "Bench: anchor cast legs; bolt steel sub-frame; screw trunk-timber slats from below.",
+    "Bin: bolt inner body to plinth; fit jareed casing panels and bands; hinge lid.",
+    "Totem: anchor base block; slot printed composite board; fix crown and cap.",
+    "Bollard / lantern: pull cable; fix base; install LED; assemble jareed cage / lantern ribs."
+   ],
+   "manufacturing_en": [
+    "Composite caps, plinths and legs share 3 moulds across the family.",
+    "Jareed casing panels are made flat then wrapped - same jig for bin and planters.",
+    "Graphic boards are replaceable for seasonal or multilingual content.",
+    "All elements anchor with the same M12 chemical-anchor detail."
+   ],
+   "files": [],
+   "images": {},
+   "drawings": []
+  },
+  "R01": {
+   "code": "R01",
+   "slug": "r01-woven-palm-chair",
+   "folder": "R01_Woven_Palm_Chair",
+   "reconstruction": true,
+   "model": "/models/r01-woven-palm-chair.glb",
+   "usdz": "/models/r01-woven-palm-chair.usdz",
+   "dims_m": [
+    0.615,
+    0.596,
+    0.792
+   ],
+   "triangles": 7696,
+   "glb_bytes": 542548,
+   "palm_mass_kg": {
+    "trunk": 4.6,
+    "frond": 1.5
+   },
+   "raw_residue_kg": {
+    "trunk": 10.2,
+    "frond": 2.0
+   },
+   "supporting_mass_kg": 0.1,
+   "bom": [
+    {
+     "group": "10 Frame",
+     "item": "Front leg / arm rail (continuous, laminated)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 1.4,
+     "size_mm": "684 x 403 x 72"
+    },
+    {
+     "group": "10 Frame",
+     "item": "Rear leg / back upright (laminated)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 2,
+     "mass_kg": 1.0,
+     "size_mm": "650 x 184 x 64"
+    },
+    {
+     "group": "20 Backrest",
+     "item": "Back lower rail (bent-laminated)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 0.3,
+     "size_mm": "561 x 165 x 35"
+    },
+    {
+     "group": "20 Backrest",
+     "item": "Back upper rail (bent-laminated)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 0.4,
+     "size_mm": "561 x 165 x 45"
+    },
+    {
+     "group": "20 Backrest",
+     "item": "Backrest panel, woven khoos (palm leaflet) webbing",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 0.1,
+     "size_mm": "535 x 150 x 144"
+    },
+    {
+     "group": "30 Seat",
+     "item": "Seat frame rail",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 4,
+     "mass_kg": 1.5,
+     "size_mm": "500 x 45 x 35"
+    },
+    {
+     "group": "30 Seat",
+     "item": "Seat panel, woven khoos over lif-fibre pad",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 1.4,
+     "size_mm": "472 x 383 x 46"
+    },
+    {
+     "group": "60 Hardware",
+     "item": "Floor glide (felt / polymer pad)",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 0.1,
+     "size_mm": "32 x 32 x 6"
+    }
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/R01/R01_Woven_Palm_Chair_BOM.csv",
+     "bytes": 1318
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/r01-woven-palm-chair.glb",
+     "bytes": 542548
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/r01-woven-palm-chair.usdz",
+     "bytes": 482936
+    },
+    {
+     "kind": "pdf",
+     "label": "Client reference specification (uploaded)",
+     "path": "/files/R01/Client_Reference_Woven_Wood_Chair_Specification.pdf",
+     "bytes": 1063065
+    }
+   ],
+   "images": {
+    "cutout": "/img/products/r01-woven-palm-chair-cutout.webp",
+    "hero": "/img/products/r01-woven-palm-chair-hero.jpg"
+   },
+   "drawings": []
+  },
+  "R02": {
+   "code": "R02",
+   "slug": "r02-woven-palm-table",
+   "folder": "R02_Woven_Palm_Table",
+   "reconstruction": true,
+   "model": "/models/r02-woven-palm-table.glb",
+   "usdz": "/models/r02-woven-palm-table.usdz",
+   "dims_m": [
+    0.802,
+    0.802,
+    0.748
+   ],
+   "triangles": 14104,
+   "glb_bytes": 624296,
+   "palm_mass_kg": {
+    "trunk": 13.6,
+    "frond": 1.1
+   },
+   "raw_residue_kg": {
+    "trunk": 30.2,
+    "frond": 1.5
+   },
+   "supporting_mass_kg": 0.1,
+   "bom": [
+    {
+     "group": "10 Top",
+     "item": "Top perimeter ring, bent-laminated palm lumber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 1.6,
+     "size_mm": "802 x 802 x 40"
+    },
+    {
+     "group": "10 Top",
+     "item": "Under-top support ring",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 0.6,
+     "size_mm": "630 x 630 x 22"
+    },
+    {
+     "group": "10 Top",
+     "item": "Woven tabletop infill, khoos webbing (radial)",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 1.1,
+     "size_mm": "730 x 730 x 10"
+    },
+    {
+     "group": "20 Pedestal",
+     "item": "Central hub block (concealed steel connector)",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 1.3,
+     "size_mm": "200 x 124 x 124"
+    },
+    {
+     "group": "20 Pedestal",
+     "item": "Curved pedestal support, steam-bent / laminated",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 8,
+     "mass_kg": 4.7,
+     "size_mm": "694 x 266 x 133"
+    },
+    {
+     "group": "30 Base",
+     "item": "Circular base plate, laminated",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 5.4,
+     "size_mm": "600 x 600 x 35"
+    },
+    {
+     "group": "60 Hardware",
+     "item": "Floor glide (felt / polymer pad)",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 0.1,
+     "size_mm": "36 x 36 x 4"
+    }
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/R02/R02_Woven_Palm_Table_BOM.csv",
+     "bytes": 1180
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/r02-woven-palm-table.glb",
+     "bytes": 624296
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/r02-woven-palm-table.usdz",
+     "bytes": 569885
+    },
+    {
+     "kind": "pdf",
+     "label": "Client reference specification (uploaded)",
+     "path": "/files/R02/Client_Reference_Woven_Wood_Rattan_Table_Specification.pdf",
+     "bytes": 4019728
+    }
+   ],
+   "images": {
+    "cutout": "/img/products/r02-woven-palm-table-cutout.webp",
+    "hero": "/img/products/r02-woven-palm-table-hero.jpg"
+   },
+   "drawings": []
+  },
+  "R03": {
+   "code": "R03",
+   "slug": "r03-sculptural-seat-planter",
+   "folder": "R03_Sculptural_Seat_Planter",
+   "reconstruction": true,
+   "model": "/models/r03-sculptural-seat-planter.glb",
+   "usdz": "/models/r03-sculptural-seat-planter.usdz",
+   "dims_m": [
+    1.907,
+    0.757,
+    0.592
+   ],
+   "triangles": 9860,
+   "glb_bytes": 887816,
+   "palm_mass_kg": {
+    "composite": 72.2,
+    "frond": 5.8
+   },
+   "raw_residue_kg": {
+    "composite": 153.4,
+    "frond": 7.7
+   },
+   "supporting_mass_kg": 20.1,
+   "bom": [
+    {
+     "group": "10 Planter",
+     "item": "Planter base band, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 6.4,
+     "size_mm": "1080 x 723 x 40"
+    },
+    {
+     "group": "10 Planter",
+     "item": "Planter cladding, vertical palm-leaflet panels",
+     "material": "M_PalmFrond_Leaflets",
+     "material_ar": "وريقات السعف المتراكبة",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 5.8,
+     "size_mm": "1070 x 710 x 370"
+    },
+    {
+     "group": "10 Planter",
+     "item": "Planter top rim, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 8.2,
+     "size_mm": "1094 x 740 x 35"
+    },
+    {
+     "group": "20 Planting",
+     "item": "Palm offshoot planting (by others)",
+     "material": "M_PalmTree_Frond",
+     "material_ar": "سعف نخلة (سياق)",
+     "palm_part": "Supporting",
+     "qty": 72,
+     "mass_kg": 0.0,
+     "size_mm": "493 x 435 x 271"
+    },
+    {
+     "group": "20 Planting",
+     "item": "Planting soil (by others)",
+     "material": "M_Soil",
+     "material_ar": "تربة زراعية",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 0.0,
+     "size_mm": "967 x 632 x 20"
+    },
+    {
+     "group": "30 Support",
+     "item": "Central steel stem on footing (structural design by engineer)",
+     "material": "M_Steel_White",
+     "material_ar": "فولاذ مطلي حراريًا أبيض",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 11.5,
+     "size_mm": "170 x 110 x 110"
+    },
+    {
+     "group": "30 Support",
+     "item": "Seat carrier plate",
+     "material": "M_Steel_White",
+     "material_ar": "فولاذ مطلي حراريًا أبيض",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 8.6,
+     "size_mm": "420 x 220 x 12"
+    },
+    {
+     "group": "40 Seat",
+     "item": "Sculpted seat shell, date-seed + lif composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 57.6,
+     "size_mm": "1907 x 642 x 92"
+    }
+   ],
+   "files": [
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/R03/R03_Sculptural_Seat_Planter_BOM.csv",
+     "bytes": 1360
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/r03-sculptural-seat-planter.glb",
+     "bytes": 887816
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/r03-sculptural-seat-planter.usdz",
+     "bytes": 839504
+    }
+   ],
+   "images": {
+    "cutout": "/img/products/r03-sculptural-seat-planter-cutout.webp",
+    "hero": "/img/products/r03-sculptural-seat-planter-hero.jpg"
+   },
+   "drawings": []
+  }
+ }
+}

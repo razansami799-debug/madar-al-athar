@@ -1,0 +1,25 @@
+{
+ "base": "d05-palm-urban-elements",
+ "glb": "d05-palm-urban-elements.glb",
+ "glb_bytes": 2026308,
+ "usdz": "d05-palm-urban-elements.usdz",
+ "usdz_bytes": 1441936,
+ "dims_m": [
+  6.623,
+  3.388,
+  3.2
+ ],
+ "bbox_min": [
+  -3.603,
+  -1.785,
+  0.0
+ ],
+ "bbox_max": [
+  3.021,
+  1.603,
+  3.2
+ ],
+ "triangles": 18812,
+ "objects": 50,
+ "removed_below_ground": 0
+}

@@ -1,0 +1,153 @@
+{
+ "M_PalmFrond_Woven": {
+  "ar": "خوص سعف النخيل المنسوج",
+  "en": "Woven palm leaflets (khoos)",
+  "process": "فرز وغسل ثم نقع في محلول البوراكس/حمض البوريك ثم تجفيف بالظل ونسج الخوص بنمط مائل",
+  "palm": "Frond (Saaf/Khoos)",
+  "img": "/img/materials/PalmFrond_Woven.jpg"
+ },
+ "M_PalmFrond_Leaflets": {
+  "ar": "وريقات السعف المتراكبة",
+  "en": "Overlapping leaflet courses (areesh)",
+  "process": "وريقات سعف معالجة ومتراكبة على طريقة العريش ومخيطة بخيوط الليف",
+  "palm": "Frond (Saaf/Khoos)",
+  "img": "/img/materials/PalmFrond_Leaflets.jpg"
+ },
+ "M_PalmJareed": {
+  "ar": "جريد النخيل",
+  "en": "Palm midrib (jareed)",
+  "process": "إزالة الخوص والشوك ثم القص والتقويم والمعالجة بالبورات والتجفيف والصنفرة",
+  "palm": "Midrib (Jareed)",
+  "img": "/img/materials/PalmJareed.jpg"
+ },
+ "M_PalmTrunk_Planed": {
+  "ar": "خشب جذع النخيل المنشور",
+  "en": "Sawn palm-trunk timber",
+  "process": "نشر الطبقة الخارجية الكثيفة من الجذع والتجفيف في الفرن والفرز حسب الكثافة ثم التسوية",
+  "palm": "Trunk (Jidh')",
+  "img": "/img/materials/PalmTrunk_Planed.jpg"
+ },
+ "M_PalmTrunk_Stripped": {
+  "ar": "جذع نخيل مقشور",
+  "en": "Debarked palm-trunk sleeve",
+  "process": "تقشير الجذع وشقه نصفين وتفريغ قلبه ليصبح كسوة غير إنشائية حول عمود حديدي",
+  "palm": "Trunk (Jidh')",
+  "img": "/img/materials/PalmTrunk_Stripped.jpg"
+ },
+ "M_PalmFibre_LifRope": {
+  "ar": "حبال الليف",
+  "en": "Lif (palm fibre) rope",
+  "process": "جمع الليف ونقعه وتمشيطه ثم فتله إلى حبال ثلاثية الجدائل",
+  "palm": "Fibre (Lif)",
+  "img": "/img/materials/PalmFibre_LifRope.jpg"
+ },
+ "M_PalmFibre_LifWebbing": {
+  "ar": "نسيج الليف",
+  "en": "Woven lif webbing",
+  "process": "نسج حبال الليف على إطار لتكوين مسطحات الجلوس والظهر",
+  "palm": "Fibre (Lif)",
+  "img": "/img/materials/PalmFibre_LifWebbing.jpg"
+ },
+ "M_DateSeed_Composite": {
+  "ar": "لوح مركب من نوى التمر والألياف",
+  "en": "Date-seed bio-composite board (R&D)",
+  "process": "طحن نوى التمر وخلطه بألياف النخيل ورابط حيوي ثم الكبس الحراري لإنتاج ألواح ومسبوكات",
+  "palm": "Date seed (Nawa) + fibre",
+  "img": "/img/materials/DateSeed_Composite.jpg"
+ },
+ "M_Glulam_Timber": {
+  "ar": "خشب مُصفّح (مادة مساندة)",
+  "en": "Glue-laminated softwood, exterior grade, FSC/PEFC (beams, joists)",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Glulam_Timber.jpg"
+ },
+ "M_Steel_Bronze": {
+  "ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+  "en": "Hot-dip galvanised steel, dark-bronze polyester powder coat (primary structure / frames)",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Steel_PowderCoat_Bronze.jpg"
+ },
+ "M_Stainless_Steel": {
+  "ar": "ستانلس ستيل (مثبتات)",
+  "en": "Stainless steel A4 fixings (bolts, hooks, clips)",
+  "process": "",
+  "palm": null,
+  "color": "#c2c2c0"
+ },
+ "M_Hijazi_LimePlaster": {
+  "ar": "لياسة جيرية بيضاء دافئة",
+  "en": "Lime plaster on blockwork (plinths, pedestals)",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Hijazi_LimePlaster.jpg"
+ },
+ "M_Limestone_Paver": {
+  "ar": "بلاط حجر جيري محلي",
+  "en": "Local limestone pavers 600x300x30",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Limestone_Paver.jpg"
+ },
+ "M_Concrete_Footing": {
+  "ar": "قاعدة خرسانية مسبقة الصب",
+  "en": "Precast / in-situ concrete footings and skids",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Concrete_Footing.jpg"
+ },
+ "M_Fabric_Olive": {
+  "ar": "وسادة قماش زيتوني بحشوة ليف",
+  "en": "Cushion - olive canvas",
+  "process": "حشوة من ألياف الليف المطاطية مع غطاء قماشي خارجي قابل للفك",
+  "palm": "Fibre (Lif) filling",
+  "img": "/img/materials/Fabric_Olive.jpg"
+ },
+ "M_Fabric_Sand": {
+  "ar": "وسادة قماش رملي بحشوة ليف",
+  "en": "Cushion - sand canvas",
+  "process": "حشوة من ألياف الليف المطاطية مع غطاء قماشي خارجي قابل للفك",
+  "palm": "Fibre (Lif) filling",
+  "img": "/img/materials/Fabric_Sand.jpg"
+ },
+ "M_Fabric_OffWhite": {
+  "ar": "وسادة قماش أبيض دافئ بحشوة ليف",
+  "en": "Cushion - warm off-white canvas",
+  "process": "حشوة من ألياف الليف المطاطية مع غطاء قماشي خارجي قابل للفك",
+  "palm": "Fibre (Lif) filling",
+  "img": "/img/materials/Fabric_OffWhite.jpg"
+ },
+ "M_LED_Warm": {
+  "ar": "إنارة LED دافئة 2700K",
+  "en": "LED 2700 K, IP65, low-energy",
+  "process": "",
+  "palm": null,
+  "color": "#ffdbab"
+ },
+ "M_Diffuser_Opal": {
+  "ar": "ناشر ضوء أوبال",
+  "en": "Diffuser Opal",
+  "process": "",
+  "palm": null,
+  "color": "#f9f3e9"
+ },
+ "M_Graphic_JourneyPanel": {
+  "ar": "لوحة تعريفية مطبوعة على لوح نوى التمر",
+  "en": "Graphic JourneyPanel",
+  "process": "",
+  "palm": "Date seed (Nawa) + fibre"
+ },
+ "M_Graphic_Wayfinding": {
+  "ar": "لوحة إرشادية مطبوعة على لوح نوى التمر",
+  "en": "Graphic Wayfinding",
+  "process": "",
+  "palm": "Date seed (Nawa) + fibre"
+ },
+ "M_Graphic_BinLabels": {
+  "ar": "ملصقات فرز النفايات",
+  "en": "Graphic BinLabels",
+  "process": "",
+  "palm": "Date seed (Nawa) + fibre"
+ }
+}

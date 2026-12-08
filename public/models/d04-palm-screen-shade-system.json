@@ -1,0 +1,25 @@
+{
+ "base": "d04-palm-screen-shade-system",
+ "glb": "d04-palm-screen-shade-system.glb",
+ "glb_bytes": 3780504,
+ "usdz": "d04-palm-screen-shade-system.usdz",
+ "usdz_bytes": 1814130,
+ "dims_m": [
+  12.959,
+  4.44,
+  2.805
+ ],
+ "bbox_min": [
+  -4.59,
+  -2.22,
+  0.0
+ ],
+ "bbox_max": [
+  8.369,
+  2.22,
+  2.805
+ ],
+ "triangles": 42028,
+ "objects": 83,
+ "removed_below_ground": 0
+}

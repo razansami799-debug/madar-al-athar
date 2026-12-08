@@ -1,0 +1,25 @@
+{
+ "base": "d01-palm-shade-pavilion",
+ "glb": "d01-palm-shade-pavilion.glb",
+ "glb_bytes": 4596556,
+ "usdz": "d01-palm-shade-pavilion.usdz",
+ "usdz_bytes": 3003160,
+ "dims_m": [
+  7.0,
+  7.0,
+  3.67
+ ],
+ "bbox_min": [
+  -3.5,
+  -3.5,
+  0.0
+ ],
+ "bbox_max": [
+  3.5,
+  3.5,
+  3.67
+ ],
+ "triangles": 94528,
+ "objects": 212,
+ "removed_below_ground": 4
+}

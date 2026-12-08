@@ -1,0 +1,25 @@
+{
+ "base": "r02-woven-palm-table",
+ "glb": "r02-woven-palm-table.glb",
+ "glb_bytes": 624296,
+ "usdz": "r02-woven-palm-table.usdz",
+ "usdz_bytes": 569885,
+ "dims_m": [
+  0.802,
+  0.802,
+  0.748
+ ],
+ "bbox_min": [
+  -0.401,
+  -0.401,
+  0.0
+ ],
+ "bbox_max": [
+  0.401,
+  0.401,
+  0.748
+ ],
+ "triangles": 14104,
+ "objects": 13,
+ "removed_below_ground": 4
+}
