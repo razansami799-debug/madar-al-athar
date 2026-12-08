@@ -377,7 +377,7 @@
      "kind": "pdf",
      "label": "Technical drawings PDF (A3)",
      "path": "/files/D01/D01_Palm_Shade_Pavilion_Technical_Drawings.pdf",
-     "bytes": 8878429
+     "bytes": 8212793
     },
     {
      "kind": "csv",
@@ -429,19 +429,19 @@
    "glb_bytes": 2620112,
    "palm_mass_kg": {
     "lif": 51.0,
-    "trunk": 223.1,
+    "trunk": 127.3,
     "jareed": 8.3,
     "composite": 20.7,
     "frond": 8.8
    },
    "raw_residue_kg": {
     "lif": 63.8,
-    "trunk": 495.8,
+    "trunk": 282.9,
     "jareed": 11.9,
     "composite": 44.0,
     "frond": 11.7
    },
-   "supporting_mass_kg": 376.5,
+   "supporting_mass_kg": 37.6,
    "bom": [
     {
      "group": "10 Lounge chair",
@@ -680,7 +680,7 @@
      "material_ar": "خشب جذع النخيل المنشور",
      "palm_part": "Trunk (Jidh')",
      "qty": 2,
-     "mass_kg": 136.9,
+     "mass_kg": 41.1,
      "size_mm": "900 x 850 x 160"
     },
     {
@@ -690,7 +690,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 2,
-     "mass_kg": 376.5,
+     "mass_kg": 37.6,
      "size_mm": "800 x 750 x 40"
     },
     {
@@ -755,10 +755,16 @@
    ],
    "files": [
     {
+     "kind": "pdf",
+     "label": "Technical drawings PDF (A3)",
+     "path": "/files/D02/D02_Palm_Outdoor_Furniture_Technical_Drawings.pdf",
+     "bytes": 20244483
+    },
+    {
      "kind": "csv",
      "label": "Bill of Materials (CSV)",
      "path": "/files/D02/D02_Palm_Outdoor_Furniture_BOM.csv",
-     "bytes": 4590
+     "bytes": 4720
     },
     {
      "kind": "glb",
@@ -778,6 +784,7 @@
     "closeup": "/img/products/d02-palm-outdoor-furniture-closeup.jpg",
     "context": "/img/products/d02-palm-outdoor-furniture-context.jpg",
     "exploded": "/img/products/d02-palm-outdoor-furniture-exploded.jpg",
+    "board": "/img/products/d02-palm-outdoor-furniture-board.jpg",
     "cutout": "/img/products/d02-palm-outdoor-furniture-cutout.webp"
    },
    "drawings": [
@@ -815,19 +822,19 @@
    "glb_bytes": 3297364,
    "palm_mass_kg": {
     "composite": 344.8,
-    "trunk": 161.5,
+    "trunk": 138.2,
     "frond": 123.8,
     "jareed": 36.3,
     "lif": 9.3
    },
    "raw_residue_kg": {
     "composite": 732.7,
-    "trunk": 358.9,
+    "trunk": 307.1,
     "frond": 165.1,
     "jareed": 51.9,
     "lif": 11.6
    },
-   "supporting_mass_kg": 3259.1,
+   "supporting_mass_kg": 1197.0,
    "bom": [
     {
      "group": "10 Base",
@@ -846,7 +853,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 5,
-     "mass_kg": 509.1,
+     "mass_kg": 76.4,
      "size_mm": "2600 x 100 x 50"
     },
     {
@@ -876,7 +883,7 @@
      "material_ar": "خشب جذع النخيل المنشور",
      "palm_part": "Trunk (Jidh')",
      "qty": 2,
-     "mass_kg": 35.8,
+     "mass_kg": 12.5,
      "size_mm": "1900 x 130 x 130"
     },
     {
@@ -886,7 +893,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 5,
-     "mass_kg": 575.8,
+     "mass_kg": 109.4,
      "size_mm": "2440 x 80 x 80"
     },
     {
@@ -896,7 +903,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 2,
-     "mass_kg": 642.5,
+     "mass_kg": 115.6,
      "size_mm": "3200 x 160 x 80"
     },
     {
@@ -906,7 +913,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 12,
-     "mass_kg": 356.0,
+     "mass_kg": 71.2,
      "size_mm": "2800 x 1080 x 50"
     },
     {
@@ -936,7 +943,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 4,
-     "mass_kg": 48.9,
+     "mass_kg": 12.2,
      "size_mm": "3200 x 340 x 30"
     },
     {
@@ -976,7 +983,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 8,
-     "mass_kg": 145.3,
+     "mass_kg": 36.3,
      "size_mm": "1350 x 1050 x 50"
     },
     {
@@ -986,7 +993,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 8,
-     "mass_kg": 148.5,
+     "mass_kg": 37.1,
      "size_mm": "1350 x 1100 x 50"
     },
     {
@@ -996,7 +1003,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 4,
-     "mass_kg": 125.6,
+     "mass_kg": 31.4,
      "size_mm": "2140 x 1950 x 50"
     },
     {
@@ -1161,10 +1168,16 @@
    ],
    "files": [
     {
+     "kind": "pdf",
+     "label": "Technical drawings PDF (A3)",
+     "path": "/files/D03/D03_Palm_Eco_Rest_Stop_Technical_Drawings.pdf",
+     "bytes": 10402544
+    },
+    {
      "kind": "csv",
      "label": "Bill of Materials (CSV)",
      "path": "/files/D03/D03_Palm_Eco_Rest_Stop_BOM.csv",
-     "bytes": 5407
+     "bytes": 5549
     },
     {
      "kind": "glb",
@@ -1184,28 +1197,43 @@
     "closeup": "/img/products/d03-palm-eco-rest-stop-closeup.jpg",
     "context": "/img/products/d03-palm-eco-rest-stop-context.jpg",
     "exploded": "/img/products/d03-palm-eco-rest-stop-exploded.jpg",
+    "board": "/img/products/d03-palm-eco-rest-stop-board.jpg",
     "cutout": "/img/products/d03-palm-eco-rest-stop-cutout.webp"
    },
-   "drawings": []
+   "drawings": [
+    "/img/drawings/D03/D03_front.webp",
+    "/img/drawings/D03/D03_iso.webp",
+    "/img/drawings/D03/D03_side.webp",
+    "/img/drawings/D03/D03_top.webp"
+   ]
   },
   "D04": {
    "code": "D04",
    "slug": "d04-palm-screen-shade-system",
    "folder": "D04_Palm_Screen_and_Shade_System",
    "reconstruction": false,
+   "model": "/models/d04-palm-screen-shade-system.glb",
+   "usdz": "/models/d04-palm-screen-shade-system.usdz",
+   "dims_m": [
+    12.959,
+    4.44,
+    2.805
+   ],
+   "triangles": 42028,
+   "glb_bytes": 3780504,
    "palm_mass_kg": {
-    "trunk": 183.5,
+    "trunk": 140.3,
     "jareed": 79.4,
     "frond": 195.5,
     "lif": 8.6
    },
    "raw_residue_kg": {
-    "trunk": 407.8,
+    "trunk": 311.8,
     "jareed": 113.4,
     "frond": 260.7,
     "lif": 10.7
    },
-   "supporting_mass_kg": 7062.3,
+   "supporting_mass_kg": 2303.2,
    "bom": [
     {
      "group": "10 Frame",
@@ -1224,7 +1252,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 4,
-     "mass_kg": 602.0,
+     "mass_kg": 108.4,
      "size_mm": "2400 x 100 x 80"
     },
     {
@@ -1234,7 +1262,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 2,
-     "mass_kg": 1694.3,
+     "mass_kg": 305.0,
      "size_mm": "7500 x 180 x 80"
     },
     {
@@ -1244,7 +1272,7 @@
      "material_ar": "خشب جذع النخيل المنشور",
      "palm_part": "Trunk (Jidh')",
      "qty": 8,
-     "mass_kg": 78.6,
+     "mass_kg": 35.4,
      "size_mm": "900 x 140 x 140"
     },
     {
@@ -1254,7 +1282,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 8,
-     "mass_kg": 1579.4,
+     "mass_kg": 300.1,
      "size_mm": "2520 x 100 x 100"
     },
     {
@@ -1294,7 +1322,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 24,
-     "mass_kg": 639.0,
+     "mass_kg": 159.8,
      "size_mm": "2400 x 1080 x 50"
     },
     {
@@ -1324,7 +1352,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 24,
-     "mass_kg": 792.1,
+     "mass_kg": 198.0,
      "size_mm": "2400 x 1200 x 60"
     },
     {
@@ -1384,7 +1412,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 12,
-     "mass_kg": 293.2,
+     "mass_kg": 73.3,
      "size_mm": "2000 x 1200 x 50"
     },
     {
@@ -1454,7 +1482,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 8,
-     "mass_kg": 220.5,
+     "mass_kg": 55.1,
      "size_mm": "2400 x 1200 x 50"
     },
     {
@@ -1464,7 +1492,7 @@
      "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
      "palm_part": "Supporting",
      "qty": 4,
-     "mass_kg": 197.5,
+     "mass_kg": 59.2,
      "size_mm": "900 x 140 x 50"
     },
     {
@@ -1498,20 +1526,436 @@
    ],
    "files": [
     {
+     "kind": "pdf",
+     "label": "Technical drawings PDF (A3)",
+     "path": "/files/D04/D04_Palm_Screen_and_Shade_System_Technical_Drawings.pdf",
+     "bytes": 6072334
+    },
+    {
      "kind": "csv",
      "label": "Bill of Materials (CSV)",
      "path": "/files/D04/D04_Palm_Screen_and_Shade_System_BOM.csv",
-     "bytes": 4701
+     "bytes": 4826
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/d04-palm-screen-shade-system.glb",
+     "bytes": 3780504
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/d04-palm-screen-shade-system.usdz",
+     "bytes": 1814130
     }
    ],
-   "images": {},
-   "drawings": []
+   "images": {
+    "hero": "/img/products/d04-palm-screen-shade-system-hero.jpg",
+    "closeup": "/img/products/d04-palm-screen-shade-system-closeup.jpg",
+    "context": "/img/products/d04-palm-screen-shade-system-context.jpg",
+    "exploded": "/img/products/d04-palm-screen-shade-system-exploded.jpg",
+    "board": "/img/products/d04-palm-screen-shade-system-board.jpg",
+    "cutout": "/img/products/d04-palm-screen-shade-system-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/D04/D04_front.webp",
+    "/img/drawings/D04/D04_iso.webp",
+    "/img/drawings/D04/D04_side.webp",
+    "/img/drawings/D04/D04_top.webp"
+   ]
   },
   "D05": {
    "code": "D05",
    "slug": "d05-palm-urban-elements",
    "folder": "D05_Palm_Waste_Urban_Elements",
    "reconstruction": false,
+   "model": "/models/d05-palm-urban-elements.glb",
+   "usdz": "/models/d05-palm-urban-elements.usdz",
+   "dims_m": [
+    6.623,
+    3.388,
+    3.2
+   ],
+   "triangles": 18812,
+   "glb_bytes": 2026308,
+   "palm_mass_kg": {
+    "trunk": 69.9,
+    "composite": 234.7,
+    "jareed": 18.7,
+    "lif": 1.6,
+    "frond": 5.1
+   },
+   "raw_residue_kg": {
+    "trunk": 155.3,
+    "composite": 498.7,
+    "jareed": 26.7,
+    "lif": 2.0,
+    "frond": 6.8
+   },
+   "supporting_mass_kg": 365.5,
+   "bom": [
+    {
+     "group": "10 Square planter",
+     "item": "Cladding slat, palm-trunk timber 100x30",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 16,
+     "mass_kg": 25.9,
+     "size_mm": "1000 x 1000 x 454"
+    },
+    {
+     "group": "10 Square planter",
+     "item": "Inner liner, galvanised steel 2 mm with drainage",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 47.8,
+     "size_mm": "920 x 920 x 480"
+    },
+    {
+     "group": "10 Square planter",
+     "item": "Recessed plinth, steel powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 33.2,
+     "size_mm": "920 x 920 x 50"
+    },
+    {
+     "group": "10 Square planter",
+     "item": "Top cap, date-seed composite 70x35 (mitred)",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 4,
+     "mass_kg": 12.4,
+     "size_mm": "1020 x 1020 x 35"
+    },
+    {
+     "group": "20 Round planter",
+     "item": "Inner liner, galvanised steel drum",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 28.0,
+     "size_mm": "780 x 780 x 500"
+    },
+    {
+     "group": "20 Round planter",
+     "item": "Jareed rod 25 mm drum cladding (52 rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 52,
+     "mass_kg": 6.2,
+     "size_mm": "865 x 865 x 520"
+    },
+    {
+     "group": "20 Round planter",
+     "item": "Lif rope band 12 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 2,
+     "mass_kg": 1.3,
+     "size_mm": "888 x 866 x 51"
+    },
+    {
+     "group": "20 Round planter",
+     "item": "Rim ring, cast date-seed composite dia 60",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 8.4,
+     "size_mm": "890 x 890 x 57"
+    },
+    {
+     "group": "30 Bench",
+     "item": "Cast leg 120x480x410, date-seed bio-composite (load test req.)",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 2,
+     "mass_kg": 58.1,
+     "size_mm": "480 x 410 x 120"
+    },
+    {
+     "group": "30 Bench",
+     "item": "Seat slat, palm-trunk timber 68x40 L=2000",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 6,
+     "mass_kg": 18.1,
+     "size_mm": "2000 x 478 x 40"
+    },
+    {
+     "group": "30 Bench",
+     "item": "Sub-frame, steel flat bar, powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 80.0,
+     "size_mm": "1700 x 300 x 50"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Aperture ring, steel",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 3.3,
+     "size_mm": "150 x 150 x 12"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Flattened jareed casing slat 36x14",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 36,
+     "mass_kg": 7.3,
+     "size_mm": "790 x 460 x 460"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Hinged lid, date-seed composite with 2 apertures",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 15.5,
+     "size_mm": "500 x 500 x 50"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Inner body + 2 x 40 L liners, galvanised steel",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 24.7,
+     "size_mm": "850 x 410 x 410"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Plinth, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 14.3,
+     "size_mm": "480 x 480 x 50"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Retaining band, steel flat 25x3",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 87.3,
+     "size_mm": "472 x 472 x 25"
+    },
+    {
+     "group": "40 Waste bin",
+     "item": "Sorting label plate, composite UV-print",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 0.8,
+     "size_mm": "400 x 200 x 8"
+    },
+    {
+     "group": "50 Wayfinding",
+     "item": "Base block, laminated palm-trunk timber",
+     "material": "M_PalmTrunk_Planed",
+     "material_ar": "خشب جذع النخيل المنشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 18.5,
+     "size_mm": "580 x 260 x 220"
+    },
+    {
+     "group": "50 Wayfinding",
+     "item": "Cap plate, steel powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 15.5,
+     "size_mm": "620 x 160 x 20"
+    },
+    {
+     "group": "50 Wayfinding",
+     "item": "Crown, woven frond over composite core",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 2.1,
+     "size_mm": "580 x 140 x 100"
+    },
+    {
+     "group": "50 Wayfinding",
+     "item": "Sign board 500x70x1900, date-seed composite, UV-printed",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 83.1,
+     "size_mm": "1900 x 500 x 70"
+    },
+    {
+     "group": "60 Bollard light",
+     "item": "Base drum, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 3,
+     "mass_kg": 23.7,
+     "size_mm": "260 x 260 x 120"
+    },
+    {
+     "group": "60 Bollard light",
+     "item": "Cap disc, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 3,
+     "mass_kg": 7.5,
+     "size_mm": "270 x 270 x 35"
+    },
+    {
+     "group": "60 Bollard light",
+     "item": "Jareed rod 20 mm light cage (18 rods)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 54,
+     "mass_kg": 4.4,
+     "size_mm": "560 x 230 x 227"
+    },
+    {
+     "group": "60 Bollard light",
+     "item": "LED tube 2700 K, IP65, 8 W",
+     "material": "M_LED_Warm",
+     "material_ar": "إنارة LED دافئة 2700K",
+     "palm_part": "Supporting",
+     "qty": 3,
+     "mass_kg": 11.6,
+     "size_mm": "500 x 100 x 100"
+    },
+    {
+     "group": "60 Bollard light",
+     "item": "Lif rope band 8 mm",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 3,
+     "mass_kg": 0.3,
+     "size_mm": "246 x 240 x 37"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Arm, steel 50x50",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 2.9,
+     "size_mm": "750 x 50 x 50"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Jareed rib 16 mm (20 ribs)",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 20,
+     "mass_kg": 0.8,
+     "size_mm": "450 x 434 x 434"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "LED lamp 2700 K, 12 W",
+     "material": "M_LED_Warm",
+     "material_ar": "إنارة LED دافئة 2700K",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 4.5,
+     "size_mm": "300 x 140 x 140"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Lantern bottom ring, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 5.7,
+     "size_mm": "440 x 440 x 30"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Lantern top, date-seed composite",
+     "material": "M_DateSeed_Composite",
+     "material_ar": "لوح مركب من نوى التمر والألياف",
+     "palm_part": "Date seed (Nawa) + fibre",
+     "qty": 1,
+     "mass_kg": 5.2,
+     "size_mm": "480 x 480 x 40"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Pole foot sleeve, palm-trunk section (non-structural)",
+     "material": "M_PalmTrunk_Stripped",
+     "material_ar": "جذع نخيل مقشور",
+     "palm_part": "Trunk (Jidh')",
+     "qty": 1,
+     "mass_kg": 7.4,
+     "size_mm": "1100 x 152 x 151"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Pole, steel tube 90 mm powder coated",
+     "material": "M_Steel_Bronze",
+     "material_ar": "حديد مجلفن مطلي برونزي (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 26.7,
+     "size_mm": "3200 x 90 x 90"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Suspension, lif rope 16 mm over steel cable",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 1,
+     "mass_kg": 0.0,
+     "size_mm": "460 x 16 x 16"
+    },
+    {
+     "group": "70 Lantern post",
+     "item": "Woven frond band 120 mm",
+     "material": "M_PalmFrond_Woven",
+     "material_ar": "خوص سعف النخيل المنسوج",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 3.0,
+     "size_mm": "430 x 430 x 120"
+    }
+   ],
    "title_en": "Palm Waste Urban Elements",
    "title_ar": "العناصر الحضرية والسياحية",
    "concept_en": "A family of street furniture for tourist plazas, trails and farm entrances: square and round planters, a backless bench, a dual-stream waste bin, a bilingual wayfinding totem, a jareed-cage LED bollard and a lantern post. Shared details - jareed rods, lif bands, date-seed composite caps, bronze steel - make the set read as one identity.",
@@ -1530,9 +1974,70 @@
     "Graphic boards are replaceable for seasonal or multilingual content.",
     "All elements anchor with the same M12 chemical-anchor detail."
    ],
-   "files": [],
-   "images": {},
-   "drawings": []
+   "files": [
+    {
+     "kind": "pdf",
+     "label": "Technical drawings PDF (A3)",
+     "path": "/files/D05/D05_Palm_Waste_Urban_Elements_Technical_Drawings.pdf",
+     "bytes": 21156296
+    },
+    {
+     "kind": "csv",
+     "label": "Bill of Materials (CSV)",
+     "path": "/files/D05/D05_Palm_Waste_Urban_Elements_BOM.csv",
+     "bytes": 6236
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/d05-palm-urban-elements.glb",
+     "bytes": 2026308
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/d05-palm-urban-elements.usdz",
+     "bytes": 1441936
+    }
+   ],
+   "images": {
+    "hero": "/img/products/d05-palm-urban-elements-hero.jpg",
+    "closeup": "/img/products/d05-palm-urban-elements-closeup.jpg",
+    "context": "/img/products/d05-palm-urban-elements-context.jpg",
+    "exploded": "/img/products/d05-palm-urban-elements-exploded.jpg",
+    "board": "/img/products/d05-palm-urban-elements-board.jpg",
+    "cutout": "/img/products/d05-palm-urban-elements-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/D05/D05_10_SQUARE_PLANTER_front.webp",
+    "/img/drawings/D05/D05_10_SQUARE_PLANTER_iso.webp",
+    "/img/drawings/D05/D05_10_SQUARE_PLANTER_side.webp",
+    "/img/drawings/D05/D05_10_SQUARE_PLANTER_top.webp",
+    "/img/drawings/D05/D05_20_ROUND_PLANTER_front.webp",
+    "/img/drawings/D05/D05_20_ROUND_PLANTER_iso.webp",
+    "/img/drawings/D05/D05_20_ROUND_PLANTER_side.webp",
+    "/img/drawings/D05/D05_20_ROUND_PLANTER_top.webp",
+    "/img/drawings/D05/D05_30_BENCH_front.webp",
+    "/img/drawings/D05/D05_30_BENCH_iso.webp",
+    "/img/drawings/D05/D05_30_BENCH_side.webp",
+    "/img/drawings/D05/D05_30_BENCH_top.webp",
+    "/img/drawings/D05/D05_40_WASTE_BIN_front.webp",
+    "/img/drawings/D05/D05_40_WASTE_BIN_iso.webp",
+    "/img/drawings/D05/D05_40_WASTE_BIN_side.webp",
+    "/img/drawings/D05/D05_40_WASTE_BIN_top.webp",
+    "/img/drawings/D05/D05_50_WAYFINDING_front.webp",
+    "/img/drawings/D05/D05_50_WAYFINDING_iso.webp",
+    "/img/drawings/D05/D05_50_WAYFINDING_side.webp",
+    "/img/drawings/D05/D05_50_WAYFINDING_top.webp",
+    "/img/drawings/D05/D05_60_BOLLARD_LIGHTS_front.webp",
+    "/img/drawings/D05/D05_60_BOLLARD_LIGHTS_iso.webp",
+    "/img/drawings/D05/D05_60_BOLLARD_LIGHTS_side.webp",
+    "/img/drawings/D05/D05_60_BOLLARD_LIGHTS_top.webp",
+    "/img/drawings/D05/D05_70_LANTERN_POST_front.webp",
+    "/img/drawings/D05/D05_70_LANTERN_POST_iso.webp",
+    "/img/drawings/D05/D05_70_LANTERN_POST_side.webp",
+    "/img/drawings/D05/D05_70_LANTERN_POST_top.webp"
+   ]
   },
   "R01": {
    "code": "R01",
