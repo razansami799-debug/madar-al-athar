@@ -1,22 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Wallet as WalletIcon, Truck, Sprout, Ticket, Copy, CheckCircle2, Download, ArrowDownLeft, ArrowUpRight, Award, Gift } from 'lucide-react';
-import { useApp } from '../state/AppState';
-import { REWARDS } from '../data/demo';
-import { PageHeader, Stat, Section, Tone, Modal, Notice, Empty, DemoBadge } from '../components/ui';
-import { POINTS_RULE } from '../lib/recommend';
-import { downloadCSV, fmtDate } from '../lib/files';
-import QR from '../components/QR';
+import { useApp } from '../../state/AppState';
+import { REWARDS } from '../../data/demo';
+import { PageHeader, Stat, Section, Tone, Modal, Notice, Empty, DemoBadge } from '../../components/ui';
+import { POINTS_RULE } from '../../lib/recommend';
+import { downloadCSV, fmtDate } from '../../lib/files';
+import QR from '../../components/QR';
 
 const ICONS = { Truck, Sprout, Ticket };
 
 export default function Wallet() {
-  const { state, actions, toast } = useApp();
-  const { wallet } = state;
+  const { state, actions, toast, derived } = useApp();
+  const wallet = { ...state.wallet, balance: derived.wallet.balance };
   const [confirm, setConfirm] = useState(null);
   const [issued, setIssued] = useState(null);
-  const earned = wallet.transactions.filter((t) => t.type === 'credit').reduce((s, t) => s + t.amount, 0);
-  const spent = wallet.transactions.filter((t) => t.type === 'debit').reduce((s, t) => s + t.amount, 0);
+  const { earned, redeemed: spent } = derived.wallet;
 
   const redeem = () => {
     const r = actions.redeem(confirm.id);
@@ -39,10 +38,10 @@ export default function Wallet() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة المزارع" title="محفظة المكافآت"
-        subtitle="النقاط تُضاف فعليًا بعد توثيق الاستلام بالوزن فقط، وتُخصم عند الاستبدال. لا يمكن أن يصبح الرصيد سالبًا."
-        actions={<><Link to="/certificate" className="btn btn-ghost"><Award size={17} />شهادة المساهمة</Link><button className="btn btn-ghost" onClick={exportCSV}><Download size={17} />CSV</button></>}>
-        <DemoBadge className="mt-3">المكافآت ومقدّموها تجريبيون — القسائم غير قابلة للصرف فعليًا</DemoBadge>
+      <PageHeader eyebrow="بوابة المزارعين" title="المحفظة والمكافآت"
+        subtitle="تُضاف النقاط فقط عند اكتمال توريد مؤكَّد بالوزن من الجهة المستلمة — لا نقاط على مجرد تسجيل المخلفات."
+        actions={<><Link to="/farmer/certificate" className="btn btn-ghost"><Award size={17} />شهادة الاستدامة</Link><button className="btn btn-ghost" onClick={exportCSV}><Download size={17} />CSV</button></>}>
+        <DemoBadge className="mt-3">قيم النقاط والمكافآت ومقدّموها تجريبية — القسائم غير قابلة للصرف فعليًا</DemoBadge>
       </PageHeader>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
         <Stat icon={WalletIcon} label="الرصيد الحالي" value={`${wallet.balance.toLocaleString('ar-SA-u-nu-latn')} نقطة`} accent />
@@ -67,7 +66,7 @@ export default function Wallet() {
             );
           })}
         </div>
-        <Notice className="mt-3">{POINTS_RULE} مكافأة التوريد الموثّق: مثال 250 كجم سعف بجودة ممتازة = 200 نقطة.</Notice>
+        <Notice className="mt-3">{POINTS_RULE} مثال: توريد مكتمل 250 كجم سعف بجودة ممتازة = 200 نقطة.</Notice>
       </Section>
 
       <div className="grid lg:grid-cols-2 gap-6">

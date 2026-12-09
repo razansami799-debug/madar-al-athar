@@ -1,126 +1,131 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Link, Outlet, useLocation } from 'react-router';
-import { Tractor, Building2, Recycle, Box, Wallet, ScanLine, Type, Menu, X, Home, ShieldCheck, LayoutGrid } from 'lucide-react';
+import { useEffect } from 'react';
+import { NavLink, Link, Outlet, Navigate, useLocation, useNavigate } from 'react-router';
+import { Home, Camera, Recycle, Handshake, Wallet, Sprout, Box, Factory, Building2, LogOut, FlaskConical } from 'lucide-react';
 import MadarLogo from './MadarLogo';
 import Toasts from './Toasts';
 import { useApp } from '../state/AppState';
 
-export const NAV = [
-  { to: '/farmer', label: 'بوابة المزارع', short: 'المزارع', icon: Tractor },
-  { to: '/companies', label: 'بوابة المصنّعين والجهات السياحية', short: 'المصنّعون والجهات', icon: Building2 },
-  { to: '/waste', label: 'المخلفات الزراعية', short: 'المخلفات', icon: Recycle },
-  { to: '/products', label: 'المنتجات ثلاثية الأبعاد', short: 'المنتجات 3D', icon: Box },
-  { to: '/wallet', label: 'محفظة المكافآت', short: 'المحفظة', icon: Wallet },
-  { to: '/tourist', label: 'تجربة السائح والواقع المعزز', short: 'السائح وAR', icon: ScanLine },
-  { to: '/settings/fonts', label: 'إعدادات الخط', short: 'الخط', icon: Type },
-];
+export const PORTALS = {
+  farmer: {
+    label: 'بوابة المزارعين',
+    nav: [
+      { to: '/farmer', label: 'الرئيسية', short: 'الرئيسية', icon: Home, end: true },
+      { to: '/farmer/register', label: 'تسجيل المخلفات', short: 'تسجيل', icon: Camera },
+      { to: '/farmer/waste', label: 'مخلفاتي', short: 'مخلفاتي', icon: Recycle },
+      { to: '/farmer/requests', label: 'طلبات التوريد', short: 'الطلبات', icon: Handshake, badge: 'farmer' },
+      { to: '/farmer/wallet', label: 'المحفظة والمكافآت', short: 'المحفظة', icon: Wallet },
+      { to: '/farmer/profile', label: 'ملف المزرعة', short: 'المزرعة', icon: Sprout },
+    ],
+  },
+  company: {
+    label: 'بوابة الجهات والشركات',
+    nav: [
+      { to: '/company', label: 'الرئيسية', short: 'الرئيسية', icon: Home, end: true },
+      { to: '/company/market', label: 'المخلفات المتاحة', short: 'المخلفات', icon: Recycle },
+      { to: '/company/requests', label: 'طلبات التوريد', short: 'الطلبات', icon: Handshake, badge: 'company' },
+      { to: '/company/products', label: 'التصاميم والمنتجات', short: 'التصاميم', icon: Box },
+      { to: '/company/projects', label: 'المشاريع', short: 'المشاريع', icon: Factory },
+      { to: '/company/profile', label: 'ملف المنشأة', short: 'المنشأة', icon: Building2 },
+    ],
+  },
+};
 
-const MOBILE = [
-  { to: '/', label: 'الرئيسية', icon: Home, end: true },
-  { to: '/farmer', label: 'المزارع', icon: Tractor },
-  { to: '/products', label: 'المنتجات', icon: Box },
-  { to: '/wallet', label: 'المحفظة', icon: Wallet },
-];
+export function DemoFooter() {
+  return (
+    <footer className="border-t border-line bg-white/60 text-xs text-muted">
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5"><FlaskConical size={13} className="text-gold" />نسخة عرض تجريبية: تسجيل الدخول محاكاة، والبيانات محفوظة في هذا المتصفح فقط ولا تُزامن بين الأجهزة أو المستخدمين.</span>
+        <Link to="/status" className="underline hover:text-olive">حدود النسخة التجريبية</Link>
+      </div>
+    </footer>
+  );
+}
 
-export default function Layout() {
-  const [open, setOpen] = useState(false);
+export default function PortalLayout({ role }) {
   const loc = useLocation();
-  const { state, storageError } = useApp();
-  useEffect(() => { setOpen(false); window.scrollTo({ top: 0 }); }, [loc.pathname]);
-  const immersive = loc.pathname.startsWith('/ar/');
+  const nav = useNavigate();
+  const { session, derived, actions, storageError } = useApp();
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [loc.pathname]);
+
+  if (session?.role !== role) return <Navigate to="/" replace />;
+  const profile = role === 'farmer' ? derived.farmerProfile : derived.companyProfile;
+  const onSetup = loc.pathname === `/${role}/setup`;
+  if (!profile && !onSetup) return <Navigate to={`/${role}/setup`} replace />;
+
+  const P = PORTALS[role];
+  const badges = {
+    farmer: derived.farmerRequests.filter((r) => r.status === 'pending').length,
+    company: derived.companyRequests.filter((r) => ['revision', 'delivered'].includes(r.status)).length,
+  };
+  const who = role === 'farmer' ? profile?.name : profile?.orgName;
+  const logout = () => { nav('/', { replace: true }); actions.logout(); };
+  const showNav = Boolean(profile) && !onSetup;
 
   return (
-    <div className="min-h-dvh flex flex-col">
-      {!immersive && (
-        <header className="sticky top-0 z-40 bg-sand/90 backdrop-blur border-b border-line">
-          <div className="max-w-7xl mx-auto px-4 lg:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-4">
-            <Link to="/" className="shrink-0" aria-label="الصفحة الرئيسية">
-              <span className="hidden sm:inline"><MadarLogo variant="compact" height={44} /></span>
-              <span className="sm:hidden"><MadarLogo variant="mobile" /></span>
-            </Link>
-            <nav className="hidden lg:flex items-center gap-1 text-[0.92rem]" aria-label="التنقل الرئيسي">
-              {NAV.map(({ to, label, short, icon: Icon }) => (
-                <NavLink key={to} to={to} title={label}
-                  className={({ isActive }) => `flex items-center gap-1.5 px-2.5 py-2 rounded-xl font-bold whitespace-nowrap transition-colors ${isActive ? 'bg-olive text-white' : 'text-ink hover:bg-white'}`}>
+    <div className="min-h-dvh flex flex-col overflow-x-clip">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center gap-3">
+          <Link to={`/${role}`} className="shrink-0" aria-label="الرئيسية">
+            <span className="hidden sm:inline"><MadarLogo variant="compact" height={40} /></span>
+            <span className="sm:hidden"><MadarLogo variant="mobile" /></span>
+          </Link>
+          <span className={`chip bg-olive/8 text-olive border border-olive/15 whitespace-nowrap ${showNav ? 'lg:hidden xl:inline-flex' : ''}`} data-testid="portal-label">{P.label}</span>
+          {showNav && (
+            <nav className="hidden lg:flex items-center gap-0.5 text-[0.9rem] ms-2" aria-label="التنقل الرئيسي">
+              {P.nav.map(({ to, label, short, icon: Icon, end, badge }) => (
+                <NavLink key={to} to={to} end={end} title={label} aria-label={label}
+                  className={({ isActive }) => `relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl font-bold whitespace-nowrap transition-colors ${isActive ? 'bg-olive text-white' : 'text-ink hover:bg-sand'}`}>
                   <Icon size={16} />{short}
+                  {badge && badges[badge] > 0 && <span className="min-w-5 h-5 px-1 rounded-full bg-gold text-white text-[11px] grid place-items-center num">{badges[badge]}</span>}
                 </NavLink>
               ))}
             </nav>
-            <div className="flex items-center gap-2 lg:hidden">
-              <Link to="/wallet" className="chip bg-white border border-line text-olive num">{state.wallet.balance.toLocaleString('ar-SA-u-nu-latn')} نقطة</Link>
-              <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)} aria-label="فتح القائمة"><Menu size={20} /></button>
-            </div>
+          )}
+          <div className="ms-auto flex items-center gap-2">
+            {who && <span className="hidden md:block lg:hidden 2xl:block text-sm font-bold text-olive-deep truncate max-w-[200px]">{who}</span>}
+            <button className="btn btn-ghost btn-sm" onClick={logout} aria-label="تسجيل الخروج"><LogOut size={16} /><span className="hidden sm:inline">خروج</span></button>
           </div>
-        </header>
-      )}
+        </div>
+      </header>
 
-      {storageError && (
-        <div className="bg-gold text-white text-sm text-center py-2 px-4">تعذّر حفظ البيانات في متصفحك (المساحة ممتلئة أو التخزين معطّل). التغييرات الحالية لن تبقى بعد التحديث.</div>
-      )}
+      {storageError && <div className="bg-gold text-white text-sm text-center py-2 px-4">تعذّر حفظ البيانات في متصفحك (المساحة ممتلئة أو التخزين معطّل). التغييرات الحالية لن تبقى بعد التحديث.</div>}
 
-      <main className={`flex-1 ${immersive ? '' : 'safe-bottom'}`}>
-        <Outlet />
-      </main>
+      <main className={`flex-1 ${showNav ? 'safe-bottom' : ''}`}><Outlet /></main>
+      <div className={showNav ? 'hidden lg:block' : ''}><DemoFooter /></div>
 
-      {!immersive && (
-        <footer className="hidden lg:block bg-olive-deep text-white/85 mt-12">
-          <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-4 gap-8 text-sm">
-            <div className="col-span-1">
-              <MadarLogo variant="compact" onDark height={40} />
-              <p className="mt-4 text-white/70 leading-7">من المخلفات الزراعية إلى أثر سياحي مستدام<br /><span className="ltr">From Agricultural Waste to Sustainable Tourism Impact.</span></p>
-            </div>
-            <div>
-              <div className="font-bold text-white mb-2">البوابات</div>
-              <ul className="space-y-1.5">{NAV.slice(0, 3).map((n) => <li key={n.to}><Link className="hover:text-white" to={n.to}>{n.label}</Link></li>)}<li><Link className="hover:text-white" to="/tourist">بوابة السائح</Link></li></ul>
-            </div>
-            <div>
-              <div className="font-bold text-white mb-2">المنصة</div>
-              <ul className="space-y-1.5">
-                <li><Link className="hover:text-white" to="/products">المنتجات والملفات الفنية</Link></li>
-                <li><Link className="hover:text-white" to="/certificate">شهادة الاستدامة</Link></li>
-                <li><Link className="hover:text-white" to="/status">حالة التنفيذ والقيود</Link></li>
-                <li><Link className="hover:text-white" to="/settings/fonts">إعدادات الخط</Link></li>
-              </ul>
-            </div>
-            <div className="text-white/70 leading-7">
-              <div className="font-bold text-white mb-2">ملاحظة الشفافية</div>
-              هذا نموذج أولي (MVP) للعرض. جميع المزارع والشركات والمواقع المذكورة بيانات تجريبية، والتحليل بالذكاء الاصطناعي يعمل كمحاكاة ما لم يُفعّل مفتاح الخادم.
-            </div>
-          </div>
-          <div className="border-t border-white/10 text-center text-xs text-white/50 py-4">المدينة المنورة · مدار الأثر MVP · {new Date().getFullYear()}</div>
-        </footer>
-      )}
-
-      {!immersive && (
+      {showNav && (
         <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }} aria-label="التنقل السفلي">
-          <div className="grid grid-cols-5">
-            {MOBILE.map(({ to, label, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold ${isActive ? 'text-olive' : 'text-muted'}`}>
-                <Icon size={21} />{label}
+          <div className="grid grid-cols-6">
+            {P.nav.map(({ to, label, short, icon: Icon, end, badge }) => (
+              <NavLink key={to} to={to} end={end} aria-label={label} className={({ isActive }) => `relative flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold ${isActive ? 'text-olive' : 'text-muted'}`}>
+                <Icon size={20} />{short}
+                {badge && badges[badge] > 0 && <span className="absolute top-1.5 left-1/2 -translate-x-[-10px] min-w-4 h-4 px-1 rounded-full bg-gold text-white text-[10px] grid place-items-center num">{badges[badge]}</span>}
               </NavLink>
             ))}
-            <button onClick={() => setOpen(true)} className="flex flex-col items-center justify-center gap-0.5 py-2.5 text-[11px] font-bold text-muted"><LayoutGrid size={21} />المزيد</button>
           </div>
         </nav>
       )}
+      <Toasts />
+    </div>
+  );
+}
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-ink/40 lg:hidden" onClick={() => setOpen(false)}>
-          <div className="absolute bottom-0 inset-x-0 bg-sand-soft rounded-t-3xl p-5 pb-8" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <MadarLogo variant="mobile" />
-              <button className="btn btn-ghost btn-sm" onClick={() => setOpen(false)} aria-label="إغلاق"><X size={18} /></button>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {[...NAV, { to: '/certificate', label: 'شهادة الاستدامة', icon: ShieldCheck }, { to: '/status', label: 'حالة التنفيذ', icon: LayoutGrid }].map(({ to, label, icon: Icon }) => (
-                <NavLink key={to} to={to} className={({ isActive }) => `card p-3 flex items-center gap-2 font-bold text-sm ${isActive ? 'border-olive text-olive' : ''}`}>
-                  <Icon size={18} className="text-gold" />{label}
-                </NavLink>
-              ))}
-            </div>
+// Public pages that must open without login (QR stories, AR links, status).
+export function PublicLayout() {
+  const loc = useLocation();
+  const immersive = loc.pathname.startsWith('/ar/');
+  return (
+    <div className="min-h-dvh flex flex-col">
+      {!immersive && (
+        <header className="bg-white/95 border-b border-line">
+          <div className="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
+            <Link to="/" aria-label="مدار الأثر"><MadarLogo variant="compact" height={40} /></Link>
+            <Link to="/" className="btn btn-ghost btn-sm">تسجيل الدخول</Link>
           </div>
-        </div>
+        </header>
       )}
+      <main className="flex-1"><Outlet /></main>
+      {!immersive && <DemoFooter />}
       <Toasts />
     </div>
   );

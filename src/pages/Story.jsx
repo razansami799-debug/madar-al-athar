@@ -12,7 +12,7 @@ export default function Story() {
   const loc = useLocation();
   const s = decodeStory(id, loc.search);
   const p = s && productById(s.product);
-  if (!s || !p) return <div className="max-w-3xl mx-auto px-4 py-10"><Empty title="تعذّر قراءة القصة" text="الرابط غير مكتمل أو تالف. جرّب مسح الرمز مرة أخرى." action={<Link to="/tourist" className="btn btn-primary">بوابة السائح</Link>} /></div>;
+  if (!s || !p) return <div className="max-w-3xl mx-auto px-4 py-10"><Empty title="تعذّر قراءة القصة" text="الرابط غير مكتمل أو تالف. جرّب مسح الرمز مرة أخرى." action={<Link to="/" className="btn btn-primary">مدار الأثر</Link>} /></div>;
   const m = WASTE_MATERIALS[s.material];
   const imp = impactOf(s.kg || 0);
   const steps = [

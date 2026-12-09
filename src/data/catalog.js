@@ -30,6 +30,14 @@ export const WASTE_MATERIALS = {
   },
 };
 
+// generic category for anything that is not a palm residue
+WASTE_MATERIALS.other = {
+  id: 'other', ar: 'مخلفات زراعية أخرى', en: 'Other agricultural residue', key: null, ratePerKg: 0.3,
+  sample: '/img/samples/sample-pruning.jpg',
+  process: 'تُفرز وتُقيَّم من الجهة المستلمة لتحديد إمكانية إعادة توظيفها.',
+  uses: 'حسب نوع المادة وتقييم الجهة.',
+};
+
 export const PALM_PARTS = {
   frond: { ar: 'سعف / خوص', fromFarm: true },
   jareed: { ar: 'جريد', fromFarm: true },
@@ -44,11 +52,20 @@ export const QUALITIES = {
   medium: { id: 'medium', ar: 'متوسطة', hint: 'بها رطوبة أو شوائب', factor: 0.6 },
 };
 
+// Districts used in the demo (Madinah region). Coordinates are approximate
+// district centres used only to centre the map picker.
 export const LOCATIONS = {
-  oyoun: { id: 'oyoun', ar: 'العيون', en: 'Al-Oyoun' },
-  awali: { id: 'awali', ar: 'العوالي', en: 'Al-Awali' },
-  quba: { id: 'quba', ar: 'قباء', en: 'Quba' },
+  oyoun: { id: 'oyoun', ar: 'العيون', en: 'Al-Oyoun', lat: 24.5640, lng: 39.5590 },
+  awali: { id: 'awali', ar: 'العوالي', en: 'Al-Awali', lat: 24.4330, lng: 39.6330 },
+  quba: { id: 'quba', ar: 'قباء', en: 'Quba', lat: 24.4390, lng: 39.6170 },
+  aqool: { id: 'aqool', ar: 'العاقول', en: 'Al-Aqool', lat: 24.5010, lng: 39.4880 },
+  other: { id: 'other', ar: 'حي آخر', en: 'Other', lat: 24.4672, lng: 39.6111 },
 };
+export const MADINAH_CENTER = { lat: 24.4672, lng: 39.6111 };
+export const CITIES = ['المدينة المنورة', 'ينبع', 'العلا', 'بدر', 'خيبر', 'الحناكية', 'المهد'];
+export const FARM_ACTIVITIES = ['زراعة النخيل والتمور', 'زراعة مختلطة (نخيل وخضروات)', 'مشتل نخيل', 'أخرى'];
+export const ENTITY_TYPES = ['مصنع', 'شركة', 'جهة حكومية', 'منشأة سياحية', 'منشأة إعادة تدوير', 'جهة تصنيع منتجات'];
+export const WASTE_TYPES_ORDER = ['fronds', 'midribs', 'fibre', 'pruning', 'other'];
 
 // ------------------------------------------------------------------ products
 const AR = {

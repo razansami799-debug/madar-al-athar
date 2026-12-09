@@ -141,7 +141,7 @@ export default function ARView() {
     return (
       <div className="min-h-screen grid place-items-center p-6 text-center bg-sand">
         <div><Box className="mx-auto text-gold" size={36} /><h1 className="font-bold text-xl mt-2">{p ? 'النموذج ثلاثي الأبعاد لهذا المنتج قيد الإعداد' : 'المنتج غير موجود'}</h1>
-          <Link className="btn btn-primary mt-4" to="/products">كل المنتجات</Link></div>
+          <Link className="btn btn-primary mt-4" to="/company/products">التصاميم والمنتجات</Link></div>
       </div>
     );
   }
@@ -152,7 +152,7 @@ export default function ARView() {
   return (
     <div className="fixed inset-0 flex flex-col bg-sand">
       <header className="flex items-center gap-2 px-3 py-2 bg-white/90 backdrop-blur border-b border-line" style={{ paddingTop: 'max(8px, env(safe-area-inset-top))' }}>
-        <button className="btn btn-ghost btn-sm" onClick={() => (window.history.length > 1 ? nav(-1) : nav(`/products/${p.id}`))} aria-label="رجوع"><ArrowRight size={17} /></button>
+        <button className="btn btn-ghost btn-sm" onClick={() => (window.history.length > 1 ? nav(-1) : nav(`/company/products/${p.id}`))} aria-label="رجوع"><ArrowRight size={17} /></button>
         <div className="min-w-0 flex-1">
           <div className="font-bold text-olive-deep truncate">{p.name}</div>
           <div className="text-xs text-muted num truncate">المقاس الحقيقي: {formatDims(p.dims)}</div>

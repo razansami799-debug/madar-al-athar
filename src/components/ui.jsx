@@ -8,12 +8,12 @@ export function DemoBadge({ children = 'بيانات تجريبية', className 
 export function SimBadge({ children = 'محاكاة', className = '' }) {
   return <span className={`chip bg-sage/40 text-olive-deep border border-sage ${className}`}><Info size={13} />{children}</span>;
 }
-export function Tone({ tone = 'olive', children, className = '' }) {
+export function Tone({ tone = 'olive', children, className = '', ...rest }) {
   const t = {
     olive: 'bg-olive/10 text-olive border-olive/20', gold: 'bg-gold/12 text-[#8a6533] border-gold/30',
     muted: 'bg-line/60 text-muted border-line', red: 'bg-red-50 text-red-800 border-red-200',
   }[tone];
-  return <span className={`chip border ${t} ${className}`}>{children}</span>;
+  return <span {...rest} className={`chip border ${t} ${className}`}>{children}</span>;
 }
 
 export function PageHeader({ eyebrow, title, subtitle, actions, children }) {

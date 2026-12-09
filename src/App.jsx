@@ -1,23 +1,29 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import { Loader2 } from 'lucide-react';
-import Layout from './components/Layout';
-import Home from './pages/Home';
+import PortalLayout, { PublicLayout } from './components/Layout';
+import Gateway from './pages/Gateway';
 
-const Farmer = lazy(() => import('./pages/Farmer'));
-const RegisterWaste = lazy(() => import('./pages/RegisterWaste'));
-const MyWaste = lazy(() => import('./pages/MyWaste'));
-const Recommendations = lazy(() => import('./pages/Recommendations'));
-const Products = lazy(() => import('./pages/Products'));
-const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const FarmerSetup = lazy(() => import('./pages/farmer/Setup'));
+const FarmerDashboard = lazy(() => import('./pages/farmer/Dashboard'));
+const RegisterWaste = lazy(() => import('./pages/farmer/Register'));
+const MyWaste = lazy(() => import('./pages/farmer/MyWaste'));
+const FarmerRequests = lazy(() => import('./pages/farmer/Requests'));
+const Wallet = lazy(() => import('./pages/farmer/Wallet'));
+const Certificate = lazy(() => import('./pages/farmer/Certificate'));
+const FarmerProfile = lazy(() => import('./pages/farmer/Profile'));
+
+const CompanySetup = lazy(() => import('./pages/company/Profile').then((m) => ({ default: m.CompanySetup })));
+const CompanyProfile = lazy(() => import('./pages/company/Profile'));
+const CompanyDashboard = lazy(() => import('./pages/company/Dashboard'));
+const Market = lazy(() => import('./pages/company/Market'));
+const CompanyRequests = lazy(() => import('./pages/company/Requests'));
+const Products = lazy(() => import('./pages/company/Products'));
+const ProductDetail = lazy(() => import('./pages/company/ProductDetail'));
+const Projects = lazy(() => import('./pages/company/Projects'));
+
 const ARView = lazy(() => import('./pages/ARView'));
-const Companies = lazy(() => import('./pages/Companies'));
-const WasteMarket = lazy(() => import('./pages/WasteMarket'));
-const Wallet = lazy(() => import('./pages/Wallet'));
-const Certificate = lazy(() => import('./pages/Certificate'));
-const Tourist = lazy(() => import('./pages/Tourist'));
 const Story = lazy(() => import('./pages/Story'));
-const FontSettings = lazy(() => import('./pages/FontSettings'));
 const Status = lazy(() => import('./pages/Status'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -29,22 +35,35 @@ export default function App() {
   return (
     <Suspense fallback={<Fallback />}>
       <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="farmer" element={<Farmer />} />
-          <Route path="farmer/register" element={<RegisterWaste />} />
-          <Route path="farmer/waste" element={<MyWaste />} />
-          <Route path="farmer/recommendations/:recordId" element={<Recommendations />} />
-          <Route path="products" element={<Products />} />
-          <Route path="products/:id" element={<ProductDetail />} />
-          <Route path="ar/:id" element={<ARView />} />
-          <Route path="companies" element={<Companies />} />
-          <Route path="waste" element={<WasteMarket />} />
+        <Route index element={<Gateway />} />
+
+        <Route path="farmer" element={<PortalLayout role="farmer" />}>
+          <Route index element={<FarmerDashboard />} />
+          <Route path="setup" element={<FarmerSetup />} />
+          <Route path="register" element={<RegisterWaste />} />
+          <Route path="waste" element={<MyWaste />} />
+          <Route path="requests" element={<FarmerRequests />} />
           <Route path="wallet" element={<Wallet />} />
           <Route path="certificate" element={<Certificate />} />
-          <Route path="tourist" element={<Tourist />} />
+          <Route path="profile" element={<FarmerProfile />} />
+          <Route path="*" element={<Navigate to="/farmer" replace />} />
+        </Route>
+
+        <Route path="company" element={<PortalLayout role="company" />}>
+          <Route index element={<CompanyDashboard />} />
+          <Route path="setup" element={<CompanySetup />} />
+          <Route path="market" element={<Market />} />
+          <Route path="requests" element={<CompanyRequests />} />
+          <Route path="products" element={<Products />} />
+          <Route path="products/:id" element={<ProductDetail />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="profile" element={<CompanyProfile />} />
+          <Route path="*" element={<Navigate to="/company" replace />} />
+        </Route>
+
+        <Route element={<PublicLayout />}>
+          <Route path="ar/:id" element={<ARView />} />
           <Route path="story/:id" element={<Story />} />
-          <Route path="settings/fonts" element={<FontSettings />} />
           <Route path="status" element={<Status />} />
           <Route path="*" element={<NotFound />} />
         </Route>

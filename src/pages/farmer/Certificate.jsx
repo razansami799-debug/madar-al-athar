@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Award, FileDown, ImageDown, Loader2, Lock } from 'lucide-react';
-import { useApp } from '../state/AppState';
-import { WASTE_MATERIALS, fmtKg } from '../data/catalog';
-import { PageHeader, Notice, Empty, DemoBadge } from '../components/ui';
-import { certificatePreview, downloadCertificatePDF, downloadCertificatePNG } from '../lib/certificate';
-import { impactOf } from '../lib/recommend';
-import { fmtDate } from '../lib/files';
+import { useApp } from '../../state/AppState';
+import { WASTE_MATERIALS, fmtKg } from '../../data/catalog';
+import { PageHeader, Notice, Empty, DemoBadge } from '../../components/ui';
+import { certificatePreview, downloadCertificatePDF, downloadCertificatePNG } from '../../lib/certificate';
+import { impactOf } from '../../lib/recommend';
+import { fmtDate } from '../../lib/files';
 
 export default function Certificate() {
-  const { state, derived, toast } = useApp();
+  const { derived, toast } = useApp();
+  const fp = derived.farmerProfile;
   const [img, setImg] = useState(null);
   const [busy, setBusy] = useState('');
-  const verified = derived.verified;
+  const verified = useMemo(() => derived.completedFarmer.map((r) => ({ material: r.listing?.material, verifiedAt: r.completedAt, kg: r.receivedKg })), [derived.completedFarmer]);
   const kg = derived.verifiedKg;
 
   const data = useMemo(() => {
@@ -20,15 +21,15 @@ export default function Certificate() {
     const imp = impactOf(kg);
     const last = verified.map((r) => r.verifiedAt).sort().pop();
     return {
-      name: state.farmer.name,
-      location: state.farmer.locationLabel,
+      name: fp.name,
+      location: `${fp.farmName} — ${derived.districtLabel(fp)}، ${fp.city}`,
       kgText: fmtKg(kg),
       contribution: `المواد: ${mats} — ${verified.length} توريد موثّق — يعادل تقديريًا مخلفات ${imp.palmsEquivalent.toFixed(0)} نخلة سنويًا`,
       ref: `MDR-C-${(last || '').slice(0, 10).replace(/-/g, '')}-${String(Math.round(kg)).padStart(5, '0')}`,
       date: fmtDate(new Date().toISOString()),
       status: 'بيانات تجريبية (MVP)',
     };
-  }, [verified, kg, state.farmer]);
+  }, [verified, kg, fp, derived.districtLabel]);
 
   useEffect(() => {
     if (!verified.length) return;
@@ -48,7 +49,7 @@ export default function Certificate() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة المزارع" title="شهادة الاستدامة" subtitle="تُصدر الشهادة من التوريدات الموثّقة بالوزن فقط — لا تُحتسب المخلفات المسجّلة غير المستلمة."
+      <PageHeader eyebrow="بوابة المزارعين" title="شهادة الاستدامة" subtitle="تُصدر الشهادة من التوريدات المكتملة المؤكَّدة بالوزن فقط — لا تُحتسب المخلفات المسجّلة غير المستلمة."
         actions={verified.length > 0 && <>
           <button className="btn btn-primary" onClick={() => run('pdf')} disabled={!!busy}>{busy === 'pdf' ? <Loader2 size={17} className="animate-spin" /> : <FileDown size={17} />}تنزيل PDF</button>
           <button className="btn btn-ghost" onClick={() => run('png')} disabled={!!busy}>{busy === 'png' ? <Loader2 size={17} className="animate-spin" /> : <ImageDown size={17} />}PNG</button>
@@ -56,7 +57,7 @@ export default function Certificate() {
         <DemoBadge className="mt-3" />
       </PageHeader>
       {verified.length === 0 ? (
-        <Empty icon={Lock} title="لا توجد توريدات موثّقة بعد" text="تصبح الشهادة متاحة بعد أن تؤكد جهة مستلمة وزن توريد واحد على الأقل." action={<Link to="/farmer/waste" className="btn btn-primary">مخلفاتي</Link>} />
+        <Empty icon={Lock} title="لا توجد توريدات موثّقة بعد" text="تصبح الشهادة متاحة بعد اكتمال توريد واحد على الأقل وتأكيد الجهة لاستلامه بالوزن." action={<Link to="/farmer/requests" className="btn btn-primary">طلبات التوريد</Link>} />
       ) : (
         <>
           <div className="card p-2 bg-white">

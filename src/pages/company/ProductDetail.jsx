@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router';
+import { useParams, Link, useNavigate } from 'react-router';
 import { ScanLine, Download, FileText, Ruler, Clock, Layers, Hammer, StickyNote, Handshake, Box, Image as ImageIcon, PencilRuler, Smartphone, ClipboardList, Factory, Calculator, Palette, Wrench, Leaf } from 'lucide-react';
-import { productById, formatDims, fmtKg, fmtBytes, PALM_PARTS } from '../data/catalog';
-import { DEMO_COMPANIES } from '../data/demo';
-import { useApp } from '../state/AppState';
-import { PageHeader, Section, Tone, Modal, Notice, Empty, DemoBadge } from '../components/ui';
-import ModelStage from '../components/ModelStage';
-import QR from '../components/QR';
-import { downloadCSV } from '../lib/files';
+import { productById, formatDims, fmtKg, fmtBytes, PALM_PARTS } from '../../data/catalog';
+import { WorkflowStrip } from './Dashboard';
+import { useApp } from '../../state/AppState';
+import { PageHeader, Section, Tone, Modal, Notice, Empty } from '../../components/ui';
+import ModelStage from '../../components/ModelStage';
+import QR from '../../components/QR';
+import { downloadCSV } from '../../lib/files';
 
 const MAKE_AR = ['جمع المخلفات الزراعية وفرزها', 'التنظيف والتجفيف', 'معالجة المواد وتحضيرها', 'تشكيل العناصر الإنشائية',
   'النسج والتجميع', 'التثبيت وربط المكونات', 'تطبيق التشطيبات الواقية', 'التركيب النهائي في الموقع'];
@@ -45,14 +45,15 @@ function SpecTable({ head, rows, cols }) {
 export default function ProductDetail() {
   const { id } = useParams();
   const p = productById(id);
-  const { actions, toast } = useApp();
+  const { actions, toast, derived } = useApp();
+  const navTo = useNavigate();
   const [tab, setTab] = useState('3d');
   const [reqOpen, setReqOpen] = useState(false);
   const [lightbox, setLightbox] = useState(null);
-  const [form, setForm] = useState({ company: 'c2', units: 1, site: '', message: '' });
+  const [form, setForm] = useState({ units: 1, site: '', city: 'المدينة المنورة', message: '', supplyIds: [] });
 
   const palmRows = useMemo(() => Object.entries(p?.palm || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), [p]);
-  if (!p) return <div className="max-w-3xl mx-auto px-4 py-10"><Empty title="المنتج غير موجود" action={<Link to="/products" className="btn btn-primary">كل المنتجات</Link>} /></div>;
+  if (!p) return <div className="max-w-3xl mx-auto px-4 py-10"><Empty title="المنتج غير موجود" action={<Link to="/company/products" className="btn btn-primary">التصاميم والمنتجات</Link>} /></div>;
   const arUrl = `${window.location.origin}/ar/${p.id}`;
   const totalPalm = palmRows.reduce((s, [, v]) => s + v, 0);
   const totalRaw = Object.values(p.raw || {}).reduce((s, v) => s + v, 0);
@@ -65,22 +66,25 @@ export default function ProductDetail() {
     { label: 'palm_part', key: 'palm_part' }, { label: 'qty', key: 'qty' }, { label: 'size_mm', key: 'size_mm' }, { label: 'mass_kg', key: 'mass_kg' },
   ], `${p.code}_BOM.csv`);
 
+  const completedSupplies = derived.companyRequests.filter((r) => r.status === 'completed');
   const submit = (e) => {
     e.preventDefault();
     if (!form.site.trim()) { toast('أدخل موقع التركيب المقترح', 'error'); return; }
-    actions.addRequest({ company: form.company, product: p.code, units: Number(form.units) || 1, site: form.site.trim(), message: form.message.trim() });
+    const units = Math.max(1, Math.min(50, Number(form.units) || 1));
+    const id = actions.addProject({ product: p.code, units, site: form.site.trim(), city: form.city.trim() || 'المدينة المنورة', notes: form.message.trim(), supplyIds: form.supplyIds });
     setReqOpen(false);
-    setForm({ company: 'c2', units: 1, site: '', message: '' });
-    toast('تم إرسال طلب التعاون (محفوظ في هذا المتصفح). يمكن متابعته من بوابة الشركات.');
+    setForm({ units: 1, site: '', city: 'المدينة المنورة', message: '', supplyIds: [] });
+    toast(`تم إنشاء طلب التصنيع ${id} — تابعه من «المشاريع»`);
+    navTo('/company/projects');
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
-      <nav className="text-sm text-muted mb-3"><Link to="/products" className="hover:text-olive">المنتجات</Link> / <span className="ltr">{p.code}</span></nav>
+      <nav className="text-sm text-muted mb-3"><Link to="/company/products" className="hover:text-olive">التصاميم والمنتجات</Link> / <span className="ltr">{p.code}</span></nav>
       <PageHeader eyebrow={p.categoryAr} title={p.name} subtitle={p.tagline}
         actions={<>
-          {p.available3D && <Link to={`/ar/${p.id}`} className="btn btn-gold"><ScanLine size={18} />اعرض في موقعي</Link>}
-          <button className="btn btn-primary" onClick={() => setReqOpen(true)}><Handshake size={18} />طلب تعاون</button>
+          {p.available3D && <Link to={`/ar/${p.id}`} className="btn btn-gold" data-testid="ar-button"><ScanLine size={18} />اعرض التصميم في موقعي</Link>}
+          <button className="btn btn-primary" onClick={() => setReqOpen(true)}><Handshake size={18} />طلب تصنيع</button>
         </>}>
         <div className="flex flex-wrap gap-2 mt-3">
           <span className="chip bg-white border border-line ltr text-xs">{p.code} · {p.nameEn}</span>
@@ -89,6 +93,7 @@ export default function ProductDetail() {
         </div>
       </PageHeader>
 
+      <WorkflowStrip className="mb-5" />
       <div className="grid lg:grid-cols-[1fr_360px] gap-6">
         <div className="min-w-0">
           <div className="flex gap-1 overflow-x-auto pb-2 mb-3 -mx-1 px-1" role="tablist">
@@ -285,19 +290,27 @@ export default function ProductDetail() {
         </aside>
       </div>
 
-      <Modal open={reqOpen} onClose={() => setReqOpen(false)} title={`طلب تعاون — ${p.name}`}>
+      <Modal open={reqOpen} onClose={() => setReqOpen(false)} title={`طلب تصنيع — ${p.name}`}>
         <form onSubmit={submit} className="space-y-3">
-          <Notice tone="warn">الجهات في هذا العرض <b>تجريبية وخيالية</b>. يُحفظ الطلب في متصفحك فقط ولا يُرسل لأي جهة حقيقية.</Notice>
-          <div><label className="label" htmlFor="rc">الجهة الطالبة <DemoBadge className="ms-1" /></label>
-            <select id="rc" className="input" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })}>
-              {DEMO_COMPANIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select></div>
+          <Notice>يُنشئ مشروعًا في «المشاريع» لمتابعة التصميم والتصنيع والتركيب. محفوظ في هذا المتصفح فقط (نسخة تجريبية).</Notice>
           <div className="grid grid-cols-2 gap-3">
-            <div><label className="label" htmlFor="ru">عدد الوحدات</label><input id="ru" type="number" min="1" max="100" className="input num" value={form.units} onChange={(e) => setForm({ ...form, units: e.target.value })} /></div>
-            <div><label className="label" htmlFor="rs">موقع التركيب</label><input id="rs" className="input" placeholder="مثال: ساحة الاستقبال" value={form.site} onChange={(e) => setForm({ ...form, site: e.target.value })} /></div>
+            <div><label className="label" htmlFor="ru">عدد الوحدات</label><input id="ru" type="number" min="1" max="50" className="input num" value={form.units} onChange={(e) => setForm({ ...form, units: e.target.value })} /></div>
+            <div><label className="label" htmlFor="rcity">المدينة</label><input id="rcity" className="input" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></div>
           </div>
-          <div><label className="label" htmlFor="rm">ملاحظات</label><textarea id="rm" rows="3" className="input" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
-          <button className="btn btn-primary w-full" type="submit"><Handshake size={18} />إرسال الطلب</button>
+          <div><label className="label" htmlFor="rs">موقع التركيب (الوجهة السياحية)</label><input id="rs" className="input" placeholder="مثال: ساحة المطعم الخارجي — قباء" value={form.site} onChange={(e) => setForm({ ...form, site: e.target.value })} /></div>
+          <fieldset>
+            <legend className="label">ربط بتوريدات مكتملة <span className="text-muted font-normal text-xs">(اختياري — لإثبات مصدر المادة في قصة المنتج)</span></legend>
+            {completedSupplies.length === 0 ? <p className="text-xs text-muted">لا توجد توريدات مكتملة لمنشأتكم بعد.</p> : (
+              <div className="space-y-1.5">{completedSupplies.map((r) => (
+                <label key={r.id} className="flex items-center gap-2 text-sm p-2 rounded-xl border border-line bg-white">
+                  <input type="checkbox" className="accent-[#3D4A26]" checked={form.supplyIds.includes(r.id)} onChange={(e) => setForm({ ...form, supplyIds: e.target.checked ? [...form.supplyIds, r.id] : form.supplyIds.filter((x) => x !== r.id) })} />
+                  <code className="ltr text-xs">{r.id}</code> — <span className="num">{fmtKg(r.receivedKg)}</span>
+                </label>
+              ))}</div>
+            )}
+          </fieldset>
+          <div><label className="label" htmlFor="rm">ملاحظات</label><textarea id="rm" rows="2" className="input" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
+          <button className="btn btn-primary w-full" type="submit" data-testid="submit-project"><Handshake size={18} />إرسال طلب التصنيع</button>
         </form>
       </Modal>
       <Modal open={Boolean(lightbox)} onClose={() => setLightbox(null)} title={lightbox?.label || ''} wide>
