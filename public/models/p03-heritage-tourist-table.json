@@ -1,0 +1,25 @@
+{
+ "base": "p03-heritage-tourist-table",
+ "glb": "p03-heritage-tourist-table.glb",
+ "glb_bytes": 3716976,
+ "usdz": "p03-heritage-tourist-table.usdz",
+ "usdz_bytes": 2505055,
+ "dims_m": [
+  1.6,
+  0.9,
+  0.74
+ ],
+ "bbox_min": [
+  -0.8,
+  -0.45,
+  0.0
+ ],
+ "bbox_max": [
+  0.8,
+  0.45,
+  0.74
+ ],
+ "triangles": 126504,
+ "objects": 10,
+ "removed_below_ground": 0
+}

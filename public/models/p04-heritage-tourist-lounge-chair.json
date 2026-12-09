@@ -1,0 +1,25 @@
+{
+ "base": "p04-heritage-tourist-lounge-chair",
+ "glb": "p04-heritage-tourist-lounge-chair.glb",
+ "glb_bytes": 3648156,
+ "usdz": "p04-heritage-tourist-lounge-chair.usdz",
+ "usdz_bytes": 2678940,
+ "dims_m": [
+  0.748,
+  0.83,
+  0.887
+ ],
+ "bbox_min": [
+  -0.374,
+  -0.455,
+  0.0
+ ],
+ "bbox_max": [
+  0.374,
+  0.375,
+  0.887
+ ],
+ "triangles": 105818,
+ "objects": 11,
+ "removed_below_ground": 0
+}

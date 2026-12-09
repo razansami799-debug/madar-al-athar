@@ -8,7 +8,7 @@ function loadImg(src) {
 }
 
 function fontStack(weight, size) {
-  const fam = document.documentElement.dataset.madinahFont === 'loaded' ? '"MadinahOfficial", "Tajawal"' : '"Tajawal"';
+  const fam = '"Readex Pro", "Tajawal"';
   return `${weight} ${size}px ${fam}, sans-serif`;
 }
 

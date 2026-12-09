@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { Camera, Upload, Image as ImageIcon, Sparkles, Loader2, Check, ChevronRight, ChevronLeft, MapPin, Scale, Video, X, CircleCheck, Recycle, Plus } from 'lucide-react';
+import { Camera, Upload, Image as ImageIcon, Sparkles, Loader2, Check, ChevronRight, ChevronLeft, MapPin, Scale, Video, X, CircleCheck, Recycle, Plus, Sprout } from 'lucide-react';
 import { useApp } from '../../state/AppState';
 import { WASTE_MATERIALS, WASTE_TYPES_ORDER, QUALITIES, LOCATIONS, fmtKg } from '../../data/catalog';
 import { classify, fileToCompressedDataURL, thumbnail } from '../../lib/classify';
@@ -34,8 +34,12 @@ export default function RegisterWaste() {
   const [material, setMaterial] = useState(null);
   const [quality, setQuality] = useState(null);
   const [quantity, setQuantity] = useState('');
-  const [district, setDistrict] = useState(fp.district || 'oyoun');
-  const [districtText, setDistrictText] = useState(fp.districtText || '');
+  const farms = derived.farms.length ? derived.farms : [{ ...fp, id: '', name: fp.farmName }];
+  const [farmId, setFarmId] = useState(derived.primaryFarm?.id || farms[0].id);
+  const farm = farms.find((f) => f.id === farmId) || farms[0];
+  const [district, setDistrict] = useState(farm.district || 'oyoun');
+  const [districtText, setDistrictText] = useState(farm.districtText || '');
+  const pickFarm = (f) => { setFarmId(f.id); setDistrict(f.district || 'oyoun'); setDistrictText(f.districtText || ''); setEditLoc(false); };
   const [editLoc, setEditLoc] = useState(false);
   const [cam, setCam] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -46,7 +50,7 @@ export default function RegisterWaste() {
 
   const reset = () => {
     setStep(0); setImage(null); setSampleMaterial(null); setAi(null); setMaterial(null); setQuality(null); setQuantity('');
-    setDistrict(fp.district || 'oyoun'); setDistrictText(fp.districtText || ''); setEditLoc(false); setSaved(null); setSaving(false);
+    setDistrict(farm.district || 'oyoun'); setDistrictText(farm.districtText || ''); setEditLoc(false); setSaved(null); setSaving(false);
   };
 
   const onFile = async (file) => {
@@ -83,11 +87,11 @@ export default function RegisterWaste() {
     try {
       const thumb = sampleMaterial ? image : await thumbnail(image, 520);
       const l = actions.addListing({
-        material, quality, quantity: qty, district, districtText: district === 'other' ? districtText.trim() : '',
+        material, quality, quantity: qty, farmId: farm.id || undefined, district, districtText: district === 'other' ? districtText.trim() : '',
         image: thumb, sample: Boolean(sampleMaterial), ai: { source: ai?.source, suggested: ai?.material, confidence: ai?.confidence },
       });
       setSaved(l);
-      toast(`تم تسجيل المخلفات برقم ${l.id} — أصبحت ظاهرة في بوابة الجهات`);
+      toast(`تم تسجيل المخلفات برقم ${l.id} — أصبحت ظاهرة للشركة المصنّعة`);
     } catch {
       toast('تعذّر الحفظ (قد تكون مساحة التخزين ممتلئة). حاول بصورة أصغر.', 'error');
       setSaving(false);
@@ -118,7 +122,7 @@ export default function RegisterWaste() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="تسجيل المخلفات الزراعية" />
+      <PageHeader eyebrow="بوابة المزارع" title="تسجيل المخلفات الزراعية" />
       <ol className="grid grid-cols-6 gap-1 mb-5" aria-label="خطوات التسجيل">
         {STEPS.map((s, i) => (
           <li key={s} className="text-center" aria-current={i === step ? 'step' : undefined}>
@@ -229,12 +233,22 @@ export default function RegisterWaste() {
 
         {step === 4 && (
           <div>
-            <h2 className="font-bold text-lg mb-3">الموقع</h2>
+            <h2 className="font-bold text-lg mb-1">المزرعة والموقع</h2>
+            <p className="text-sm text-muted mb-3">اختر المزرعة التي جُمعت منها المخلفات.</p>
+            <div className="grid sm:grid-cols-2 gap-2 mb-3" role="radiogroup" aria-label="اختر المزرعة" data-testid="farm-select">
+              {farms.map((f) => (
+                <Choice key={f.id || 'p'} active={f.id === farm.id} onClick={() => pickFarm(f)} testid={`farm-opt-${f.id}`}>
+                  <span className="w-9 h-9 rounded-xl border border-gold text-gold grid place-items-center shrink-0"><Sprout size={18} /></span>
+                  <span className="min-w-0"><span className="block font-bold truncate">{f.name}</span><span className="block text-xs text-muted">{f.district === 'other' ? f.districtText : LOCATIONS[f.district]?.ar}</span></span>
+                </Choice>
+              ))}
+            </div>
+            <Link to="/farmer/farms" className="text-xs font-bold text-olive underline inline-flex items-center gap-1 mb-3"><Plus size={13} />إضافة مزرعة جديدة</Link>
             <div className="card-soft p-4 flex items-start gap-3">
               <MapPin className="text-gold shrink-0 mt-0.5" size={20} />
               <div className="flex-1 text-sm">
-                <div className="font-bold">{fp.farmName}</div>
-                <div className="text-muted">{placeLabel}، {fp.city} — {fp.region}</div>
+                <div className="font-bold">{farm.name}</div>
+                <div className="text-muted">{placeLabel}، {farm.city || fp.city} — {farm.region || fp.region}</div>
               </div>
               {!editLoc && <button className="btn btn-ghost btn-sm" onClick={() => setEditLoc(true)}>تعديل</button>}
             </div>
@@ -245,7 +259,7 @@ export default function RegisterWaste() {
                 {district === 'other' && <div><label className="label" htmlFor="rl-t">اسم الحي</label><input id="rl-t" className="input" value={districtText} onChange={(e) => setDistrictText(e.target.value)} /></div>}
               </div>
             )}
-            <p className="text-xs text-muted mt-3">يُستخدم موقع المزرعة المحفوظ تلقائيًا. يظهر للجهات الحيّ فقط دون الموقع الدقيق أو بياناتك الشخصية.</p>
+            <p className="text-xs text-muted mt-3">يُستخدم موقع المزرعة المختارة تلقائيًا. يظهر للجهات الحيّ فقط دون الموقع الدقيق أو بياناتك الشخصية.</p>
           </div>
         )}
 
@@ -258,8 +272,8 @@ export default function RegisterWaste() {
                 <dt className="text-muted">نوع المخلفات</dt><dd className="font-bold">{WASTE_MATERIALS[material]?.ar}</dd>
                 <dt className="text-muted">الكمية</dt><dd className="font-bold num">{fmtKg(qty)}</dd>
                 <dt className="text-muted">الجودة</dt><dd className="font-bold">{QUALITIES[quality]?.ar}</dd>
-                <dt className="text-muted">المزرعة</dt><dd className="font-bold">{fp.farmName}</dd>
-                <dt className="text-muted">الموقع</dt><dd className="font-bold">{placeLabel}، {fp.city}</dd>
+                <dt className="text-muted">المزرعة</dt><dd className="font-bold">{farm.name}</dd>
+                <dt className="text-muted">الموقع</dt><dd className="font-bold">{placeLabel}، {farm.city || fp.city}</dd>
                 <dt className="text-muted">تاريخ التسجيل</dt><dd className="font-bold">{fmtDate(today)}</dd>
               </dl>
             </div>

@@ -44,7 +44,7 @@ export default function CompanyRequests() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة الجهات والشركات" title="طلبات التوريد" subtitle="تتبّع طلباتكم من الإرسال حتى اكتمال التوريد. يكتمل التوريد بتأكيدكم للاستلام والوزن الفعلي."
+      <PageHeader eyebrow="بوابة الشركة المصنّعة" title="طلبات التوريد" subtitle="تتبّع طلباتكم من الإرسال حتى اكتمال التوريد. يكتمل التوريد بتأكيدكم للاستلام والوزن الفعلي."
         actions={<Link to="/company/market" className="btn btn-primary"><Send size={17} />طلب توريد جديد</Link>} />
       {R.length === 0 && <Empty icon={Handshake} title="لا توجد طلبات بعد" action={<Link to="/company/market" className="btn btn-primary btn-sm">استعراض المخلفات المتاحة</Link>} />}
       {GROUPS.map((g) => {

@@ -22,6 +22,16 @@ const CompanyRequests = lazy(() => import('./pages/company/Requests'));
 const Products = lazy(() => import('./pages/company/Products'));
 const ProductDetail = lazy(() => import('./pages/company/ProductDetail'));
 const Projects = lazy(() => import('./pages/company/Projects'));
+const CompanyInbox = lazy(() => import('./pages/company/Inbox'));
+const Farms = lazy(() => import('./pages/farmer/Farms'));
+
+const ClientSetup = lazy(() => import('./pages/client/Profile').then((m) => ({ default: m.ClientSetup })));
+const ClientProfile = lazy(() => import('./pages/client/Profile'));
+const ClientDashboard = lazy(() => import('./pages/client/Dashboard'));
+const Catalog = lazy(() => import('./pages/client/Catalog'));
+const ProductView = lazy(() => import('./pages/client/ProductView'));
+const ClientOrders = lazy(() => import('./pages/client/Orders'));
+const ClientMessages = lazy(() => import('./pages/client/Messages'));
 
 const ARView = lazy(() => import('./pages/ARView'));
 const Story = lazy(() => import('./pages/Story'));
@@ -38,7 +48,7 @@ export default function App() {
       <Routes>
         <Route index element={<Landing />} />
         <Route path="login/:role" element={<Login />} />
-        <Route path="login" element={<Navigate to="/#roles" replace />} />
+        <Route path="login" element={<Navigate to="/" replace />} />
 
         <Route path="farmer" element={<PortalLayout role="farmer" />}>
           <Route index element={<FarmerDashboard />} />
@@ -48,6 +58,7 @@ export default function App() {
           <Route path="requests" element={<FarmerRequests />} />
           <Route path="wallet" element={<Wallet />} />
           <Route path="certificate" element={<Certificate />} />
+          <Route path="farms" element={<Farms />} />
           <Route path="profile" element={<FarmerProfile />} />
           <Route path="*" element={<Navigate to="/farmer" replace />} />
         </Route>
@@ -60,8 +71,20 @@ export default function App() {
           <Route path="products" element={<Products />} />
           <Route path="products/:id" element={<ProductDetail />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="inbox" element={<CompanyInbox />} />
           <Route path="profile" element={<CompanyProfile />} />
           <Route path="*" element={<Navigate to="/company" replace />} />
+        </Route>
+
+        <Route path="client" element={<PortalLayout role="client" />}>
+          <Route index element={<ClientDashboard />} />
+          <Route path="setup" element={<ClientSetup />} />
+          <Route path="catalog" element={<Catalog />} />
+          <Route path="catalog/:id" element={<ProductView />} />
+          <Route path="orders" element={<ClientOrders />} />
+          <Route path="messages" element={<ClientMessages />} />
+          <Route path="profile" element={<ClientProfile />} />
+          <Route path="*" element={<Navigate to="/client" replace />} />
         </Route>
 
         <Route element={<PublicLayout />}>

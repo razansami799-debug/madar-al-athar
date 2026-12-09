@@ -49,7 +49,7 @@ export default function Certificate() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="شهادة الاستدامة" subtitle="تُصدر الشهادة من التوريدات المكتملة المؤكَّدة بالوزن فقط — لا تُحتسب المخلفات المسجّلة غير المستلمة."
+      <PageHeader eyebrow="بوابة المزارع" title="شهادة الاستدامة" subtitle="تُصدر الشهادة من التوريدات المكتملة المؤكَّدة بالوزن فقط — لا تُحتسب المخلفات المسجّلة غير المستلمة."
         actions={verified.length > 0 && <>
           <button className="btn btn-primary" onClick={() => run('pdf')} disabled={!!busy}>{busy === 'pdf' ? <Loader2 size={17} className="animate-spin" /> : <FileDown size={17} />}تنزيل PDF</button>
           <button className="btn btn-ghost" onClick={() => run('png')} disabled={!!busy}>{busy === 'png' ? <Loader2 size={17} className="animate-spin" /> : <ImageDown size={17} />}PNG</button>

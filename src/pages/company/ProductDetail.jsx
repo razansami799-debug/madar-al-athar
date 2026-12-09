@@ -197,8 +197,8 @@ export default function ProductDetail() {
                 {p.files.find((f) => f.label.startsWith('BOQ')) && <a className="btn btn-ghost btn-sm" href={p.files.find((f) => f.label.startsWith('BOQ')).path} download><Download size={15} />BOQ CSV</a>}</div>
               <SpecTable head={['Ref', 'Description', 'Unit', 'Qty', 'Rate', 'Amount (SAR)']} cols={820}
                 rows={p.spec.boq.map((b) => (b.unit ? [b.ref, b.desc, b.unit, b.qty, b.rate, sar(b.amount)] : [<b key="r">{b.ref}</b>, <b key="d">{b.desc}</b>, '', '', '', '']))} />
-              <h3 className="font-bold mt-4 mb-2 text-sm">جدول الحديد</h3>
-              <SpecTable head={['Steel item', 'kg']} rows={[...p.spec.steel, [<b key="s">Total</b>, <b key="k">{p.spec.steel_kg}</b>]]} />
+              <h3 className="font-bold mt-4 mb-2 text-sm">{p.spec.category === 'furniture' ? 'جدول الخشب (مادة مساندة)' : 'جدول الحديد'}</h3>
+              <SpecTable head={[p.spec.category === 'furniture' ? 'Timber item' : 'Steel item', 'kg']} rows={[...p.spec.steel, [<b key="s">Total</b>, <b key="k">{p.spec.category === 'furniture' ? Math.round(p.spec.timber_kg) : p.spec.steel_kg}</b>]]} />
               <h3 className="font-bold mt-5 mb-1 text-sm">قائمة المكوّنات المستخرجة من النموذج ثلاثي الأبعاد</h3>
             </div>
           )}

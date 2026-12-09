@@ -6,10 +6,14 @@
 export const DEMO_CREDENTIALS = {
   farmer: { nationalId: '1234567890', mobile: '0501234567' },
   company: { cr: '1010000000', mobile: '0509876543' },
+  client: { cr: '4650000000', mobile: '0551234567' },
 };
 
 export const FARMER_ID = 'farmer-demo';
 export const COMPANY_ID = 'company-demo';
+export const CLIENT_ID = 'client-demo';
+// Shown as the manufacturer until the company portal saves its own profile.
+export const DEFAULT_MANUFACTURER = 'ورشة مدار للتصنيع (تجريبية)';
 
 export const REWARDS = [
   { id: 'transport', ar: 'خصم نقل المخلفات', desc: 'خصم على رحلة نقل واحدة من المزرعة إلى مركز الاستلام.', cost: 150, icon: 'Truck' },
@@ -24,6 +28,12 @@ export const DEMO_COMPANIES = [
   { id: 'c4', name: 'مركز فرز المخلفات (تجريبي)', type: 'منشأة إعادة تدوير' },
 ];
 
+// Fictional tourism venues (clients) that appear in the manufacturer's orders and inbox.
+export const DEMO_CLIENTS = [
+  { id: 'v1', name: 'منتجع الواحة التراثي (تجريبي)', type: 'منتجع ونُزل ريفي', district: 'awali' },
+  { id: 'v2', name: 'مقهى الحرّة الشرقية (تجريبي)', type: 'مقهى تراثي', district: 'oyoun' },
+];
+
 // Other fictional farms whose listings appear in the marketplace.
 export const DEMO_FARMS = {
   s1: { name: 'مزرعة تجريبية — العوالي', district: 'awali' },
@@ -34,12 +44,73 @@ export const DEMO_FARMS = {
 
 const d = (s) => new Date(s).toISOString();
 
-export function initialState() {
+// Seed records added in state v6 (client orders, conversations, QR counters).
+export function v6Seed() {
   return {
-    version: 5,
-    seq: { listing: 1010, request: 1004, agreement: 1002, project: 1001 },
+    projects: [
+      {
+        id: 'MDR-P-0901', product: 'P02', units: 3, clientId: 'v1', site: 'ساحة الطعام الخارجية', district: 'awali', city: 'المدينة المنورة',
+        unitPrice: 0, notes: 'نرغب بثلاث مظلات بأحجام متدرجة حول ساحة الطعام.', status: 'review', companyId: COMPANY_ID,
+        createdAt: d('2026-11-24T09:00:00'), history: [{ at: d('2026-11-24T09:00:00'), status: 'submitted' }, { at: d('2026-11-25T10:00:00'), status: 'review' }], demo: true,
+      },
+      {
+        id: 'MDR-P-0902', product: 'P04', units: 12, clientId: 'v2', site: 'الجلسة الخارجية للمقهى', district: 'oyoun', city: 'المدينة المنورة',
+        unitPrice: 0, notes: 'وسائد بلون رملي وشعار المقهى محفور على مسند الظهر.', status: 'manufacturing', companyId: COMPANY_ID,
+        createdAt: d('2026-11-10T09:00:00'), history: [{ at: d('2026-11-10T09:00:00'), status: 'submitted' }, { at: d('2026-11-11T09:00:00'), status: 'review' }, { at: d('2026-11-14T09:00:00'), status: 'manufacturing' }], demo: true,
+      },
+      {
+        id: 'MDR-P-0903', product: 'P03', units: 6, clientId: CLIENT_ID, site: 'فناء الضيافة', district: 'quba', city: 'المدينة المنورة',
+        unitPrice: 0, notes: 'ست طاولات للفناء مع رف سفلي.', status: 'manufacturing', companyId: COMPANY_ID,
+        createdAt: d('2026-11-18T09:00:00'), history: [{ at: d('2026-11-18T09:00:00'), status: 'submitted' }, { at: d('2026-11-19T09:00:00'), status: 'review' }, { at: d('2026-11-22T09:00:00'), status: 'manufacturing' }], demo: true,
+      },
+      {
+        id: 'MDR-P-0904', product: 'P01', units: 1, clientId: CLIENT_ID, site: 'ركن القهوة عند المدخل', district: 'quba', city: 'المدينة المنورة',
+        unitPrice: 0, notes: '', status: 'installed', companyId: COMPANY_ID, installationId: 'ins-demo-0904',
+        createdAt: d('2026-10-01T09:00:00'), history: [{ at: d('2026-10-01T09:00:00'), status: 'submitted' }, { at: d('2026-10-03T09:00:00'), status: 'review' }, { at: d('2026-10-08T09:00:00'), status: 'manufacturing' }, { at: d('2026-11-30T09:00:00'), status: 'installed' }], demo: true,
+      },
+    ],
+    installations: [
+      { id: 'ins-demo-0904', ref: 'MDR-ST-2026-0003', product: 'P01', site: 'ركن القهوة — نُزل تجريبي في قباء', region: 'قباء، المدينة المنورة', material: 'midribs', kg: 367, verified: true, date: '2026-11-30', projectId: 'MDR-P-0904', demo: true },
+    ],
+    threads: [
+      {
+        id: 'MDR-T-1001', clientId: 'v1', product: 'P03', projectId: null, subject: 'طاولات بطول 2.2 م لمجموعات العائلات',
+        messages: [
+          { id: 'm1', from: 'client', text: 'السلام عليكم، هل يمكن تصنيع طاولة الواحة بطول 2.20 م لثمانية أشخاص؟', at: d('2026-12-05T10:12:00') },
+          { id: 'm2', from: 'client', text: 'نحتاج 4 طاولات قبل نهاية يناير إن أمكن.', at: d('2026-12-05T10:14:00') },
+        ],
+        read: { client: d('2026-12-05T10:14:00'), manufacturer: null }, demo: true,
+      },
+      {
+        id: 'MDR-T-1002', clientId: 'v2', product: 'P04', projectId: 'MDR-P-0902', subject: 'شعار المقهى على مسند الظهر',
+        messages: [
+          { id: 'm1', from: 'client', text: 'أرفقنا الشعار بالبريد. نفضّل الحفر على الإطار الخشبي العلوي.', at: d('2026-11-15T12:00:00') },
+          { id: 'm2', from: 'manufacturer', text: 'تم. سنرسل نموذج حفر على قطعة تجريبية للاعتماد.', at: d('2026-11-15T15:20:00') },
+          { id: 'm3', from: 'client', text: 'ممتاز، بانتظار الصورة.', at: d('2026-12-06T09:05:00') },
+        ],
+        read: { client: d('2026-12-06T09:05:00'), manufacturer: d('2026-11-15T15:20:00') }, demo: true,
+      },
+      {
+        id: 'MDR-T-1003', clientId: CLIENT_ID, product: 'P03', projectId: 'MDR-P-0903', subject: 'طلب MDR-P-0903',
+        messages: [
+          { id: 'm1', from: 'manufacturer', text: 'بدأنا تصنيع الطاولات الست. الجريد معالج ويجف حاليًا، والتسليم المتوقع خلال 3 أسابيع.', at: d('2026-11-22T11:00:00') },
+        ],
+        read: { client: null, manufacturer: d('2026-11-22T11:00:00') }, demo: true,
+      },
+    ],
+    qr: { printed: 2, scans: 37, demo: true },
+  };
+}
+
+export function initialState() {
+  const seed = v6Seed();
+  return {
+    version: 6,
+    seq: { listing: 1010, request: 1004, agreement: 1002, project: 1001, thread: 1003, farm: 1000 },
     farmer: { id: FARMER_ID, profile: null },
     company: { id: COMPANY_ID, profile: null },
+    client: { id: CLIENT_ID, profile: null },
+    farms: [],
     // every waste listing in the platform (the logged-in farmer's and other demo farms')
     listings: [
       {
@@ -78,8 +149,10 @@ export function initialState() {
       ],
       vouchers: [],
     },
-    projects: [],
-    installations: [],
+    projects: seed.projects,
+    installations: seed.installations,
+    threads: seed.threads,
+    qr: seed.qr,
   };
 }
 

@@ -1,0 +1,32 @@
+﻿ref,description,unit,qty,rate_SAR,amount_SAR
+A,PALM-DERIVED MATERIALS,,,,
+A1,"Raw jareed from farms incl. collection - finished 5.8 kg (slats @ 50%, rods @ 70% yield)",kg,10.61,1.2,13
+A2,Borate + fire-retardant treatment of finished jareed,kg,5.78,3.5,20
+A3,"Dried khoos leaflets, sorted & split into 17-24 mm strips (woven area 0.88 m²)",kg,1.61,4.0,6
+A4,Natural olive dye for the heritage line strands (pomegranate / indigo-based),set,1,35.0,35
+A5,Lif rope Ø9 mm: 6 stretcher wraps + 4 leg collars (16.8 m incl. 20% waste),m,16.8,6.0,101
+B,FRAME & SUPPORTING MATERIALS,,,,
+B1,"Exterior hardwood, kiln-dried, dressed (0.0439 m³ net + 25% cutting waste)",m³,0.05,9000.0,494
+B2,Clear bio-based resin seal flush over the jareed top (2 coats),m²,1.09,120.0,130
+B3,"SS levelling glides M10, insert nuts, SS screws (see Section 8)",set,1,120.0,120
+B4,"Exterior PU glue, SS staples for weave edges, consumables",set,1,60.0,60
+C,PROTECTIVE FINISHES,,,,
+C1,UV-stable penetrating oil to timber + clear sealer to weave,m²,4.2,24.0,101
+
+,LABOUR,h,,,
+step 1,Collection & sorting of straight midribs and clean khoos at farm hubs,h,1.5,,27
+step 2,"Washing, de-spining, shade drying of jareed and khoos (7-10 days elapsed)",h,3,,54
+step 3,"Splitting & planing 31 slats, borate + FR dip, splitting khoos strips",h,8,,200
+step 4,"Joinery: cutting, tapering legs, mortise & tenon, glue-up of frame and shelf rails",h,14,,392
+step 5,Weaving 4 khoos apron bands and the shelf tray on light frames (heritage line),h,10,,250
+step 6,"Laying slats, resin seal, fitting stretcher bundles and lif lashings",h,6,,150
+step 7,"Sanding, oiling timber, sealing weave",h,3,,54
+step 8,"Delivery, placement and levelling at the venue",h,1,,18
+plant,"Shared delivery van (Madinah, per unit)",item,1,120.0,120
+,DIRECT,SAR,,,2345
+,OVERHEAD,SAR,,,352
+,CONTINGENCY,SAR,,,270
+,TOTAL,SAR,,,2967
+,LOW,SAR,,,2522
+,HIGH,SAR,,,3560
+,"All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin."

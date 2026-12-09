@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router';
+import { useApp } from '../state/AppState';
 import { Sprout, Scale, Hammer, MapPin, ScanLine, ShieldCheck, Leaf } from 'lucide-react';
 import { decodeStory } from '../lib/story';
 import { productById, WASTE_MATERIALS, fmtKg, formatDims } from '../data/catalog';
@@ -10,8 +12,16 @@ import { DemoBadge, Empty, Notice } from '../components/ui';
 export default function Story() {
   const { id } = useParams();
   const loc = useLocation();
+  const { actions } = useApp();
   const s = decodeStory(id, loc.search);
   const p = s && productById(s.product);
+  // Count a QR scan once per browser session per story (demo counter, this browser only).
+  useEffect(() => {
+    if (!s) return;
+    const k = `madar-al-athar:scan:${s.id || id}`;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch { /* private mode */ }
+    actions.qrScanned();
+  }, [s?.id, id, actions]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!s || !p) return <div className="max-w-3xl mx-auto px-4 py-10"><Empty title="تعذّر قراءة القصة" text="الرابط غير مكتمل أو تالف. جرّب مسح الرمز مرة أخرى." action={<Link to="/" className="btn btn-primary">مدار الأثر</Link>} /></div>;
   const m = WASTE_MATERIALS[s.material];
   const imp = impactOf(s.kg || 0);
@@ -28,6 +38,7 @@ export default function Story() {
         {p.image && <img src={p.image} alt={p.name} className="w-full aspect-[16/9] object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-t from-olive-deep/85 via-olive-deep/20 to-transparent" />
         <div className="absolute bottom-0 p-5 text-white">
+          <div className="text-sm text-[#E9C98F] font-bold" data-testid="story-tagline">من حصادٍ مضى، إلى أثرٍ يُرى.</div>
           <div className="text-sm text-white/85">{s.region}</div>
           <h1 className="text-2xl lg:text-4xl font-extrabold">{p.name}… من مخلفات النخيل إلى تجربة سياحية</h1>
         </div>

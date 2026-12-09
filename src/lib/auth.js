@@ -1,7 +1,7 @@
 // DEMO AUTHENTICATION ONLY.
 // -----------------------------------------------------------------------------
 // Nothing in this file contacts Nafath, Absher, the Ministry of Commerce or any
-// government system. The two "verify" functions compare the input with fixed,
+// government system. The "verify" functions compare the input with fixed,
 // fictional demo credentials and then simulate a short verification step.
 //
 // Ready for a future authorized integration: replace `demoProvider` with a
@@ -43,6 +43,12 @@ const demoProvider = {
   async verifyCompany({ cr, mobile }) {
     await wait(700);
     const c = DEMO_CREDENTIALS.company;
+    if (digits(cr) !== c.cr || digits(mobile) !== c.mobile) return { ok: false, reason: 'mismatch', simulated: true };
+    return { ok: true, simulated: true, crStatus: 'نشط (بيانات تجريبية)' };
+  },
+  async verifyClient({ cr, mobile }) {
+    await wait(700);
+    const c = DEMO_CREDENTIALS.client;
     if (digits(cr) !== c.cr || digits(mobile) !== c.mobile) return { ok: false, reason: 'mismatch', simulated: true };
     return { ok: true, simulated: true, crStatus: 'نشط (بيانات تجريبية)' };
   },

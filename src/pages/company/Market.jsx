@@ -8,6 +8,7 @@ import { WASTE_MATERIALS, WASTE_TYPES_ORDER, QUALITIES, LOCATIONS, fmtKg } from 
 import { TRANSPORT, ACTIVE } from '../../lib/supply';
 import { fmtDate } from '../../lib/files';
 
+export const PICKUP_SLOTS = { morning: 'صباحًا (7–11)', afternoon: 'عصرًا (3–6)', evening: 'مساءً (7–10)' };
 const INIT = { type: 'all', district: 'all', minKg: '', quality: 'all', avail: 'available' };
 
 export function SupplyRequestModal({ listing, onClose }) {
@@ -16,7 +17,10 @@ export function SupplyRequestModal({ listing, onClose }) {
   const [price, setPrice] = useState('');
   const [transport, setTransport] = useState('company');
   const [note, setNote] = useState('');
+  const [pickupDate, setPickupDate] = useState('');
+  const [pickupSlot, setPickupSlot] = useState('morning');
   const [err, setErr] = useState('');
+  const minDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   if (!listing) return null;
   const max = listing.remaining;
   const submit = (e) => {
@@ -25,7 +29,8 @@ export function SupplyRequestModal({ listing, onClose }) {
     if (!(k > 0)) { setErr('أدخل الكمية المطلوبة.'); return; }
     if (k > max) { setErr(`الكمية المطلوبة تتجاوز المتاح (${fmtKg(max)}).`); return; }
     if (!(p >= 0) || price === '') { setErr('أدخل قيمة العرض الإرشادية بالريال.'); return; }
-    const r = actions.addRequest({ listingId: listing.id, kg: k, price: p, transport, note: note.trim() });
+    if (pickupDate && pickupDate < minDate) { setErr('اختر موعد استلام يبدأ من الغد.'); return; }
+    const r = actions.addRequest({ listingId: listing.id, kg: k, price: p, transport, note: note.trim(), pickup: pickupDate ? { date: pickupDate, slot: pickupSlot } : undefined });
     if (!r.ok) { setErr(r.reason === 'exceeds' ? `تغيّرت الكمية المتاحة إلى ${fmtKg(r.remaining)}.` : 'تعذّر إرسال الطلب.'); return; }
     toast(`تم إرسال طلب التوريد ${r.id} — ظهر الآن في بوابة المزارع`);
     onClose(r.id);
@@ -63,9 +68,18 @@ export function SupplyRequestModal({ listing, onClose }) {
             ))}
           </div>
         </fieldset>
+        <fieldset>
+          <legend className="label flex items-center gap-1"><CalendarDays size={14} className="text-gold" />جدولة موعد الاستلام <span className="text-muted font-normal text-xs">(اختياري)</span></legend>
+          <div className="grid grid-cols-[1fr_auto] gap-2">
+            <input type="date" aria-label="تاريخ الاستلام" min={minDate} className="input num" value={pickupDate} onChange={(e) => { setPickupDate(e.target.value); setErr(''); }} data-testid="pickup-date" />
+            <select aria-label="فترة الاستلام" className="input" value={pickupSlot} onChange={(e) => setPickupSlot(e.target.value)}>
+              {Object.entries(PICKUP_SLOTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </div>
+        </fieldset>
         <div><label className="label" htmlFor="sr-note">ملاحظات <span className="text-muted font-normal text-xs">(اختياري)</span></label><textarea id="sr-note" rows="2" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder="مثال: الغرض من المادة، موعد الجمع المفضل" /></div>
         {err && <p role="alert" className="text-sm text-red-800 bg-red-50 border border-red-200 rounded-xl p-2">{err}</p>}
-        <button type="submit" className="btn btn-primary w-full" data-testid="submit-request"><Send size={17} />إرسال طلب التوريد</button>
+        <button type="submit" className="btn btn-primary w-full" data-testid="submit-request"><Send size={17} />قبول الإدراج وإرسال طلب التوريد</button>
         <p className="text-[11px] text-muted text-center">عرض إرشادي ضمن نسخة تجريبية؛ لا يُنشئ التزامًا ماليًا حقيقيًا.</p>
       </form>
     </Modal>
@@ -89,7 +103,7 @@ export default function Market() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة الجهات والشركات" title="المخلفات الزراعية المتاحة" subtitle="إدراجات المزارع المسجلة في المنصة. اطلب التوريد مباشرة من الإدراج، ويصل الطلب للمزارع للموافقة." />
+      <PageHeader eyebrow="بوابة الشركة المصنّعة" title="سوق المواد الخام" subtitle="إدراجات مخلفات النخيل من مزارع المدينة المنورة. اقبل الإدراج بطلب توريد وحدّد موعد الاستلام، ويصل الطلب للمزارع للموافقة." />
       <div className="card p-3 mb-5 grid grid-cols-2 md:grid-cols-6 gap-2 items-end" role="search" aria-label="تصفية المخلفات">
         <div className="col-span-2 md:col-span-1 flex items-center gap-1.5 text-sm font-bold text-olive-deep"><Filter size={16} />التصفية</div>
         <div><label className="text-xs text-muted" htmlFor="f-type">النوع</label><select id="f-type" className="input !min-h-10 !py-2" value={f.type} onChange={set('type')}><option value="all">الكل</option>{WASTE_TYPES_ORDER.map((id) => <option key={id} value={id}>{WASTE_MATERIALS[id].ar}</option>)}</select></div>

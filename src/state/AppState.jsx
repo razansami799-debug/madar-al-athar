@@ -1,14 +1,17 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, useCallback } from 'react';
-import { initialState, REWARDS, DEMO_COMPANIES, DEMO_FARMS, FARMER_ID, COMPANY_ID } from '../data/demo';
+import { initialState, v6Seed, REWARDS, DEMO_COMPANIES, DEMO_FARMS, DEMO_CLIENTS, DEFAULT_MANUFACTURER, FARMER_ID, COMPANY_ID, CLIENT_ID } from '../data/demo';
 import { estimatePoints } from '../lib/recommend';
-import { WASTE_MATERIALS, LOCATIONS } from '../data/catalog';
+import { WASTE_MATERIALS, LOCATIONS, productById, unitPrice } from '../data/catalog';
 import { remainingKg, listingStatus, walletTotals } from '../lib/supply';
 import { loadSession, saveSession } from '../lib/auth';
 
 // SINGLE-BROWSER DEMO: all portal data is kept in this browser's localStorage
-// and shared by the farmer and company portals (also across tabs of the same
-// browser). There is no multi-user backend.
-const KEY = 'madar-al-athar:v5';
+// and shared by the farmer, manufacturer and client portals (also across tabs
+// of the same browser, which is how the chat updates "live" between a client
+// tab and a manufacturer tab). There is no multi-user backend: nothing reaches
+// another device or another person.
+const KEY = 'madar-al-athar:v6';
+const OLD_KEY = 'madar-al-athar:v5';
 const Ctx = createContext(null);
 
 const now = () => new Date().toISOString();
@@ -34,12 +37,62 @@ function updReq(state, id, fn) {
 }
 const hist = (r, status, by, note) => [...(r.history || []), { at: now(), status, by, note: note || '' }];
 
+const FARM_KEYS = ['farmName', 'farmLocation', 'district', 'districtText', 'city', 'region', 'address', 'lat', 'lng', 'coordsApprox', 'size', 'palms', 'activity'];
+function farmFromProfile(p, id) {
+  const f = Object.fromEntries(FARM_KEYS.map((k) => [k, p[k]]));
+  return { ...f, id, name: p.farmName, owner: FARMER_ID, primary: true, createdAt: now() };
+}
+
+function threadKey(t) { return `${t.clientId}|${t.product || ''}|${t.projectId || ''}`; }
+
 function reducer(state, a) {
   switch (a.type) {
     case 'reset': return initialState();
     case 'hydrate': return a.state;
-    case 'profile':
-      return { ...state, [a.role]: { ...state[a.role], profile: { ...a.profile, updatedAt: now() } } };
+    case 'profile': {
+      let s2 = { ...state, [a.role]: { ...state[a.role], profile: { ...a.profile, updatedAt: now() } } };
+      if (a.role === 'farmer') {
+        const primary = state.farms.find((f) => f.owner === FARMER_ID && f.primary);
+        if (primary) {
+          s2 = { ...s2, farms: state.farms.map((f) => (f.id === primary.id ? { ...farmFromProfile(a.profile, f.id), createdAt: f.createdAt } : f)) };
+        } else {
+          const n = state.seq.farm + 1;
+          s2 = { ...s2, seq: { ...state.seq, farm: n }, farms: [farmFromProfile(a.profile, `MDR-F-${pad(n)}`), ...state.farms] };
+        }
+      }
+      return s2;
+    }
+    case 'addFarm': {
+      const n = state.seq.farm + 1;
+      const farm = { ...a.farm, id: `MDR-F-${pad(n)}`, owner: FARMER_ID, primary: false, createdAt: now() };
+      return { ...state, seq: { ...state.seq, farm: n }, farms: [...state.farms, farm], _last: farm.id };
+    }
+    case 'deleteFarm': {
+      const f = state.farms.find((x) => x.id === a.id);
+      if (!f || f.primary || state.listings.some((l) => l.farmId === a.id)) return state;
+      return { ...state, farms: state.farms.filter((x) => x.id !== a.id) };
+    }
+
+    case 'sendMessage': {
+      const text = String(a.text || '').trim().slice(0, 2000);
+      if (!text) return state;
+      const msg = { id: uid('m'), from: a.from, text, at: now() };
+      const read = (t) => ({ ...(t.read || {}), [a.from]: msg.at });
+      let t = a.threadId ? state.threads.find((x) => x.id === a.threadId) : state.threads.find((x) => threadKey(x) === threadKey(a.key));
+      if (t) {
+        return { ...state, threads: state.threads.map((x) => (x.id === t.id ? { ...x, messages: [...x.messages, msg], read: read(x) } : x)), _last: t.id };
+      }
+      if (!a.key) return state;
+      const n = state.seq.thread + 1;
+      t = { id: `MDR-T-${pad(n)}`, ...a.key, subject: a.subject || '', messages: [msg], read: { [a.from]: msg.at } };
+      return { ...state, seq: { ...state.seq, thread: n }, threads: [t, ...state.threads], _last: t.id };
+    }
+    case 'readThread':
+      return { ...state, threads: state.threads.map((x) => (x.id === a.id ? { ...x, read: { ...(x.read || {}), [a.role]: now() } } : x)) };
+    case 'qrPrinted':
+      return { ...state, qr: { ...state.qr, printed: (state.qr?.printed || 0) + 1 } };
+    case 'qrScanned':
+      return { ...state, qr: { ...state.qr, scans: (state.qr?.scans || 0) + 1 } };
 
     case 'addListing': {
       const n = state.seq.listing + 1;
@@ -105,7 +158,7 @@ function reducer(state, a) {
 
     case 'addProject': {
       const n = state.seq.project + 1;
-      const p = { ...a.project, id: `MDR-P-${pad(n)}`, companyId: COMPANY_ID, status: 'submitted', createdAt: now(), history: [{ at: now(), status: 'submitted' }] };
+      const p = { ...a.project, id: `MDR-P-${pad(n)}`, companyId: COMPANY_ID, status: 'submitted', createdAt: now(), history: [{ at: now(), status: 'submitted', by: a.project.clientId ? 'client' : 'company' }] };
       return { ...state, seq: { ...state.seq, project: n }, projects: [p, ...state.projects], _last: p.id };
     }
     case 'advanceProject': {
@@ -122,7 +175,8 @@ function reducer(state, a) {
         const mat = sup[0] && state.listings.find((l) => l.id === sup[0].listingId)?.material;
         const inst = {
           id: uid('ins'), ref: `MDR-ST-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`,
-          product: p.product, site: p.site, region: `${p.city || 'المدينة المنورة'}`, material: mat || 'midribs', kg, verified: kg > 0,
+          product: p.product, site: p.site, region: p.district && LOCATIONS[p.district] ? `${LOCATIONS[p.district].ar}، ${p.city || 'المدينة المنورة'}` : `${p.city || 'المدينة المنورة'}`,
+          material: mat || 'midribs', kg, verified: kg > 0,
           date: now().slice(0, 10), projectId: p.id,
         };
         installations = [inst, ...installations];
@@ -135,12 +189,34 @@ function reducer(state, a) {
   }
 }
 
+// v5 -> v6: keep everything the visitor entered, add farms (from the farm
+// profile), the client role, client orders, conversations and QR counters.
+export function migrate(s) {
+  if (!s || typeof s !== 'object') return null;
+  if (s.version === 6) return s;
+  if (s.version !== 5) return null;
+  const seed = v6Seed();
+  const n = (s.seq?.farm || 1000) + 1;
+  const farms = s.farmer?.profile ? [farmFromProfile(s.farmer.profile, `MDR-F-${pad(n)}`)] : [];
+  return {
+    ...s,
+    version: 6,
+    seq: { ...s.seq, farm: farms.length ? n : 1000, thread: 1003 },
+    client: { id: CLIENT_ID, profile: null },
+    farms,
+    projects: [...(s.projects || []), ...seed.projects],
+    installations: [...(s.installations || []), ...seed.installations],
+    threads: seed.threads,
+    qr: seed.qr,
+  };
+}
+
 function load() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY);
     if (raw) {
-      const s = JSON.parse(raw);
-      if (s && s.version === 5) return s;
+      const s = migrate(JSON.parse(raw));
+      if (s) return s;
     }
   } catch { /* corrupted storage: start fresh */ }
   return initialState();
@@ -167,7 +243,7 @@ export function AppStateProvider({ children }) {
   useEffect(() => {
     const onStorage = (e) => {
       if (e.key !== KEY || !e.newValue) return;
-      try { const s = JSON.parse(e.newValue); if (s?.version === 5) dispatch({ type: 'hydrate', state: s }); } catch { /* ignore */ }
+      try { const s = JSON.parse(e.newValue); if (s?.version === 6) dispatch({ type: 'hydrate', state: s }); } catch { /* ignore */ }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -191,7 +267,7 @@ export function AppStateProvider({ children }) {
       return next;
     };
     return {
-      login: (role) => setSession({ role, id: role === 'farmer' ? FARMER_ID : COMPANY_ID, at: now() }),
+      login: (role) => setSession({ role, id: { farmer: FARMER_ID, company: COMPANY_ID, client: CLIENT_ID }[role], at: now() }),
       logout: () => setSession(null),
       saveProfile: (role, profile) => run({ type: 'profile', role, profile }),
       addListing(listing) {
@@ -249,6 +325,22 @@ export function AppStateProvider({ children }) {
         return next._last;
       },
       advanceProject: (id) => run({ type: 'advanceProject', id }),
+      addFarm(farm) {
+        const next = run({ type: 'addFarm', farm });
+        return next.farms.find((f) => f.id === next._last);
+      },
+      deleteFarm(id) {
+        if (cur().listings.some((l) => l.farmId === id)) return { ok: false, reason: 'has_listings' };
+        run({ type: 'deleteFarm', id });
+        return { ok: true };
+      },
+      sendMessage({ threadId, key, subject, from, text }) {
+        const next = run({ type: 'sendMessage', threadId, key, subject, from, text });
+        return next._last;
+      },
+      readThread: (id, role) => run({ type: 'readThread', id, role }),
+      qrPrinted: () => run({ type: 'qrPrinted' }),
+      qrScanned: () => run({ type: 'qrScanned' }),
       reset: () => run({ type: 'reset' }),
     };
   }, [setSession]);
@@ -256,14 +348,21 @@ export function AppStateProvider({ children }) {
   const derived = useMemo(() => {
     const fp = state.farmer.profile;
     const cp = state.company.profile;
+    const vp = state.client?.profile;
+    const farms = (state.farms || []).filter((f) => f.owner === FARMER_ID);
+    const farmById = Object.fromEntries(farms.map((f) => [f.id, f]));
+    const primaryFarm = farms.find((f) => f.primary) || farms[0] || null;
+    const manufacturerName = cp?.orgName || DEFAULT_MANUFACTURER;
+    const clientName = (id) => (id === CLIENT_ID ? (vp?.orgName || 'منشأتكم السياحية') : DEMO_CLIENTS.find((c) => c.id === id)?.name || '—');
     const companyName = (id) => (id === COMPANY_ID ? (cp?.orgName || 'منشأتكم') : DEMO_COMPANIES.find((c) => c.id === id)?.name || '—');
-    const farmName = (owner) => (owner === FARMER_ID ? (fp?.farmName || 'مزرعتكم') : DEMO_FARMS[owner]?.name || '—');
+    const farmName = (owner, farmId) => (owner === FARMER_ID ? (farmById[farmId]?.name || fp?.farmName || 'مزرعتكم') : DEMO_FARMS[owner]?.name || '—');
     const districtLabel = (l) => (l.district === 'other' && l.districtText ? l.districtText : LOCATIONS[l.district]?.ar || '—');
     const enrich = (l) => ({
       ...l,
+      farmId: l.owner === FARMER_ID ? (l.farmId || primaryFarm?.id || null) : null,
       remaining: remainingKg(l, state.requests),
       status: listingStatus(l, state.requests),
-      farm: farmName(l.owner),
+      farm: farmName(l.owner, l.farmId || primaryFarm?.id),
       place: districtLabel(l),
       mine: l.owner === FARMER_ID,
     });
@@ -274,7 +373,23 @@ export function AppStateProvider({ children }) {
     const farmerRequests = requests.filter((r) => r.listing?.mine);
     const companyRequests = requests.filter((r) => r.companyId === COMPANY_ID);
     const completedFarmer = farmerRequests.filter((r) => r.status === 'completed');
+    const orders = state.projects.map((p) => {
+      const prod = productById(p.product);
+      const price = p.unitPrice || unitPrice(prod);
+      return { ...p, productObj: prod, price, total: price * (p.units || 1), clientName: p.clientId ? clientName(p.clientId) : null, installation: p.installationId ? state.installations.find((i) => i.id === p.installationId) : null };
+    });
+    const unread = (t, role) => t.messages.filter((m) => m.from !== role && (!t.read?.[role] || m.at > t.read[role])).length;
+    const threads = (state.threads || []).map((t) => ({
+      ...t, clientName: clientName(t.clientId), last: t.messages[t.messages.length - 1],
+      unread: { client: unread(t, 'client'), manufacturer: unread(t, 'manufacturer') },
+    })).sort((x, y) => (y.last?.at || '').localeCompare(x.last?.at || ''));
+    const clientThreads = threads.filter((t) => t.clientId === CLIENT_ID);
     return {
+      farms, farmById, primaryFarm, manufacturerName, clientName, clientProfile: vp,
+      orders, clientOrders: orders.filter((o) => o.clientId === CLIENT_ID),
+      threads, clientThreads,
+      unreadManufacturer: threads.reduce((n, t) => n + t.unread.manufacturer, 0),
+      unreadClient: clientThreads.reduce((n, t) => n + t.unread.client, 0),
       listings, myListings, requests, farmerRequests, companyRequests, completedFarmer,
       verifiedKg: completedFarmer.reduce((s, r) => s + (r.receivedKg || 0), 0),
       wallet: walletTotals(state.wallet),
@@ -293,4 +408,4 @@ export function useApp() {
   return v;
 }
 
-export { PROJECT_FLOW };
+export { PROJECT_FLOW, threadKey };

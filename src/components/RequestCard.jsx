@@ -28,6 +28,7 @@ export default function RequestCard({ r, party, children, highlight }) {
           <dt className="text-muted">الكمية المطلوبة</dt><dd className="font-bold num">{fmtKg(r.kg)}</dd>
           <dt className="text-muted">العرض الإرشادي</dt><dd className="num">{sar(r.price)} <span className="text-xs text-muted">(≈ {(r.kg ? r.price / r.kg : 0).toFixed(2)} ريال/كجم)</span></dd>
           <dt className="text-muted">النقل</dt><dd>{TRANSPORT[r.transport] || '—'}</dd>
+          {r.pickup?.date && <><dt className="text-muted">موعد الاستلام</dt><dd className="num">{r.pickup.date} · {{ morning: 'صباحًا', afternoon: 'عصرًا', evening: 'مساءً' }[r.pickup.slot] || ''}</dd></>}
           {r.note && <><dt className="text-muted">ملاحظة الجهة</dt><dd>{r.note}</dd></>}
           {r.farmerNote && <><dt className="text-muted">رد المزارع</dt><dd>{r.farmerNote}</dd></>}
           {r.receivedKg != null && <><dt className="text-muted">الوزن المستلم</dt><dd className="font-bold num">{fmtKg(r.receivedKg)}</dd></>}

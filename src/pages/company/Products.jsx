@@ -4,6 +4,7 @@ import { useApp } from '../../state/AppState';
 import { PRODUCTS, formatDims, fmtKg, PALM_PARTS } from '../../data/catalog';
 import { PageHeader, Notice, Tone } from '../../components/ui';
 import { WorkflowStrip } from './Dashboard';
+import ModelLibrary from '../../components/ModelLibrary';
 
 const sar = (v) => Math.round(v).toLocaleString('en-US');
 
@@ -19,7 +20,7 @@ export function ProductCard({ p, midribsKg }) {
         <span className="absolute top-3 right-3 chip bg-white/95 border border-line ltr text-xs">{p.code}</span>
       </Link>
       <div className="p-5 flex-1 flex flex-col">
-        <h3 className="font-extrabold text-lg text-olive-deep"><Link to={`/company/products/${p.id}`}>{p.name}</Link></h3>
+        <h3 className="font-extrabold text-lg text-olive"><Link to={`/company/products/${p.id}`}>{p.name}</Link></h3>
         <p className="text-sm text-muted mt-1">{p.tagline}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm mt-4">
           <dt className="text-muted flex items-center gap-1"><Ruler size={14} />الأبعاد</dt><dd className="font-bold num">{formatDims(p.dims)}</dd>
@@ -46,10 +47,12 @@ export default function Products() {
   const midribs = derived.listings.filter((l) => l.material === 'midribs').reduce((s, l) => s + l.remaining, 0);
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة الجهات والشركات" title="التصاميم والمنتجات المستدامة"
-        subtitle="منتجات معمارية للوجهات السياحية تُصنَّع من مخلفات النخيل المتاحة في المنصة: نموذج ثلاثي الأبعاد حقيقي، مواصفات فنية، جدول كميات، وملف PDF." />
-      <WorkflowStrip className="mb-6" />
+      <PageHeader eyebrow="بوابة الشركة المصنّعة" title="مكتبة 3D وCAD الهندسية"
+        subtitle="عارض تفاعلي (Three.js) للنماذج الأربعة: مظلتان معماريتان وطاولة وكرسي تراثيان من الجريد والسعف — مع ملفات CAD وجداول المواد BOM للتحميل." />
+      <ModelLibrary mode="manufacturer" initial="P03" manufacturer={derived.manufacturerName} />
+      <h2 className="text-lg font-extrabold text-olive mt-8 mb-3">بطاقات المنتجات والمواصفات</h2>
       <div className="grid md:grid-cols-2 gap-5">{PRODUCTS.map((p) => <ProductCard key={p.code} p={p} midribsKg={midribs} />)}</div>
+      <WorkflowStrip className="mt-6" />
       <div className="flex flex-wrap gap-2 mt-4"><Tone tone="muted">تصاميم مفاهيمية — تحتاج اعتمادًا إنشائيًا واختبارات حريق قبل التصنيع</Tone></div>
       <Notice className="mt-4">الصور مُصيَّرة من النماذج ثلاثية الأبعاد (Blender Cycles) وليست صورًا فوتوغرافية لمنتج منفّذ. الكميات والتكاليف تقديرية من جداول الكميات.</Notice>
     </div>

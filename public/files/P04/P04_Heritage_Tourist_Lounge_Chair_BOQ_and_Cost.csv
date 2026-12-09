@@ -1,0 +1,33 @@
+﻿ref,description,unit,qty,rate_SAR,amount_SAR
+A,PALM-DERIVED MATERIALS,,,,
+A1,Raw jareed from farms incl. collection - finished 0.7 kg @ 70% yield,kg,0.98,1.2,1
+A2,Borate + fire-retardant treatment of finished jareed,kg,0.69,3.5,2
+A3,"Dried khoos leaflets, sorted & split into 20-24 mm strips (woven area 0.77 m²)",kg,1.4,4.0,6
+A4,Natural olive dye for heritage line strands,set,1,25.0,25
+A5,Lif rope Ø8 mm: stretcher wraps + back-leg collars (7.3 m incl. waste),m,7.3,6.0,44
+A6,Lif cord Ø3 mm for the hidden seat / back sling under the weave,m,30,0.8,24
+A7,Rubberised lif + natural latex cushion filling (27 L),kg,1.6,28.0,45
+B,FRAME & SUPPORTING MATERIALS,,,,
+B1,"Exterior hardwood, kiln-dried, dressed (0.0155 m³ net + 30% waste incl. laminated back rail)",m³,0.02,9000.0,181
+B2,Outdoor canvas covers with zips: seat cushion (sand) + lumbar bolster (olive),set,1,180.0,180
+B3,"SS glides M8, dowels, screws, PU glue (see Section 8)",set,1,70.0,70
+C,PROTECTIVE FINISHES,,,,
+C1,UV-stable penetrating oil to timber + clear sealer to weave,m²,2.4,24.0,58
+
+,LABOUR,h,,,
+step 1,Collection & sorting of khoos and slender midribs at farm hubs,h,0.5,,9
+step 2,Washing and shade drying (7-10 days elapsed),h,1.5,,27
+step 3,"Borate + FR dip, splitting and dyeing khoos strips",h,3,,75
+step 4,"Joinery: side frames, raked rear legs, seat rails, laminating the curved back rail",h,12,,336
+step 5,"Weaving seat, backrest and side panels over lif-cord sling",h,9,,225
+step 6,"Assembly, H-stretcher bundles and lif lashings",h,3,,75
+step 7,"Cushions: filling with rubberised lif, sewing covers",h,2.5,,62
+step 8,"Sanding, oiling, sealing; delivery and placement",h,2,,36
+plant,"Shared delivery van (Madinah, per unit)",item,1,60.0,60
+,DIRECT,SAR,,,1541
+,OVERHEAD,SAR,,,231
+,CONTINGENCY,SAR,,,177
+,TOTAL,SAR,,,1950
+,LOW,SAR,,,1657
+,HIGH,SAR,,,2339
+,"All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin."

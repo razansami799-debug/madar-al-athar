@@ -954,6 +954,21 @@
       "UV-stable penetrating oil + clear water-based sealer, 2 coats (SAR/m² treated)"
      ],
      [
+      "timber_m3",
+      9000.0,
+      "Kiln-dried exterior hardwood (iroko / thermo-ash class), dressed (SAR/m³)"
+     ],
+     [
+      "khoos_kg",
+      4.0,
+      "Dried khoos (frond leaflets) sorted and split into strips (SAR/kg)"
+     ],
+     [
+      "lab_joiner_h",
+      28.0,
+      "Furniture joiner / carpenter (SAR/h)"
+     ],
+     [
       "lab_general_h",
       18.0,
       "General labourer (SAR/h)"
@@ -1880,6 +1895,21 @@
       "UV-stable penetrating oil + clear water-based sealer, 2 coats (SAR/m² treated)"
      ],
      [
+      "timber_m3",
+      9000.0,
+      "Kiln-dried exterior hardwood (iroko / thermo-ash class), dressed (SAR/m³)"
+     ],
+     [
+      "khoos_kg",
+      4.0,
+      "Dried khoos (frond leaflets) sorted and split into strips (SAR/kg)"
+     ],
+     [
+      "lab_joiner_h",
+      28.0,
+      "Furniture joiner / carpenter (SAR/h)"
+     ],
+     [
       "lab_general_h",
       18.0,
       "General labourer (SAR/h)"
@@ -1966,6 +1996,1756 @@
     "/img/drawings/P02/P02_front.webp",
     "/img/drawings/P02/P02_plan.webp",
     "/img/drawings/P02/P02_section.webp"
+   ]
+  },
+  "P03": {
+   "code": "P03",
+   "slug": "p03-heritage-tourist-table",
+   "folder": "P03_Heritage_Tourist_Table",
+   "reconstruction": false,
+   "model": "/models/p03-heritage-tourist-table.glb",
+   "usdz": "/models/p03-heritage-tourist-table.usdz",
+   "dims_m": [
+    1.6,
+    0.9,
+    0.74
+   ],
+   "triangles": 126504,
+   "glb_bytes": 3716976,
+   "palm_mass_kg": {
+    "jareed": 5.8,
+    "frond": 1.0,
+    "lif": 0.8
+   },
+   "raw_residue_kg": {
+    "jareed": 10.6,
+    "frond": 1.6,
+    "lif": 0.8
+   },
+   "supporting_mass_kg": 29.5,
+   "bom": [
+    {
+     "group": "10 Timber frame",
+     "item": "Apron rail 85 x 28 mm, solid warm timber, tenoned into legs",
+     "material": "M_Timber_Warm",
+     "material_ar": "إطار خشب صلب دافئ معالج (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 4.7,
+     "size_mm": "1488 x 788 x 85"
+    },
+    {
+     "group": "10 Timber frame",
+     "item": "Shelf rails 30 x 35 mm walnut-tone timber + 2 end stretchers 40 x 40",
+     "material": "M_Timber_Warm_Dark",
+     "material_ar": "خشب صلب بلون جوزي (حواف ومساند)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 2.5,
+     "size_mm": "1500 x 740 x 40"
+    },
+    {
+     "group": "10 Timber frame",
+     "item": "Tapered leg 75 > 58 mm square, solid warm timber, 5% splay",
+     "material": "M_Timber_Warm",
+     "material_ar": "إطار خشب صلب دافئ معالج (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 1.0,
+     "size_mm": "1562 x 855 x 687"
+    },
+    {
+     "group": "10 Timber frame",
+     "item": "Top border frame 1600 x 900, solid warm timber 75 x 45, mortised corners",
+     "material": "M_Timber_Warm",
+     "material_ar": "إطار خشب صلب دافئ معالج (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 8.3,
+     "size_mm": "1600 x 900 x 45"
+    },
+    {
+     "group": "20 Jareed parquet top",
+     "item": "Split-jareed parquet slat 1450 mm, ~22 mm wide, laid side by side, bio-resin sealed flush",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 31,
+     "mass_kg": 1.5,
+     "size_mm": "1450 x 750 x 12"
+    },
+    {
+     "group": "30 Woven khoos panels",
+     "item": "Woven khoos apron band, plain weave 17 mm strands with dyed olive heritage line",
+     "material": "M_Khoos_Light",
+     "material_ar": "خوص سعف منسوج (فاتح)",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 4,
+     "mass_kg": 0.1,
+     "size_mm": "1504 x 804 x 70"
+    },
+    {
+     "group": "30 Woven khoos panels",
+     "item": "Woven khoos shelf tray 1.24 x 0.45 m, plain weave 24 mm strands, dyed heritage band",
+     "material": "M_Khoos_Light",
+     "material_ar": "خوص سعف منسوج (فاتح)",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 0.2,
+     "size_mm": "1316 x 451 x 8"
+    },
+    {
+     "group": "40 Jareed stretchers",
+     "item": "Low stretcher: bundle of 3 whole jareed rods Ø20-24 mm, 1.30 m, pinned into legs",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 2,
+     "mass_kg": 0.4,
+     "size_mm": "1400 x 813 x 40"
+    },
+    {
+     "group": "50 Lif lashings",
+     "item": "Lif-rope lashing Ø9 mm: 6 stretcher wraps + 4 leg collars",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 10,
+     "mass_kg": 0.4,
+     "size_mm": "1564 x 864 x 514"
+    },
+    {
+     "group": "60 Fixings",
+     "item": "Stainless adjustable leveling glide Ø52 mm, M10, felt-free outdoor pad",
+     "material": "M_Stainless_Steel",
+     "material_ar": "ستانلس ستيل (مثبتات)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 0.3,
+     "size_mm": "1556 x 848 x 12"
+    }
+   ],
+   "spec": {
+    "name": "Heritage Tourist Table",
+    "name_ar": "طاولة الواحة السياحية التراثية",
+    "short": "Outdoor dining table: warm timber frame, split-jareed top and woven khoos bands",
+    "short_ar": "طاولة طعام خارجية بإطار خشبي دافئ وسطح من الجريد المشقوق وأشرطة من الخوص المنسوج",
+    "reference": "Original Madar Al-Athar design developed for this brief (heritage table in woven palm fronds and midribs on a warm wooden frame). Inspired generally by Hijazi palm-craft (safeef weaving, jareed furniture); it does not reproduce a specific existing product.",
+    "concept": [
+     "The table brings the palm-craft of Madinah's farms to the tourist table: a top of split jareed slats laid side by side like a parquet, framed by warm oiled hardwood and sealed flush so it is practical for dining.",
+     "Around the aprons, bands of hand-woven khoos (frond leaflets) carry a dyed olive heritage line, and a low woven shelf holds bags, menus or a dallah. Low stretchers of bundled whole jareed bound with lif rope recall traditional farm furniture.",
+     "Built from parts that a small Madinah workshop can make and repair: every slat, woven band and lashing is replaceable, and the timber frame carries all structural loads."
+    ],
+    "concept_ar": "طاولة تنقل حرفة النخيل في مزارع المدينة إلى طاولة الزائر: سطح من شرائح الجريد المشقوق المصفوفة كالباركيه داخل إطار خشبي دافئ، وأشرطة من الخوص المنسوج بخط زيتوني تراثي، ورف سفلي منسوج، وروابط من حزم الجريد المربوطة بالليف.",
+    "key_figures": [
+     [
+      "Overall size",
+      "1,600 x 900 mm, H 740 mm"
+     ],
+     [
+      "Seats",
+      "6 (8 max.)"
+     ],
+     [
+      "Palm material",
+      "5.8 kg jareed + 1.0 kg khoos + 17 m lif"
+     ],
+     [
+      "Timber frame",
+      "29 kg hardwood"
+     ],
+     [
+      "Indicative cost",
+      "see Section 10"
+     ]
+    ],
+    "dims": [
+     [
+      "Top",
+      "1,600 x 900 mm, 45 mm border"
+     ],
+     [
+      "Height",
+      "740 mm (dining)"
+     ],
+     [
+      "Knee clearance",
+      "610 mm under apron"
+     ],
+     [
+      "Leg centres",
+      "1,460 x 760 mm"
+     ],
+     [
+      "Legs",
+      "75 > 58 mm square, 5% splay"
+     ],
+     [
+      "Apron",
+      "85 x 28 mm with 70 mm woven khoos band"
+     ],
+     [
+      "Top slats",
+      "31 split jareed slats ~22 mm, L 1,450 mm"
+     ],
+     [
+      "Shelf",
+      "1,345 x 480 mm woven tray at +200 mm"
+     ],
+     [
+      "Stretchers",
+      "2 bundles of 3 jareed Ø20-24 mm at +110 mm"
+     ],
+     [
+      "Weight (approx.)",
+      "37 kg"
+     ]
+    ],
+    "tech": [
+     [
+      "Use",
+      "Outdoor, shaded or covered terraces; dining and café service"
+     ],
+     [
+      "Load (to verify)",
+      "Top 100 kg distributed / 50 kg point load at centre (EN 581-3 style test on prototype)"
+     ],
+     [
+      "Durability",
+      "Timber 10+ yrs with oiling; jareed top 4-6 yrs; woven bands replaceable"
+     ],
+     [
+      "Fire",
+      "Borate + FR-treated palm parts; keep away from open flames / shisha coals"
+     ],
+     [
+      "Hygiene",
+      "Resin-sealed top wipes clean; food-contact safe sealer to be specified"
+     ],
+     [
+      "Stability",
+      "Splayed legs + levelling glides for uneven pavers"
+     ]
+    ],
+    "waste": [
+     [
+      "Midrib - Jareed (جريد)",
+      "Annual frond pruning at date farms around Madinah",
+      "Split slats of the top, bundled stretcher rods",
+      "10.6 kg raw > 5.8 kg finished"
+     ],
+     [
+      "Leaflets - Khoos (خوص)",
+      "Stripped from the same pruned fronds",
+      "Hand-woven apron bands and shelf tray",
+      "1.6 kg raw > 1.0 kg woven"
+     ],
+     [
+      "Fibre - Lif (ليف)",
+      "Crown fibre removed during palm cleaning",
+      "Rope lashings",
+      "17 m rope"
+     ]
+    ],
+    "waste_note": "One table uses ≈ 12 kg of raw palm residue (≈ 8 midribs plus their leaflets). A café order of 10 tables + 40 chairs diverts the pruning of roughly 20 palms (estimates to verify).",
+    "materials": [
+     [
+      "Top slats",
+      "Split jareed ~22 x 8 mm, L 1,450 mm",
+      "Moisture ≤12%, borate + FR, bio-resin sealed flush",
+      "Clear resin",
+      "Natural Jareed"
+     ],
+     [
+      "Woven bands & shelf",
+      "Khoos strips 17-24 mm, plain weave",
+      "Over lif-cord warp on 12 mm timber frames",
+      "Clear sealer",
+      "Khoos Natural"
+     ],
+     [
+      "Heritage line",
+      "Khoos strands dyed with natural olive dye",
+      "Woven into each band",
+      "Clear sealer",
+      "Olive Dye"
+     ],
+     [
+      "Stretchers",
+      "Whole jareed Ø20-24 mm, bundles of 3",
+      "SS pins into legs",
+      "UV oil",
+      "Natural Jareed"
+     ],
+     [
+      "Lashings",
+      "Lif rope Ø9 mm",
+      "6-7 turns, ends tucked + glued",
+      "Natural",
+      "Lif Fibre"
+     ],
+     [
+      "Frame",
+      "Exterior hardwood (iroko / thermo-ash class), kiln-dried",
+      "M&T joints, exterior PU glue",
+      "UV oil",
+      "Warm Timber"
+     ],
+     [
+      "Shelf rails",
+      "Hardwood 30 x 35, walnut tone",
+      "Screwed + plugged",
+      "Tinted UV oil",
+      "Walnut Timber"
+     ],
+     [
+      "Glides",
+      "Stainless steel A4, Ø52 mm, M10",
+      "Threaded insert in leg",
+      "-",
+      "-"
+     ]
+    ],
+    "palette": [
+     [
+      "Warm Timber",
+      "#A8673A",
+      "Top border, legs, aprons (oiled hardwood)"
+     ],
+     [
+      "Walnut Timber",
+      "#6E4428",
+      "Shelf rails, edge accents"
+     ],
+     [
+      "Natural Jareed",
+      "#C9A672",
+      "Split-jareed parquet top, stretcher bundles"
+     ],
+     [
+      "Khoos Natural",
+      "#D8C08E",
+      "Woven apron bands and shelf tray"
+     ],
+     [
+      "Olive Dye",
+      "#5E6B3A",
+      "Heritage line woven into the khoos bands"
+     ],
+     [
+      "Lif Fibre",
+      "#6B4A2E",
+      "Rope lashings on stretchers and leg collars"
+     ]
+    ],
+    "fixings": [
+     [
+      "F1",
+      "Aprons to legs",
+      "Mortise & tenon 10 mm + exterior PU glue + SS screw 5 x 70 A4",
+      "8",
+      "2 per joint"
+     ],
+     [
+      "F2",
+      "Top border corners",
+      "Mitred bridle joint + PU glue + 2 SS dowels Ø8",
+      "4",
+      "Clamp 24 h"
+     ],
+     [
+      "F3",
+      "Top frame to aprons",
+      "SS table-top clips + screw 4 x 25 A4",
+      "10",
+      "Allows timber movement"
+     ],
+     [
+      "F4",
+      "Slats to border rebate",
+      "Bedded in bio-resin; 1 SS pin Ø1.6 per slat end",
+      "62",
+      "Resin seals joints"
+     ],
+     [
+      "F5",
+      "Woven bands to aprons",
+      "SS staples 10 mm on hidden edge + timber cover strip screws 3.5 x 20",
+      "32",
+      "Band replaceable"
+     ],
+     [
+      "F6",
+      "Stretcher bundles to legs",
+      "SS pin Ø8 x 60 in drilled leg + lif lashing",
+      "4",
+      "Pins epoxy-set"
+     ],
+     [
+      "F7",
+      "Shelf rails to legs",
+      "SS screw 5 x 60 A4 + timber plug",
+      "8",
+      "-"
+     ],
+     [
+      "F8",
+      "Glides",
+      "SS levelling glide M10 + threaded insert",
+      "4",
+      "±10 mm adjustment"
+     ]
+    ],
+    "manufacturing": [
+     {
+      "title": "Agricultural waste collection & sorting",
+      "steps": [
+       "Order straight midribs and clean khoos through the platform (pruning season Sept-Feb).",
+       "Grade jareed by straightness and Ø (slats 25-35 mm, stretchers 20-24 mm); reject cracked or borer-damaged pieces.",
+       "Log mass per farm for the product's QR traceability story."
+      ],
+      "duration": "1 day"
+     },
+     {
+      "title": "Cleaning & drying",
+      "steps": [
+       "Strip leaflets from the midribs; wash jareed and khoos.",
+       "Shade-dry jareed 7-10 days on racks; dry khoos in bundles out of direct sun to keep colour."
+      ],
+      "duration": "1-2 weeks elapsed"
+     },
+     {
+      "title": "Material treatment & preparation",
+      "steps": [
+       "Split jareed lengthwise into slats, plane to 8 mm, sand.",
+       "Borate + FR dip for jareed and khoos; re-dry to ≤12% moisture.",
+       "Split khoos into 17-24 mm strips; dye a share with natural olive dye for the heritage line."
+      ],
+      "duration": "2 days"
+     },
+     {
+      "title": "Forming the structural components",
+      "steps": [
+       "Machine the hardwood: taper legs, cut mortises, tenons and rebates from the CAD drawings.",
+       "Dry-fit the frame, then glue up legs and aprons square; make the 12 mm weaving frames."
+      ],
+      "duration": "2 days"
+     },
+     {
+      "title": "Weaving & assembling",
+      "steps": [
+       "Weave 4 apron bands and the shelf tray in plain weave over lif-cord warp, placing the dyed heritage line.",
+       "Lay the slats side by side in the top rebate on the centre bearer."
+      ],
+      "duration": "2 days"
+     },
+     {
+      "title": "Fixing & connecting the components",
+      "steps": [
+       "Fix the woven bands and shelf; pour / brush the clear bio-resin over the slats.",
+       "Pin the jareed stretcher bundles into the legs and wrap 6 lif lashings + 4 leg collars."
+      ],
+      "duration": "1 day"
+     },
+     {
+      "title": "Applying protective finishes",
+      "steps": [
+       "Sand and oil all timber (2 coats UV oil); clear-seal the weave.",
+       "Fit the stainless glides."
+      ],
+      "duration": "1 day"
+     },
+     {
+      "title": "Final installation",
+      "steps": [
+       "Wrap in recycled blankets; deliver flat in the van.",
+       "Place, level on site, hand over care card with the QR story."
+      ],
+      "duration": "1-2 h on site"
+     }
+    ],
+    "experience": [
+     "Visitors dine on a surface made from the same palms they see around the oasis café - the slats and woven bands invite touch.",
+     "Combined with the P04 lounge chairs and a NAKHLA (P02) tree, it forms a complete heritage dining set.",
+     "A small brass QR plate on the apron tells the story of the farms and the craftswomen who wove it."
+    ],
+    "maintenance": [
+     "Wipe the top with mild soap; do not use solvents on the resin seal.",
+     "Re-oil timber every 6-12 months; re-seal weave yearly.",
+     "Replace a slat or a woven band locally without dismantling the frame."
+    ],
+    "boq": [
+     {
+      "ref": "A",
+      "desc": "PALM-DERIVED MATERIALS",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "A1",
+      "desc": "Raw jareed from farms incl. collection - finished 5.8 kg (slats @ 50%, rods @ 70% yield)",
+      "unit": "kg",
+      "qty": 10.61,
+      "rate": 1.2,
+      "amount": 13,
+      "palm": true
+     },
+     {
+      "ref": "A2",
+      "desc": "Borate + fire-retardant treatment of finished jareed",
+      "unit": "kg",
+      "qty": 5.78,
+      "rate": 3.5,
+      "amount": 20,
+      "palm": true
+     },
+     {
+      "ref": "A3",
+      "desc": "Dried khoos leaflets, sorted & split into 17-24 mm strips (woven area 0.88 m²)",
+      "unit": "kg",
+      "qty": 1.61,
+      "rate": 4.0,
+      "amount": 6,
+      "palm": true
+     },
+     {
+      "ref": "A4",
+      "desc": "Natural olive dye for the heritage line strands (pomegranate / indigo-based)",
+      "unit": "set",
+      "qty": 1,
+      "rate": 35.0,
+      "amount": 35,
+      "palm": true
+     },
+     {
+      "ref": "A5",
+      "desc": "Lif rope Ø9 mm: 6 stretcher wraps + 4 leg collars (16.8 m incl. 20% waste)",
+      "unit": "m",
+      "qty": 16.8,
+      "rate": 6.0,
+      "amount": 101,
+      "palm": true
+     },
+     {
+      "ref": "B",
+      "desc": "FRAME & SUPPORTING MATERIALS",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "B1",
+      "desc": "Exterior hardwood, kiln-dried, dressed (0.0439 m³ net + 25% cutting waste)",
+      "unit": "m³",
+      "qty": 0.05,
+      "rate": 9000.0,
+      "amount": 494,
+      "palm": false
+     },
+     {
+      "ref": "B2",
+      "desc": "Clear bio-based resin seal flush over the jareed top (2 coats)",
+      "unit": "m²",
+      "qty": 1.09,
+      "rate": 120.0,
+      "amount": 130,
+      "palm": false
+     },
+     {
+      "ref": "B3",
+      "desc": "SS levelling glides M10, insert nuts, SS screws (see Section 8)",
+      "unit": "set",
+      "qty": 1,
+      "rate": 120.0,
+      "amount": 120,
+      "palm": false
+     },
+     {
+      "ref": "B4",
+      "desc": "Exterior PU glue, SS staples for weave edges, consumables",
+      "unit": "set",
+      "qty": 1,
+      "rate": 60.0,
+      "amount": 60,
+      "palm": false
+     },
+     {
+      "ref": "C",
+      "desc": "PROTECTIVE FINISHES",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "C1",
+      "desc": "UV-stable penetrating oil to timber + clear sealer to weave",
+      "unit": "m²",
+      "qty": 4.2,
+      "rate": 24.0,
+      "amount": 101,
+      "palm": false
+     }
+    ],
+    "steel": [
+     [
+      "Top border rails 75 x 45 (2 x 1600, 2 x 750)",
+      10.3
+     ],
+     [
+      "Tapered legs 75 > 58 sq., 4 x 700",
+      7.9
+     ],
+     [
+      "Apron rails 85 x 28 (2 x 1385, 2 x 685)",
+      6.4
+     ],
+     [
+      "Shelf rails 30 x 35 + end stretchers 40 x 40",
+      3.4
+     ],
+     [
+      "Centre bearer 60 x 16 x 1450",
+      0.9
+     ]
+    ],
+    "steel_kg": 0,
+    "kg_jareed": 6,
+    "raw_jareed": 11,
+    "labour": [
+     {
+      "step": 1,
+      "task": "Collection & sorting of straight midribs and clean khoos at farm hubs",
+      "hours": 1.5,
+      "sar": 27
+     },
+     {
+      "step": 2,
+      "task": "Washing, de-spining, shade drying of jareed and khoos (7-10 days elapsed)",
+      "hours": 3,
+      "sar": 54
+     },
+     {
+      "step": 3,
+      "task": "Splitting & planing 31 slats, borate + FR dip, splitting khoos strips",
+      "hours": 8,
+      "sar": 200
+     },
+     {
+      "step": 4,
+      "task": "Joinery: cutting, tapering legs, mortise & tenon, glue-up of frame and shelf rails",
+      "hours": 14,
+      "sar": 392
+     },
+     {
+      "step": 5,
+      "task": "Weaving 4 khoos apron bands and the shelf tray on light frames (heritage line)",
+      "hours": 10,
+      "sar": 250
+     },
+     {
+      "step": 6,
+      "task": "Laying slats, resin seal, fitting stretcher bundles and lif lashings",
+      "hours": 6,
+      "sar": 150
+     },
+     {
+      "step": 7,
+      "task": "Sanding, oiling timber, sealing weave",
+      "hours": 3,
+      "sar": 54
+     },
+     {
+      "step": 8,
+      "task": "Delivery, placement and levelling at the venue",
+      "hours": 1,
+      "sar": 18
+     }
+    ],
+    "plant": [
+     [
+      "Shared delivery van (Madinah, per unit)",
+      1,
+      120.0
+     ]
+    ],
+    "cost": {
+     "materials": 1080,
+     "palm_materials": 175,
+     "labour": 1145,
+     "labour_hours": 46,
+     "labour_by_step": {
+      "1": 27,
+      "2": 54,
+      "3": 200,
+      "4": 392,
+      "5": 250,
+      "6": 150,
+      "7": 54,
+      "8": 18
+     },
+     "plant": 120,
+     "direct": 2345,
+     "overhead": 352,
+     "contingency": 270,
+     "total": 2967,
+     "low": 2522,
+     "high": 3560
+    },
+    "rates": [
+     [
+      "jareed_raw_kg",
+      1.2,
+      "Raw jareed bought from farmers via the platform incl. collection transport (SAR/kg)"
+     ],
+     [
+      "treatment_kg",
+      3.5,
+      "Borate (5% borax/boric acid) + water-based fire-retardant impregnation (SAR/kg finished)"
+     ],
+     [
+      "lif_rope_m",
+      6.0,
+      "Hand-twisted lif (palm fibre) rope Ø15-20 mm (SAR/m)"
+     ],
+     [
+      "lif_twine_m2",
+      15.0,
+      "Lif twine for weaving ties (SAR per m² of woven surface)"
+     ],
+     [
+      "steel_kg",
+      16.0,
+      "Structural steel S355, fabricated, hot-dip galvanised + powder-coated (SAR/kg)"
+     ],
+     [
+      "concrete_m3",
+      1400.0,
+      "In-situ RC footing C32/40 incl. rebar, formwork, excavation (SAR/m³)"
+     ],
+     [
+      "stone_plinth_m2",
+      750.0,
+      "Local limestone 120 mm, segmental, honed (SAR/m²)"
+     ],
+     [
+      "stone_ring_m2",
+      950.0,
+      "Limestone / date-seed terrazzo 80 mm, curved, polished + sealed (SAR/m²)"
+     ],
+     [
+      "grc_m2",
+      950.0,
+      "GRC panel 15 mm on steel stud, cast to profile (SAR/m²)"
+     ],
+     [
+      "grc_curved_m2",
+      1400.0,
+      "Double-curved GRC shell 15 mm (SAR/m²)"
+     ],
+     [
+      "render_m2",
+      85.0,
+      "Lime render with date-seed powder aggregate, 2 coats (SAR/m²)"
+     ],
+     [
+      "finish_m2",
+      40.0,
+      "UV-stable penetrating oil + clear water-based sealer, 2 coats (SAR/m² treated)"
+     ],
+     [
+      "timber_m3",
+      9000.0,
+      "Kiln-dried exterior hardwood (iroko / thermo-ash class), dressed (SAR/m³)"
+     ],
+     [
+      "khoos_kg",
+      4.0,
+      "Dried khoos (frond leaflets) sorted and split into strips (SAR/kg)"
+     ],
+     [
+      "lab_joiner_h",
+      28.0,
+      "Furniture joiner / carpenter (SAR/h)"
+     ],
+     [
+      "lab_general_h",
+      18.0,
+      "General labourer (SAR/h)"
+     ],
+     [
+      "lab_craft_h",
+      25.0,
+      "Skilled palm craftsman / weaver (SAR/h)"
+     ],
+     [
+      "lab_fitter_h",
+      30.0,
+      "Steel fitter / installer (SAR/h)"
+     ],
+     [
+      "crane_day",
+      1800.0,
+      "Hiab / mobile crane with operator (SAR/day)"
+     ],
+     [
+      "overhead",
+      0.15,
+      "Workshop overheads, tools, QA (fraction of direct cost)"
+     ],
+     [
+      "contingency",
+      0.1,
+      "Contingency for a first prototype (fraction of direct + overhead)"
+     ]
+    ],
+    "vat_note": "All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin.",
+    "category": "furniture",
+    "timber_kg": 28.5
+   },
+   "files": [
+    {
+     "kind": "pdf",
+     "label": "Product specification & manufacturing PDF (11 sections)",
+     "path": "/files/P03/Heritage_Tourist_Table_Product_Specification.pdf",
+     "bytes": 3255700
+    },
+    {
+     "kind": "dxf",
+     "label": "Technical drawings DXF (CAD, mm)",
+     "path": "/files/P03/P03_Heritage_Tourist_Table_Drawings.dxf",
+     "bytes": 99790
+    },
+    {
+     "kind": "csv",
+     "label": "BOQ & cost estimate (CSV)",
+     "path": "/files/P03/P03_Heritage_Tourist_Table_BOQ_and_Cost.csv",
+     "bytes": 2010
+    },
+    {
+     "kind": "csv",
+     "label": "Model bill of materials (CSV, from 3D model)",
+     "path": "/files/P03/P03_Heritage_Tourist_Table_BOM.csv",
+     "bytes": 2033
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/p03-heritage-tourist-table.glb",
+     "bytes": 3716976
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/p03-heritage-tourist-table.usdz",
+     "bytes": 2505055
+    }
+   ],
+   "images": {
+    "hero": "/img/products/p03-heritage-tourist-table-hero.jpg",
+    "people": "/img/products/p03-heritage-tourist-table-people.jpg",
+    "dining": "/img/products/p03-heritage-tourist-table-dining.jpg",
+    "closeup": "/img/products/p03-heritage-tourist-table-closeup.jpg",
+    "detail": "/img/products/p03-heritage-tourist-table-detail.jpg",
+    "context": "/img/products/p03-heritage-tourist-table-context.jpg",
+    "exploded": "/img/products/p03-heritage-tourist-table-exploded.jpg",
+    "studio": "/img/products/p03-heritage-tourist-table-studio.jpg",
+    "cutout": "/img/products/p03-heritage-tourist-table-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/P03/P03_details.webp",
+    "/img/drawings/P03/P03_front.webp",
+    "/img/drawings/P03/P03_plan.webp",
+    "/img/drawings/P03/P03_section.webp",
+    "/img/drawings/P03/P03_side.webp"
+   ]
+  },
+  "P04": {
+   "code": "P04",
+   "slug": "p04-heritage-tourist-lounge-chair",
+   "folder": "P04_Heritage_Tourist_Lounge_Chair",
+   "reconstruction": false,
+   "model": "/models/p04-heritage-tourist-lounge-chair.glb",
+   "usdz": "/models/p04-heritage-tourist-lounge-chair.usdz",
+   "dims_m": [
+    0.748,
+    0.83,
+    0.887
+   ],
+   "triangles": 105818,
+   "glb_bytes": 3648156,
+   "palm_mass_kg": {
+    "jareed": 0.7,
+    "frond": 0.8,
+    "lif": 2.0
+   },
+   "raw_residue_kg": {
+    "jareed": 1.0,
+    "frond": 1.4,
+    "lif": 2.0
+   },
+   "supporting_mass_kg": 11.1,
+   "bom": [
+    {
+     "group": "10 Timber frame",
+     "item": "Back top rail, laminated warm timber 42 x 42, curved R950 in plan",
+     "material": "M_Timber_Warm_Dark",
+     "material_ar": "خشب صلب بلون جوزي (حواف ومساند)",
+     "palm_part": "Supporting",
+     "qty": 1,
+     "mass_kg": 0.3,
+     "size_mm": "652 x 112 x 59"
+    },
+    {
+     "group": "10 Timber frame",
+     "item": "Contoured armrest 72 x 26 mm, walnut-tone timber, rounded edges",
+     "material": "M_Timber_Warm_Dark",
+     "material_ar": "خشب صلب بلون جوزي (حواف ومساند)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 0.3,
+     "size_mm": "748 x 746 x 38"
+    },
+    {
+     "group": "10 Timber frame",
+     "item": "Side frame: front leg 48 mm + raked rear leg 48 > 40 mm, seat rails 70 x 30, solid warm timber",
+     "material": "M_Timber_Warm",
+     "material_ar": "إطار خشب صلب دافئ معالج (مادة مساندة)",
+     "palm_part": "Supporting",
+     "qty": 2,
+     "mass_kg": 1.3,
+     "size_mm": "875 x 803 x 708"
+    },
+    {
+     "group": "30 Woven khoos panels",
+     "item": "Woven khoos backrest, curved R950 and reclined 15°, plain weave 22 mm strands",
+     "material": "M_Khoos_Light",
+     "material_ar": "خوص سعف منسوج (فاتح)",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 0.1,
+     "size_mm": "596 x 362 x 137"
+    },
+    {
+     "group": "30 Woven khoos panels",
+     "item": "Woven khoos seat, plain weave 24 mm strands over hidden lif-cord sling, dished 22 mm",
+     "material": "M_Khoos_Light",
+     "material_ar": "خوص سعف منسوج (فاتح)",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 1,
+     "mass_kg": 0.1,
+     "size_mm": "611 x 551 x 43"
+    },
+    {
+     "group": "30 Woven khoos panels",
+     "item": "Woven khoos side panel 540 x 200 mm under each arm, dyed olive heritage line",
+     "material": "M_Khoos_Light",
+     "material_ar": "خوص سعف منسوج (فاتح)",
+     "palm_part": "Frond (Saaf/Khoos)",
+     "qty": 2,
+     "mass_kg": 0.1,
+     "size_mm": "720 x 541 x 201"
+    },
+    {
+     "group": "35 Cushions",
+     "item": "Lumbar bolster Ø120 x 420, olive canvas, lif filling",
+     "material": "M_Fabric_Olive",
+     "material_ar": "وسادة قماش زيتوني بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 0.2,
+     "size_mm": "406 x 145 x 107"
+    },
+    {
+     "group": "35 Cushions",
+     "item": "Seat cushion 560 x 520 x 75, outdoor canvas, compressed lif + natural latex filling",
+     "material": "M_Fabric_Sand",
+     "material_ar": "وسادة قماش رملي بحشوة ليف",
+     "palm_part": "Fibre (Lif) filling",
+     "qty": 1,
+     "mass_kg": 2.0,
+     "size_mm": "590 x 520 x 75"
+    },
+    {
+     "group": "40 Jareed stretchers",
+     "item": "H-stretcher: bundles of 3 whole jareed rods Ø16-20 mm, pinned into legs",
+     "material": "M_PalmJareed",
+     "material_ar": "جريد النخيل",
+     "palm_part": "Midrib (Jareed)",
+     "qty": 3,
+     "mass_kg": 0.2,
+     "size_mm": "696 x 560 x 33"
+    },
+    {
+     "group": "50 Lif lashings",
+     "item": "Lif-rope lashing Ø8 mm: stretcher wraps + 2 back-leg collars",
+     "material": "M_PalmFibre_LifRope",
+     "material_ar": "حبال الليف",
+     "palm_part": "Fibre (Lif)",
+     "qty": 7,
+     "mass_kg": 0.1,
+     "size_mm": "719 x 624 x 514"
+    },
+    {
+     "group": "60 Fixings",
+     "item": "Stainless leveling glide Ø44 mm, M8",
+     "material": "M_Stainless_Steel",
+     "material_ar": "ستانلس ستيل (مثبتات)",
+     "palm_part": "Supporting",
+     "qty": 4,
+     "mass_kg": 0.2,
+     "size_mm": "704 x 644 x 12"
+    }
+   ],
+   "spec": {
+    "name": "Heritage Tourist Lounge Chair",
+    "name_ar": "كرسي الاستراحة السياحي التراثي",
+    "short": "Ergonomic outdoor lounge chair: woven khoos seat and back on a warm timber frame",
+    "short_ar": "كرسي استراحة مريح بمقعد وظهر منسوجين من خوص السعف على إطار خشبي دافئ",
+    "reference": "Original Madar Al-Athar design developed for this brief (heritage chair / lounge seat in woven palm fronds on a wooden support structure). Inspired generally by Hijazi palm weaving; it does not reproduce a specific existing product.",
+    "concept": [
+     "A relaxed lounge chair for courtyards, farm-stays and heritage cafés: a dished woven khoos seat and a curved, 15° reclined woven back give comfort without heavy upholstery.",
+     "Warm timber side frames with raked rear legs and walnut-tone armrests carry the loads; side panels under the arms carry the same olive heritage line as the P03 table, so the set reads as one family.",
+     "Cushions are filled with rubberised lif (palm fibre) and natural latex - a traditional material used in a modern, breathable way. An H-stretcher of bundled jareed lashed with lif completes the palm story."
+    ],
+    "concept_ar": "كرسي استراحة للأفنية والنُّزل الريفية والمقاهي التراثية: مقعد منسوج من الخوص بتقعّر مريح وظهر منحنٍ مائل 15°، على إطار خشبي دافئ بأرجل خلفية مائلة، مع ألواح جانبية بخط زيتوني تراثي ووسائد محشوة بالليف.",
+    "key_figures": [
+     [
+      "Overall size",
+      "740 x 780 mm, H 900 mm"
+     ],
+     [
+      "Seat height",
+      "445 mm (with cushion)"
+     ],
+     [
+      "Palm material",
+      "0.8 kg khoos + 0.7 kg jareed + 1.6 kg lif filling"
+     ],
+     [
+      "Timber frame",
+      "10 kg hardwood"
+     ],
+     [
+      "Indicative cost",
+      "see Section 10"
+     ]
+    ],
+    "dims": [
+     [
+      "Overall",
+      "740 W x 780 D x 900 H mm"
+     ],
+     [
+      "Seat height",
+      "385 mm frame / 445 mm on cushion"
+     ],
+     [
+      "Seat",
+      "610 x 550 mm, dished 22 mm"
+     ],
+     [
+      "Arm height",
+      "650 mm"
+     ],
+     [
+      "Backrest",
+      "600 x 360 mm woven, reclined 15°, curved R950"
+     ],
+     [
+      "Side panels",
+      "540 x 200 mm woven"
+     ],
+     [
+      "Stretchers",
+      "H-frame of 3-rod jareed bundles at +130 mm"
+     ],
+     [
+      "Seat cushion",
+      "560 x 520 x 75 mm"
+     ],
+     [
+      "Lumbar bolster",
+      "Ø120 x 420 mm"
+     ],
+     [
+      "Weight (approx.)",
+      "15 kg"
+     ]
+    ],
+    "tech": [
+     [
+      "Use",
+      "Outdoor, shaded terraces; lounge and café seating"
+     ],
+     [
+      "Load (to verify)",
+      "Seat 110 kg static; back 30 kg (EN 581-2 style tests on prototype)"
+     ],
+     [
+      "Ergonomics",
+      "Seat 445 mm, depth 550 mm, back 105° to seat, arms 650 mm - verify with user trials"
+     ],
+     [
+      "Durability",
+      "Timber 10+ yrs; weave 3-5 yrs outdoors, re-weavable"
+     ],
+     [
+      "Fire",
+      "FR-treated khoos and lif; cushion covers FR outdoor canvas"
+     ],
+     [
+      "Stacking",
+      "Not stackable; 4 chairs per P03 table"
+     ]
+    ],
+    "waste": [
+     [
+      "Leaflets - Khoos (خوص)",
+      "Stripped from pruned fronds",
+      "Woven seat, backrest and side panels",
+      "1.4 kg raw > 0.8 kg woven"
+     ],
+     [
+      "Midrib - Jareed (جريد)",
+      "Slender upper midribs from pruning",
+      "H-stretcher bundles",
+      "1.0 kg raw > 0.7 kg"
+     ],
+     [
+      "Fibre - Lif (ليف)",
+      "Crown fibre from palm cleaning",
+      "Lashings, seat sling cord, cushion filling",
+      "7 m rope + 30 m cord + 1.6 kg filling"
+     ]
+    ],
+    "waste_note": "One chair uses ≈ 4.0 kg of palm residue (khoos, jareed, lif). Khoos is the most under-used part of the pruned frond - weaving gives it the highest value.",
+    "materials": [
+     [
+      "Seat & back",
+      "Khoos strips 20-24 mm, plain weave",
+      "Over lif-cord sling, edges in rebates",
+      "Clear sealer",
+      "Khoos Natural"
+     ],
+     [
+      "Side panels",
+      "Khoos with dyed olive heritage line",
+      "On 12 mm timber sub-frames",
+      "Clear sealer",
+      "Olive Dye"
+     ],
+     [
+      "Stretchers",
+      "Whole jareed Ø16-20 mm, bundles of 3",
+      "SS pins into legs, lif lashings",
+      "UV oil",
+      "Lif Fibre"
+     ],
+     [
+      "Frame",
+      "Exterior hardwood, kiln-dried",
+      "M&T + dowels + PU glue",
+      "UV oil",
+      "Warm Timber"
+     ],
+     [
+      "Arms & back rail",
+      "Hardwood, walnut tone; back rail laminated",
+      "Rounded 8 mm edges",
+      "Tinted UV oil",
+      "Walnut Timber"
+     ],
+     [
+      "Seat cushion",
+      "Outdoor canvas, zip cover",
+      "Rubberised lif + natural latex 75 mm",
+      "Washable",
+      "Sand Canvas"
+     ],
+     [
+      "Lumbar bolster",
+      "Olive outdoor canvas",
+      "Lif filling",
+      "Washable",
+      "Olive Dye"
+     ],
+     [
+      "Glides",
+      "Stainless A4 Ø44, M8",
+      "Threaded insert",
+      "-",
+      "-"
+     ]
+    ],
+    "palette": [
+     [
+      "Warm Timber",
+      "#A8673A",
+      "Side frames, raked rear legs, seat rails"
+     ],
+     [
+      "Walnut Timber",
+      "#6E4428",
+      "Armrests and curved back rail"
+     ],
+     [
+      "Khoos Natural",
+      "#D8C08E",
+      "Woven seat, backrest and side panels"
+     ],
+     [
+      "Olive Dye",
+      "#5E6B3A",
+      "Heritage line in side panels; lumbar bolster"
+     ],
+     [
+      "Sand Canvas",
+      "#E3D3B8",
+      "Seat cushion cover (outdoor canvas)"
+     ],
+     [
+      "Lif Fibre",
+      "#6B4A2E",
+      "Lashings, seat sling cord, cushion filling"
+     ]
+    ],
+    "fixings": [
+     [
+      "F1",
+      "Seat rails to legs",
+      "Mortise & tenon + Ø8 hardwood dowel + exterior PU glue",
+      "8",
+      "Clamp 24 h"
+     ],
+     [
+      "F2",
+      "Armrest to front leg",
+      "Blind tenon + SS screw 5 x 70 A4, plugged",
+      "2",
+      "-"
+     ],
+     [
+      "F3",
+      "Armrest to rear leg",
+      "SS screw 5 x 80 A4 + plug",
+      "2",
+      "-"
+     ],
+     [
+      "F4",
+      "Back rail to rear legs",
+      "Bridle joint + 2 SS dowels Ø8 + glue",
+      "2",
+      "-"
+     ],
+     [
+      "F5",
+      "Weave sub-frames",
+      "SS screw 3.5 x 30 A4 into rebates",
+      "24",
+      "Panels removable for re-weaving"
+     ],
+     [
+      "F6",
+      "H-stretcher bundles",
+      "SS pin Ø6 x 50 epoxy-set + lif lashing",
+      "6",
+      "-"
+     ],
+     [
+      "F7",
+      "Glides",
+      "SS glide M8 + threaded insert",
+      "4",
+      "-"
+     ],
+     [
+      "F8",
+      "Cushion ties",
+      "Canvas ties to rear seat rail",
+      "2",
+      "Stops sliding"
+     ]
+    ],
+    "manufacturing": [
+     {
+      "title": "Agricultural waste collection & sorting",
+      "steps": [
+       "Order clean, long khoos and slender midribs through the platform.",
+       "Sort khoos by width and colour; log mass per farm for the QR story."
+      ],
+      "duration": "0.5 day"
+     },
+     {
+      "title": "Cleaning & drying",
+      "steps": [
+       "Wash and shade-dry khoos in bundles; dry jareed on racks 7-10 days."
+      ],
+      "duration": "1-2 weeks elapsed"
+     },
+     {
+      "title": "Material treatment & preparation",
+      "steps": [
+       "Borate + FR dip; split khoos into 20-24 mm strips; dye the heritage line share.",
+       "Twist lif cord for the sling; prepare rubberised lif for cushions."
+      ],
+      "duration": "1 day"
+     },
+     {
+      "title": "Forming the structural components",
+      "steps": [
+       "Machine side frames, raked rear legs, seat rails and arms from the CAD templates.",
+       "Laminate the curved back rail on a R950 former."
+      ],
+      "duration": "2 days"
+     },
+     {
+      "title": "Weaving & assembling",
+      "steps": [
+       "Stretch the lif-cord sling on the seat and back frames; weave khoos in plain weave over it.",
+       "Weave the two side panels with the olive line."
+      ],
+      "duration": "1.5 days"
+     },
+     {
+      "title": "Fixing & connecting the components",
+      "steps": [
+       "Glue up the frame; fit woven panels into rebates; pin and lash the jareed H-stretcher."
+      ],
+      "duration": "0.5 day"
+     },
+     {
+      "title": "Applying protective finishes",
+      "steps": [
+       "Sand, oil timber (2 coats), clear-seal weave.",
+       "Fill and sew the seat cushion and lumbar bolster covers."
+      ],
+      "duration": "1 day"
+     },
+     {
+      "title": "Final installation",
+      "steps": [
+       "Deliver assembled; place with P03 tables; hand over care card with the QR story."
+      ],
+      "duration": "< 1 h on site"
+     }
+    ],
+    "experience": [
+     "A deep, shaded seat to slow down: guests linger over Arabic coffee and dates in a chair woven from the palms around them.",
+     "Four chairs around a P03 table under a NAKHLA tree make a complete heritage dining setting.",
+     "Weavers can demonstrate re-weaving a panel on site - a living craft activity for visitors."
+    ],
+    "maintenance": [
+     "Brush the weave; re-seal yearly. Remove cushions in rain.",
+     "Re-oil timber every 6-12 months.",
+     "Side, seat and back panels can be re-woven in the workshop in about a day."
+    ],
+    "boq": [
+     {
+      "ref": "A",
+      "desc": "PALM-DERIVED MATERIALS",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "A1",
+      "desc": "Raw jareed from farms incl. collection - finished 0.7 kg @ 70% yield",
+      "unit": "kg",
+      "qty": 0.98,
+      "rate": 1.2,
+      "amount": 1,
+      "palm": true
+     },
+     {
+      "ref": "A2",
+      "desc": "Borate + fire-retardant treatment of finished jareed",
+      "unit": "kg",
+      "qty": 0.69,
+      "rate": 3.5,
+      "amount": 2,
+      "palm": true
+     },
+     {
+      "ref": "A3",
+      "desc": "Dried khoos leaflets, sorted & split into 20-24 mm strips (woven area 0.77 m²)",
+      "unit": "kg",
+      "qty": 1.4,
+      "rate": 4.0,
+      "amount": 6,
+      "palm": true
+     },
+     {
+      "ref": "A4",
+      "desc": "Natural olive dye for heritage line strands",
+      "unit": "set",
+      "qty": 1,
+      "rate": 25.0,
+      "amount": 25,
+      "palm": true
+     },
+     {
+      "ref": "A5",
+      "desc": "Lif rope Ø8 mm: stretcher wraps + back-leg collars (7.3 m incl. waste)",
+      "unit": "m",
+      "qty": 7.3,
+      "rate": 6.0,
+      "amount": 44,
+      "palm": true
+     },
+     {
+      "ref": "A6",
+      "desc": "Lif cord Ø3 mm for the hidden seat / back sling under the weave",
+      "unit": "m",
+      "qty": 30,
+      "rate": 0.8,
+      "amount": 24,
+      "palm": true
+     },
+     {
+      "ref": "A7",
+      "desc": "Rubberised lif + natural latex cushion filling (27 L)",
+      "unit": "kg",
+      "qty": 1.6,
+      "rate": 28.0,
+      "amount": 45,
+      "palm": true
+     },
+     {
+      "ref": "B",
+      "desc": "FRAME & SUPPORTING MATERIALS",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "B1",
+      "desc": "Exterior hardwood, kiln-dried, dressed (0.0155 m³ net + 30% waste incl. laminated back rail)",
+      "unit": "m³",
+      "qty": 0.02,
+      "rate": 9000.0,
+      "amount": 181,
+      "palm": false
+     },
+     {
+      "ref": "B2",
+      "desc": "Outdoor canvas covers with zips: seat cushion (sand) + lumbar bolster (olive)",
+      "unit": "set",
+      "qty": 1,
+      "rate": 180.0,
+      "amount": 180,
+      "palm": false
+     },
+     {
+      "ref": "B3",
+      "desc": "SS glides M8, dowels, screws, PU glue (see Section 8)",
+      "unit": "set",
+      "qty": 1,
+      "rate": 70.0,
+      "amount": 70,
+      "palm": false
+     },
+     {
+      "ref": "C",
+      "desc": "PROTECTIVE FINISHES",
+      "unit": null,
+      "qty": null,
+      "rate": null,
+      "amount": null,
+      "palm": null
+     },
+     {
+      "ref": "C1",
+      "desc": "UV-stable penetrating oil to timber + clear sealer to weave",
+      "unit": "m²",
+      "qty": 2.4,
+      "rate": 24.0,
+      "amount": 58,
+      "palm": false
+     }
+    ],
+    "steel": [
+     [
+      "Front legs 48 sq. x 620 (2)",
+      1.9
+     ],
+     [
+      "Raked rear legs 48 > 40 x 950 (2)",
+      2.4
+     ],
+     [
+      "Seat rails 70 x 30 (4)",
+      3.4
+     ],
+     [
+      "Armrests 72 x 26 x 700 (2), walnut tone",
+      1.7
+     ],
+     [
+      "Back rail 42 x 42, laminated R950",
+      0.8
+     ]
+    ],
+    "steel_kg": 0,
+    "kg_jareed": 1,
+    "raw_jareed": 1,
+    "labour": [
+     {
+      "step": 1,
+      "task": "Collection & sorting of khoos and slender midribs at farm hubs",
+      "hours": 0.5,
+      "sar": 9
+     },
+     {
+      "step": 2,
+      "task": "Washing and shade drying (7-10 days elapsed)",
+      "hours": 1.5,
+      "sar": 27
+     },
+     {
+      "step": 3,
+      "task": "Borate + FR dip, splitting and dyeing khoos strips",
+      "hours": 3,
+      "sar": 75
+     },
+     {
+      "step": 4,
+      "task": "Joinery: side frames, raked rear legs, seat rails, laminating the curved back rail",
+      "hours": 12,
+      "sar": 336
+     },
+     {
+      "step": 5,
+      "task": "Weaving seat, backrest and side panels over lif-cord sling",
+      "hours": 9,
+      "sar": 225
+     },
+     {
+      "step": 6,
+      "task": "Assembly, H-stretcher bundles and lif lashings",
+      "hours": 3,
+      "sar": 75
+     },
+     {
+      "step": 7,
+      "task": "Cushions: filling with rubberised lif, sewing covers",
+      "hours": 2.5,
+      "sar": 62
+     },
+     {
+      "step": 8,
+      "task": "Sanding, oiling, sealing; delivery and placement",
+      "hours": 2,
+      "sar": 36
+     }
+    ],
+    "plant": [
+     [
+      "Shared delivery van (Madinah, per unit)",
+      1,
+      60.0
+     ]
+    ],
+    "cost": {
+     "materials": 636,
+     "palm_materials": 147,
+     "labour": 846,
+     "labour_hours": 34,
+     "labour_by_step": {
+      "1": 9,
+      "2": 27,
+      "3": 75,
+      "4": 336,
+      "5": 225,
+      "6": 75,
+      "7": 62,
+      "8": 36
+     },
+     "plant": 60,
+     "direct": 1541,
+     "overhead": 231,
+     "contingency": 177,
+     "total": 1950,
+     "low": 1657,
+     "high": 2339
+    },
+    "rates": [
+     [
+      "jareed_raw_kg",
+      1.2,
+      "Raw jareed bought from farmers via the platform incl. collection transport (SAR/kg)"
+     ],
+     [
+      "treatment_kg",
+      3.5,
+      "Borate (5% borax/boric acid) + water-based fire-retardant impregnation (SAR/kg finished)"
+     ],
+     [
+      "lif_rope_m",
+      6.0,
+      "Hand-twisted lif (palm fibre) rope Ø15-20 mm (SAR/m)"
+     ],
+     [
+      "lif_twine_m2",
+      15.0,
+      "Lif twine for weaving ties (SAR per m² of woven surface)"
+     ],
+     [
+      "steel_kg",
+      16.0,
+      "Structural steel S355, fabricated, hot-dip galvanised + powder-coated (SAR/kg)"
+     ],
+     [
+      "concrete_m3",
+      1400.0,
+      "In-situ RC footing C32/40 incl. rebar, formwork, excavation (SAR/m³)"
+     ],
+     [
+      "stone_plinth_m2",
+      750.0,
+      "Local limestone 120 mm, segmental, honed (SAR/m²)"
+     ],
+     [
+      "stone_ring_m2",
+      950.0,
+      "Limestone / date-seed terrazzo 80 mm, curved, polished + sealed (SAR/m²)"
+     ],
+     [
+      "grc_m2",
+      950.0,
+      "GRC panel 15 mm on steel stud, cast to profile (SAR/m²)"
+     ],
+     [
+      "grc_curved_m2",
+      1400.0,
+      "Double-curved GRC shell 15 mm (SAR/m²)"
+     ],
+     [
+      "render_m2",
+      85.0,
+      "Lime render with date-seed powder aggregate, 2 coats (SAR/m²)"
+     ],
+     [
+      "finish_m2",
+      40.0,
+      "UV-stable penetrating oil + clear water-based sealer, 2 coats (SAR/m² treated)"
+     ],
+     [
+      "timber_m3",
+      9000.0,
+      "Kiln-dried exterior hardwood (iroko / thermo-ash class), dressed (SAR/m³)"
+     ],
+     [
+      "khoos_kg",
+      4.0,
+      "Dried khoos (frond leaflets) sorted and split into strips (SAR/kg)"
+     ],
+     [
+      "lab_joiner_h",
+      28.0,
+      "Furniture joiner / carpenter (SAR/h)"
+     ],
+     [
+      "lab_general_h",
+      18.0,
+      "General labourer (SAR/h)"
+     ],
+     [
+      "lab_craft_h",
+      25.0,
+      "Skilled palm craftsman / weaver (SAR/h)"
+     ],
+     [
+      "lab_fitter_h",
+      30.0,
+      "Steel fitter / installer (SAR/h)"
+     ],
+     [
+      "crane_day",
+      1800.0,
+      "Hiab / mobile crane with operator (SAR/day)"
+     ],
+     [
+      "overhead",
+      0.15,
+      "Workshop overheads, tools, QA (fraction of direct cost)"
+     ],
+     [
+      "contingency",
+      0.1,
+      "Contingency for a first prototype (fraction of direct + overhead)"
+     ]
+    ],
+    "vat_note": "All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin.",
+    "category": "furniture",
+    "timber_kg": 10.1
+   },
+   "files": [
+    {
+     "kind": "pdf",
+     "label": "Product specification & manufacturing PDF (11 sections)",
+     "path": "/files/P04/Heritage_Tourist_Lounge_Chair_Product_Specification.pdf",
+     "bytes": 3278394
+    },
+    {
+     "kind": "dxf",
+     "label": "Technical drawings DXF (CAD, mm)",
+     "path": "/files/P04/P04_Heritage_Tourist_Lounge_Chair_Drawings.dxf",
+     "bytes": 80458
+    },
+    {
+     "kind": "csv",
+     "label": "BOQ & cost estimate (CSV)",
+     "path": "/files/P04/P04_Heritage_Tourist_Lounge_Chair_BOQ_and_Cost.csv",
+     "bytes": 1956
+    },
+    {
+     "kind": "csv",
+     "label": "Model bill of materials (CSV, from 3D model)",
+     "path": "/files/P04/P04_Heritage_Tourist_Lounge_Chair_BOM.csv",
+     "bytes": 2202
+    },
+    {
+     "kind": "glb",
+     "label": "3D model GLB (web / AR)",
+     "path": "/models/p04-heritage-tourist-lounge-chair.glb",
+     "bytes": 3648156
+    },
+    {
+     "kind": "usdz",
+     "label": "3D model USDZ (iOS AR Quick Look)",
+     "path": "/models/p04-heritage-tourist-lounge-chair.usdz",
+     "bytes": 2678940
+    }
+   ],
+   "images": {
+    "hero": "/img/products/p04-heritage-tourist-lounge-chair-hero.jpg",
+    "people": "/img/products/p04-heritage-tourist-lounge-chair-people.jpg",
+    "dining": "/img/products/p04-heritage-tourist-lounge-chair-dining.jpg",
+    "closeup": "/img/products/p04-heritage-tourist-lounge-chair-closeup.jpg",
+    "detail": "/img/products/p04-heritage-tourist-lounge-chair-detail.jpg",
+    "context": "/img/products/p04-heritage-tourist-lounge-chair-context.jpg",
+    "exploded": "/img/products/p04-heritage-tourist-lounge-chair-exploded.jpg",
+    "studio": "/img/products/p04-heritage-tourist-lounge-chair-studio.jpg",
+    "cutout": "/img/products/p04-heritage-tourist-lounge-chair-cutout.webp"
+   },
+   "drawings": [
+    "/img/drawings/P04/P04_details.webp",
+    "/img/drawings/P04/P04_front.webp",
+    "/img/drawings/P04/P04_plan.webp",
+    "/img/drawings/P04/P04_section.webp",
+    "/img/drawings/P04/P04_side.webp"
    ]
   }
  }

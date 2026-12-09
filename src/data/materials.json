@@ -191,5 +191,52 @@
   "process": "",
   "palm": null,
   "color": "#4a3628"
+ },
+ "M_Timber_Warm": {
+  "ar": "إطار خشب صلب دافئ معالج (مادة مساندة)",
+  "en": "Warm solid hardwood frame (supporting material)",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Glulam_Timber.jpg",
+  "color": "#A8673A"
+ },
+ "M_Timber_Warm_Dark": {
+  "ar": "خشب صلب بلون جوزي (حواف ومساند)",
+  "en": "Walnut-tone hardwood (arms, rails)",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Glulam_Timber.jpg",
+  "color": "#6E4428"
+ },
+ "M_Khoos_Light": {
+  "ar": "خوص سعف منسوج (فاتح)",
+  "en": "Woven khoos, natural light",
+  "process": "فرز وغسل ثم نقع في محلول البوراكس/حمض البوريك ثم تجفيف بالظل ونسج الخوص بنمط مائل",
+  "palm": "Frond (Saaf/Khoos)",
+  "img": "/img/materials/PalmFrond_Woven.jpg",
+  "color": "#D8C08E"
+ },
+ "M_Khoos_Gold": {
+  "ar": "خوص سعف منسوج (ذهبي)",
+  "en": "Woven khoos, golden",
+  "process": "فرز وغسل ثم نقع في محلول البوراكس/حمض البوريك ثم تجفيف بالظل ونسج الخوص بنمط مائل",
+  "palm": "Frond (Saaf/Khoos)",
+  "img": "/img/materials/PalmFrond_Woven.jpg",
+  "color": "#C9A15E"
+ },
+ "M_Khoos_Dyed": {
+  "ar": "خوص مصبوغ بصبغة زيتونية طبيعية (خط تراثي)",
+  "en": "Khoos dyed natural olive (heritage line)",
+  "process": "فرز وغسل ثم نقع في محلول البوراكس/حمض البوريك ثم تجفيف بالظل ونسج الخوص بنمط مائل",
+  "palm": "Frond (Saaf/Khoos)",
+  "img": "/img/materials/PalmFrond_Woven.jpg",
+  "color": "#5E6B3A"
+ },
+ "M_PalmJareed_Oiled": {
+  "ar": "جريد مُزيَّت",
+  "en": "Oiled jareed",
+  "process": "إزالة الخوص والشوك ثم القص والتقويم والمعالجة بالبورات والتجفيف والصنفرة",
+  "palm": "Midrib (Jareed)",
+  "img": "/img/materials/PalmJareed.jpg"
  }
 }

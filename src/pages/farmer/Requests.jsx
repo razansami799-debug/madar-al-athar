@@ -40,7 +40,7 @@ export default function FarmerRequests() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="طلبات التوريد" subtitle="عروض الجهات على مخلفاتك. القبول ينشئ اتفاقية توريد ويخصم الكمية من المتاح، والرفض يبقي الإدراج متاحًا." />
+      <PageHeader eyebrow="بوابة المزارع" title="طلبات التوريد" subtitle="عروض الجهات على مخلفاتك. القبول ينشئ اتفاقية توريد ويخصم الكمية من المتاح، والرفض يبقي الإدراج متاحًا." />
       {R.length === 0 && <Empty icon={Handshake} title="لا توجد طلبات بعد" text="عندما تطلب جهة توريدًا من مخلفاتك يظهر العرض هنا." />}
       {GROUPS.map((g) => {
         const list = by(g.id);

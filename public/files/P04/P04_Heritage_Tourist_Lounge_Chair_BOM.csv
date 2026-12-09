@@ -1,0 +1,12 @@
+﻿group,item,material,material_ar,palm_part,qty,volume_m3,mass_kg,size_mm,note
+10 Timber frame,"Back top rail, laminated warm timber 42 x 42, curved R950 in plan",M_Timber_Warm_Dark,خشب صلب بلون جوزي (حواف ومساند),Supporting,1,0.0007,0.3,652 x 112 x 59,
+10 Timber frame,"Contoured armrest 72 x 26 mm, walnut-tone timber, rounded edges",M_Timber_Warm_Dark,خشب صلب بلون جوزي (حواف ومساند),Supporting,2,0.0007,0.3,748 x 746 x 38,
+10 Timber frame,"Side frame: front leg 48 mm + raked rear leg 48 > 40 mm, seat rails 70 x 30, solid warm timber",M_Timber_Warm,إطار خشب صلب دافئ معالج (مادة مساندة),Supporting,2,0.0028,1.3,875 x 803 x 708,
+30 Woven khoos panels,"Woven khoos backrest, curved R950 and reclined 15°, plain weave 22 mm strands",M_Khoos_Light,خوص سعف منسوج (فاتح),Frond (Saaf/Khoos),1,0.0003,0.1,596 x 362 x 137,
+30 Woven khoos panels,"Woven khoos seat, plain weave 24 mm strands over hidden lif-cord sling, dished 22 mm",M_Khoos_Light,خوص سعف منسوج (فاتح),Frond (Saaf/Khoos),1,0.0003,0.1,611 x 551 x 43,
+30 Woven khoos panels,"Woven khoos side panel 540 x 200 mm under each arm, dyed olive heritage line",M_Khoos_Light,خوص سعف منسوج (فاتح),Frond (Saaf/Khoos),2,0.0003,0.1,720 x 541 x 201,
+35 Cushions,"Lumbar bolster Ø120 x 420, olive canvas, lif filling",M_Fabric_Olive,وسادة قماش زيتوني بحشوة ليف,Fibre (Lif) filling,1,0.0018,0.2,406 x 145 x 107,
+35 Cushions,"Seat cushion 560 x 520 x 75, outdoor canvas, compressed lif + natural latex filling",M_Fabric_Sand,وسادة قماش رملي بحشوة ليف,Fibre (Lif) filling,1,0.0222,2.0,590 x 520 x 75,
+40 Jareed stretchers,"H-stretcher: bundles of 3 whole jareed rods Ø16-20 mm, pinned into legs",M_PalmJareed,جريد النخيل,Midrib (Jareed),3,0.0004,0.2,696 x 560 x 33,
+50 Lif lashings,Lif-rope lashing Ø8 mm: stretcher wraps + 2 back-leg collars,M_PalmFibre_LifRope,حبال الليف,Fibre (Lif),7,0.0002,0.1,719 x 624 x 514,
+60 Fixings,"Stainless leveling glide Ø44 mm, M8",M_Stainless_Steel,ستانلس ستيل (مثبتات),Supporting,4,0.0,0.2,704 x 644 x 12,

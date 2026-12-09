@@ -61,7 +61,7 @@ export function CompanySetup() {
   const { actions, toast, derived } = useApp();
   return (
     <div className="max-w-3xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة الجهات والشركات" title="تسجيل بيانات المنشأة" subtitle="تُعبّأ مرة واحدة، ويمكن تعديلها لاحقًا من «ملف المنشأة»." />
+      <PageHeader eyebrow="بوابة الشركة المصنّعة" title="تسجيل بيانات المنشأة" subtitle="تُعبّأ مرة واحدة، ويمكن تعديلها لاحقًا من «ملف المنشأة»." />
       <Notice className="mb-4">التحقق من السجل التجاري في هذه النسخة <b>محاكاة</b> ولا يتصل بوزارة التجارة. البيانات تُحفظ في هذا المتصفح فقط.</Notice>
       <CompanyProfileForm initial={derived.companyProfile} submitLabel="حفظ بيانات المنشأة والمتابعة"
         onSubmit={(p) => { actions.saveProfile('company', p); toast('تم حفظ بيانات المنشأة'); nav('/company', { replace: true }); }} />
@@ -80,7 +80,7 @@ export default function CompanyProfile() {
   ];
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة الجهات والشركات" title="ملف المنشأة" actions={!edit && <button className="btn btn-primary" onClick={() => setEdit(true)}><Pencil size={17} />تعديل البيانات</button>} />
+      <PageHeader eyebrow="بوابة الشركة المصنّعة" title="ملف المنشأة" actions={!edit && <button className="btn btn-primary" onClick={() => setEdit(true)}><Pencil size={17} />تعديل البيانات</button>} />
       {edit ? <CompanyProfileForm initial={p} submitLabel="حفظ التعديلات" onSubmit={(np) => { actions.saveProfile('company', np); setEdit(false); toast('تم تحديث ملف المنشأة'); }} /> : (
         <>
           <div className="card divide-y divide-line">{rows.map(([k, v]) => <div key={k} className="grid grid-cols-[130px_1fr] gap-3 p-3 text-sm"><div className="text-muted">{k}</div><div className="font-bold">{v}</div></div>)}</div>

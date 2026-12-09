@@ -38,7 +38,7 @@ export default function Wallet() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="المحفظة والمكافآت"
+      <PageHeader eyebrow="بوابة المزارع" title="المحفظة والمكافآت"
         subtitle="تُضاف النقاط فقط عند اكتمال توريد مؤكَّد بالوزن من الجهة المستلمة — لا نقاط على مجرد تسجيل المخلفات."
         actions={<><Link to="/farmer/certificate" className="btn btn-ghost"><Award size={17} />شهادة الاستدامة</Link><button className="btn btn-ghost" onClick={exportCSV}><Download size={17} />CSV</button></>}>
         <DemoBadge className="mt-3">قيم النقاط والمكافآت ومقدّموها تجريبية — القسائم غير قابلة للصرف فعليًا</DemoBadge>

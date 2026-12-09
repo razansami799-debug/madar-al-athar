@@ -21,7 +21,7 @@ export default function MyWaste() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="مخلفاتي" subtitle="كل الإدراجات التي سجّلتها وحالة كل منها. الكمية المتاحة = المسجّلة ناقص ما تم الاتفاق عليه أو توريده."
+      <PageHeader eyebrow="بوابة المزارع" title="مخلفاتي" subtitle="كل الإدراجات التي سجّلتها وحالة كل منها. الكمية المتاحة = المسجّلة ناقص ما تم الاتفاق عليه أو توريده."
         actions={<Link to="/farmer/register" className="btn btn-primary"><Camera size={18} />تسجيل مخلفات جديدة</Link>} />
       <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="تصفية حسب الحالة">
         <Pill active={f === 'all'} onClick={() => setF('all')}>الكل (<span className="num">{L.length}</span>)</Pill>

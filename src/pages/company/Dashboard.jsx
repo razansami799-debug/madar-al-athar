@@ -1,16 +1,17 @@
 import { Link } from 'react-router';
-import { PackageSearch, Scale, Layers, Send, FileSignature, Factory, Recycle, PencilRuler, Box, ClipboardList, MapPinned, ArrowLeft } from 'lucide-react';
+import { PackageSearch, Scale, Layers, Send, FileSignature, Factory, Recycle, PencilRuler, Box, ClipboardList, MapPinned, ArrowLeft, Wallet, BadgeCheck, QrCode, MessagesSquare } from 'lucide-react';
 import { useApp } from '../../state/AppState';
-import { Stat, Section, Empty } from '../../components/ui';
-import { RequestBadge } from '../../components/status';
-import { WASTE_MATERIALS, QUALITIES, fmtKg } from '../../data/catalog';
+import { Stat, Section, Empty, SimBadge } from '../../components/ui';
+import { RequestBadge, ProjectBadge } from '../../components/status';
+import { WASTE_MATERIALS, QUALITIES, fmtKg, fmtSAR } from '../../data/catalog';
+
 
 export function WorkflowStrip({ className = '' }) {
   const steps = [
     { icon: Recycle, t: 'المخلفات المتاحة', to: '/company/market' },
     { icon: PencilRuler, t: 'تصميم المنتج', to: '/company/products' },
     { icon: Box, t: 'العرض ثلاثي الأبعاد', to: '/company/products' },
-    { icon: ClipboardList, t: 'طلب التصنيع', to: '/company/projects' },
+    { icon: ClipboardList, t: 'طلبات العملاء', to: '/company/projects' },
     { icon: MapPinned, t: 'التطبيق السياحي', to: '/company/projects' },
   ];
   return (
@@ -40,13 +41,28 @@ export default function CompanyDashboard() {
   const done = state.projects.filter((p) => p.status === 'installed').length;
   const latest = [...avail].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 4);
   const action = R.filter((r) => ['revision', 'delivered'].includes(r.status));
+  // KPIs
+  const receivedKg = R.filter((r) => r.status === 'completed').reduce((s2, r) => s2 + (r.receivedKg || 0), 0);
+  const O = derived.orders;
+  const confirmed = O.filter((o) => ['manufacturing', 'installed'].includes(o.status));
+  // Simulated: 50% advance on confirmed orders in manufacturing, 100% on installed ones.
+  const payments = confirmed.reduce((s2, o) => s2 + (o.status === 'installed' ? o.total : o.total * 0.5), 0);
+  const qr = state.qr || { printed: 0, scans: 0 };
+  const recentOrders = [...O].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 4);
 
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
       <div className="mb-5">
-        <div className="text-gold font-bold text-sm">بوابة الجهات والشركات</div>
-        <h1 className="text-2xl lg:text-3xl font-extrabold text-olive-deep" data-testid="company-welcome">{cp.orgName}</h1>
+        <div className="text-gold font-bold text-sm">بوابة الشركة المصنّعة</div>
+        <h1 className="text-2xl lg:text-3xl font-extrabold text-olive" data-testid="company-welcome">{cp.orgName}</h1>
         <div className="text-sm text-muted">{cp.entityType} · {cp.city} · {cp.specialization}</div>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" data-testid="company-kpis">
+        <Stat icon={Scale} label="إجمالي المخلفات المستلمة" value={fmtKg(receivedKg)} sub="من توريدات مكتملة بالوزن" />
+        <Stat icon={Wallet} label="المدفوعات المتاحة" value={fmtSAR(payments)} sub={<SimBadge>محاكاة</SimBadge>} accent />
+        <Stat icon={BadgeCheck} label="الطلبات المؤكدة" value={confirmed.length.toLocaleString('ar-SA-u-nu-latn')} sub={`من ${O.length} طلب عملاء`} />
+        <Stat icon={QrCode} label="رموز QR مطبوعة / ممسوحة" value={<span className="num">{qr.printed} / {qr.scans}</span>} sub="عدّاد في هذا المتصفح" />
       </div>
 
       <section className="card !bg-olive !border-olive text-white p-5 lg:p-6 flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
@@ -65,6 +81,33 @@ export default function CompanyDashboard() {
         <Stat icon={Send} label="طلبات قيد الرد" value={open.toLocaleString('ar-SA-u-nu-latn')} />
         <Stat icon={FileSignature} label="اتفاقيات جارية" value={agreements.toLocaleString('ar-SA-u-nu-latn')} />
         <Stat icon={Factory} label="مشاريع منفّذة" value={done.toLocaleString('ar-SA-u-nu-latn')} />
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-4 mb-2">
+        <Section title="أحدث طلبات العملاء" action={<Link to="/company/projects" className="text-sm text-olive font-bold">عرض الكل</Link>}>
+          <div className="card divide-y divide-line">
+            {recentOrders.map((o) => (
+              <Link key={o.id} to="/company/projects" className="p-3 flex items-center gap-3 hover:bg-sand-soft text-sm">
+                <img src={o.productObj?.images?.studio || o.productObj?.image} alt="" className="w-11 h-11 rounded-xl object-cover bg-sand-soft shrink-0" />
+                <div className="flex-1 min-w-0"><div className="font-bold truncate">{o.productObj?.name} × <span className="num">{o.units}</span></div><div className="text-xs text-muted truncate">{o.clientName || '—'} · <span className="num">{fmtSAR(o.total)}</span></div></div>
+                <ProjectBadge status={o.status} />
+              </Link>
+            ))}
+            {!recentOrders.length && <div className="p-4 text-sm text-muted">لا توجد طلبات بعد.</div>}
+          </div>
+        </Section>
+        <Section title="رسائل العملاء" action={<Link to="/company/inbox" className="text-sm text-olive font-bold">صندوق الوارد</Link>}>
+          <div className="card divide-y divide-line">
+            {derived.threads.slice(0, 4).map((t) => (
+              <Link key={t.id} to={`/company/inbox?t=${t.id}`} className="p-3 flex items-center gap-3 hover:bg-sand-soft text-sm">
+                <span className="w-10 h-10 rounded-xl border border-gold text-gold grid place-items-center shrink-0"><MessagesSquare size={18} /></span>
+                <div className="flex-1 min-w-0"><div className="font-bold truncate">{t.clientName}</div><div className="text-xs text-muted truncate">{t.last?.text}</div></div>
+                {t.unread.manufacturer > 0 && <span className="min-w-6 h-6 px-1.5 rounded-full bg-gold text-white text-xs font-bold grid place-items-center num">{t.unread.manufacturer}</span>}
+              </Link>
+            ))}
+            {!derived.threads.length && <div className="p-4 text-sm text-muted">لا توجد رسائل.</div>}
+          </div>
+        </Section>
       </div>
 
       {action.length > 0 && (

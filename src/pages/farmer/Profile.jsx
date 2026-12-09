@@ -36,7 +36,7 @@ export default function FarmerProfile() {
   ];
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة المزارعين" title="ملف المزرعة"
+      <PageHeader eyebrow="بوابة المزارع" title="ملف المزرعة"
         actions={!edit && <button className="btn btn-primary" onClick={() => setEdit(true)}><Pencil size={17} />تعديل البيانات</button>} />
       {edit ? (
         <FarmerProfileForm initial={p} submitLabel="حفظ التعديلات" onSubmit={(np) => { actions.saveProfile('farmer', np); setEdit(false); toast('تم تحديث ملف المزرعة'); }} />

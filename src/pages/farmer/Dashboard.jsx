@@ -35,11 +35,12 @@ export default function FarmerDashboard() {
   return (
     <div className="max-w-6xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
       <div className="mb-5">
-        <div className="text-gold font-bold text-sm">بوابة المزارعين</div>
-        <h1 className="text-2xl lg:text-3xl font-extrabold text-olive-deep" data-testid="farmer-welcome">أهلًا، {p.name}</h1>
+        <div className="text-gold font-bold text-sm">بوابة المزارع</div>
+        <h1 className="text-2xl lg:text-3xl font-extrabold text-olive" data-testid="farmer-welcome">أهلًا، {p.name}</h1>
         <div className="flex flex-wrap gap-2 mt-2 text-sm">
           <span className="chip bg-white border border-line"><Sprout size={14} className="text-gold" />{p.farmName}</span>
           <span className="chip bg-white border border-line"><MapPin size={14} className="text-gold" />{place}، {p.city}</span>
+          <Link to="/farmer/farms" className="chip bg-white border border-gold text-olive font-bold" data-testid="farms-chip"><Sprout size={14} className="text-gold" />مزارعي: <span className="num">{derived.farms.length}</span></Link>
         </div>
       </div>
 
