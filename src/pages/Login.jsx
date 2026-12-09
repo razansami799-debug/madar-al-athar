@@ -5,6 +5,7 @@ import MadarLogo from '../components/MadarLogo';
 import { Modal } from '../components/ui';
 import Toasts from '../components/Toasts';
 import { PORTALS } from '../components/Layout';
+import { FARM_CREDIT } from './Landing';
 import { useApp } from '../state/AppState';
 import { DEMO_CREDENTIALS } from '../data/demo';
 import { authProvider, validateNationalId, validateMobile, validateCR, normalizeDigits } from '../lib/auth';
@@ -106,9 +107,10 @@ export default function Login() {
 
   const other = role === 'farmer' ? 'company' : 'farmer';
   const C = COPY[role];
+  const V = '/img/landing/v3-';
   const visual = role === 'farmer'
-    ? { portrait: '/img/landing/portal-farmer-portrait-600.webp 600w, /img/landing/portal-farmer-portrait-900.webp 900w', wide: '/img/landing/portal-farmer-wide-1200.webp', wideSet: '/img/landing/portal-farmer-wide-720.webp 720w, /img/landing/portal-farmer-wide-1200.webp 1200w' }
-    : { portrait: '/img/landing/portal-company-portrait-600.webp 600w, /img/landing/portal-company-portrait-900.webp 900w', wide: '/img/landing/portal-company-wide-1200.webp', wideSet: '/img/landing/portal-company-wide-720.webp 720w, /img/landing/portal-company-wide-1200.webp 1200w' };
+    ? { portrait: `${V}farm-portrait-1000.webp 1000w, ${V}farm-portrait-1500.webp 1500w`, wide: `${V}farm-wide-1200.webp`, wideSet: `${V}farm-wide-1200.webp 1200w, ${V}farm-wide-2000.webp 2000w` }
+    : { portrait: `${V}p02-dining-portrait-900.webp 900w`, wide: `${V}p02-dining-wide-1280.webp`, wideSet: `${V}p02-dining-wide-1280.webp 1280w, ${V}p02-dining-wide-1920.webp 1920w` };
 
   const onVerified = (kind, r, ident) => setVerify({ kind, r, ident });
   const proceed = () => {
@@ -163,6 +165,11 @@ export default function Login() {
             <p className="hidden lg:block text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-tight mt-3 max-w-[16ch]">{C.title}</p>
             <p className="hidden lg:block text-ivory/75 mt-4 max-w-md leading-relaxed font-light">{C.text}</p>
             <div className="hidden lg:block gold-rule w-32 mt-8" />
+            <p className="mt-3 lg:mt-6 text-[10px] lg:text-[11px] text-ivory/60 leading-relaxed">
+              {role === 'farmer'
+                ? <>صورة مزرعة نخيل في منطقة المدينة المنورة: <a href={FARM_CREDIT.source} target="_blank" rel="noopener noreferrer" className="underline">{FARM_CREDIT.author}</a> — <a href={FARM_CREDIT.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline ltr whitespace-nowrap">{FARM_CREDIT.license}</a>، بعد قصّ وتصحيح لوني.</>
+                : <>مظلة شجرة الجريد P02 في جلسة ضيافة — تصميم مدار الأثر (إظهار معماري ثلاثي الأبعاد).</>}
+            </p>
           </div>
         </aside>
       </div>

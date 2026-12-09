@@ -16,15 +16,34 @@ Arabic-first (RTL), React 19 + Vite + Tailwind 4 + Lucide, model-viewer (Three.j
 
 - the official logo;
 - the headline «من أرض المدينة… إلى أثرٍ مستدام» and its supporting line;
-- two portal cards: «بوابة المزارعين» → `/login/farmer` and «بوابة الجهات والشركات» → `/login/company`.
+- two portals: «بوابة المزارعين» → `/login/farmer` and «بوابة الجهات والشركات» → `/login/company`;
+- a one-line photo credit.
 
 No login form appears until a portal is chosen.
 
-**Opening sequence** (GSAP, about 2.6 s, never blocks interaction):
-1. The canvas fades in, and the logo's own infinity curve draws as a faint gold hairline.
-2. The logo's infinity ribbon is revealed by a mask stroked along its centreline, which was fitted to the ribbon's pixels.
-3. The emblem and the name appear.
-4. The headline enters word by word, then the two cards rise.
+**Art direction:**
+- **Background:** warm ivory with a paper grain and faint concentric arch lines.
+- **Portals:** two tall arches, the rounded Hejazi arch with the inner double line of Madinah arcades, not rectangular cards. The arch shape uses container query units, so it stays a true semicircle at every width.
+- **Infinity motif:** one infinity (a lemniscate) ties the two portals together. Its loops sit in the crowns of the two arches and cross in the gap between them, with a gold node at the crossing. Two points of light travel along it continuously, faster while a portal is hovered. It is computed from the arches' real layout boxes, so it follows any screen size.
+- **Typography:** Alexandria (light and semibold) for display and IBM Plex Sans Arabic for body text. Both are substitutes; see *Honest limitations*.
+
+**Imagery** (`public/img/landing/v3-*.webp`):
+- **Farmers:** a real photograph of a date-palm farm in the Madinah region (منطقة المدينة المنورة) by the Saudi Press Agency, licensed CC BY-SA 4.0. The photo was cropped and lightly colour-graded, and the credit is shown on the landing page and the farmer login page. See *Photo credits*.
+- **Companies:** the project's own P02 «مظلة شجرة الجريد» and P01 «مظلة السعفة المنسوجة» renders in a hospitality dining scene (`01_FINAL_RENDERS/*_F_Dining_Under_Shade.png`). The two cross-fade, and a label names the product shown.
+
+**Motion:**
+- **Opening sequence** (GSAP, about 2.6 s, never blocks interaction):
+  1. The logo ribbon is revealed by a mask along its centreline.
+  2. The arches rise while their photographs settle from a slight zoom.
+  3. The infinity draws.
+  4. The headline enters word by word.
+- **While the page is open:** a slow Ken Burns drift on both photographs.
+- **On desktop hover:**
+  - the arch lifts, and its image zooms with cursor parallax;
+  - a soft cursor light follows the pointer, and the inner arch line tightens and turns gold;
+  - the button fills with ivory from the right and its arrow slides;
+  - the other portal dims.
+- **On touch:** a press-scale on the arch and the button.
 
 **How the logo is animated:**
 - The logo is never redrawn. `public/brand/anim/` holds the official artwork split into ribbon, emblem and wordmark pixel layers, which recombine to the original.
@@ -32,18 +51,20 @@ No login form appears until a portal is chosen.
 
 **Behaviour and accessibility:**
 - Any wheel, touch, key or pointer input completes the intro instantly. Return visits play it about 2.6× faster (localStorage flag `madar:intro-seen`).
-- `prefers-reduced-motion` shows everything statically.
-- The cards are real links: keyboard focus ring, Enter, middle-click.
-- On desktop the cards have hover lift, controlled image parallax and a cursor light. On touch screens they work without hover.
-- On mobile the cards stack, and both stay within the first screen down to iPhone SE size.
-
-**Imagery:** the card images are the project's own Blender renders with an olive/gold duotone grade (`public/img/landing/`):
-- farmers: date-palm crowns at dusk;
-- companies: the P02 woven jareed canopy close-up.
-
-No third-party photography is used.
+- `prefers-reduced-motion` turns off the intro, the Ken Burns drift, the cross-fade and the moving light.
+- The portals are real links: keyboard focus ring on the arch, Enter, middle-click.
+- On mobile the two arches stand side by side under a compact header. Both arches and the credit fit in the first screen down to iPhone SE size (375×667).
 
 The login pages (`/login/:role`) use the same imagery in a split layout, with a link back to the portal choice and a link to switch portal. The route guard sends anonymous visitors to the matching login page. Logout returns to `/`.
+
+## Photo credits
+
+| Image | Author / source | Licence | Changes |
+|---|---|---|---|
+| `v3-farm-*.webp`: «مزارع النخيل بمنطقة المدينة المنورة غرب السعودية (2026)» | وكالة الأنباء السعودية (Saudi Press Agency), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%D9%85%D8%B2%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84_%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9_%D8%BA%D8%B1%D8%A8_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9_(2026).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Cropped, resized, light warm grade and sharpening. The modified files are released under CC BY-SA 4.0. |
+| `v3-p01-*`, `v3-p02-*` | Madar Al-Athar project renders (Blender) | Project's own | Cropped and graded. |
+
+The original photo was downloaded from Wikimedia Commons; it is not hot-linked, and no images were taken from Pinterest. The photo shows a farm in the Madinah **region**, not necessarily within the city itself.
 
 ## Demo login (fictional credentials only)
 
@@ -129,8 +150,9 @@ npm run preview    # http://localhost:4173
 
 ## Testing
 
-Playwright (Chromium) was run against `npm run preview`: 78 automated checks, all passing.
-- **Landing:** no form on `/`, the exact headline, the official logo, exactly two portal cards with the specified copy and CTAs, no extra sections, the intro animates and completes, a key press finishes it, it fits one desktop viewport, and both cards are visible in the first mobile screen.
+Playwright (Chromium) was run against `npm run preview`: 83 automated checks, all passing.
+- **Landing:** no form on `/`, the exact headline, the official logo, exactly two portal cards with the specified copy and CTAs, no extra sections, the intro animates and completes, a key press finishes it, it fits one desktop viewport, the farmer arch uses the licensed farm photo and the company arch the P01/P02 renders, all images load, and the headline uses Alexandria.
+- **Mobile landing:** both arches stand side by side and are visible in the first screen; the infinity is drawn with its crossing in the gap between them; the photo credit, with both links, is visible; no horizontal overflow.
 - **Reduced motion:** everything is static and visible.
 - **Login:** each card opens its own login with prefilled demo credentials and a single form; wrong credentials are rejected; the back and switch-portal links work; keyboard Enter on a card works; the guard redirects to the role login.
 - **Farmer journey:** login → profile setup (validation) → dashboard → upload a photo → type, quantity, quality, location → review → listing ID → visible in مخلفاتي with status جديد and 250 kg. No points are awarded on registration.
@@ -151,4 +173,4 @@ Playwright (Chromium) was run against `npm run preview`: 78 automated checks, al
 - The data is single-browser (`localStorage`), with no multi-user backend.
 - The designs are conceptual and need structural and fire-test approval before fabrication. Costs are indicative estimates, not quotations.
 - The renders are Blender Cycles images, not photographs. P02 is inspired by the Lucida Restaurant reed canopies (Shahira Fahmy Architects) and is not a reproduction.
-- The official Al Madinah font file was not supplied, and none exists in the project. The landing page and headings use **Readex Pro** as a clearly labelled substitute, and the UI text uses Tajawal. The font stack already lists `MadinahOfficial` first: set `VITE_CUSTOM_MADINAH_FONT_URL` to the licensed file and it is loaded and used automatically.
+- The official Al Madinah font file was not supplied, and none exists in the project. The landing page uses **Alexandria** for display text and **IBM Plex Sans Arabic** for body text; the rest of the app, including the login pages, uses Readex Pro and Tajawal. All of these are substitutes and are not presented as the official font. The font stack already lists `MadinahOfficial` first: set `VITE_CUSTOM_MADINAH_FONT_URL` to the licensed file and it is loaded and used automatically.
