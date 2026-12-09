@@ -17,7 +17,7 @@ const JOURNEY = [
 
 export default function Home() {
   const { state, derived } = useApp();
-  const hero = PRODUCTS.find((p) => p.code === 'D01');
+  const hero = PRODUCTS.find((p) => p.code === 'P01');
   const available = derived.allPackages.filter((r) => r.status === 'available');
   const availableKg = available.reduce((s, r) => s + Number(r.quantity || 0), 0);
   return (
@@ -37,7 +37,7 @@ export default function Home() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/farmer/register" className="btn btn-primary"><Camera size={18} />تسجيل مخلفات جديدة</Link>
               <Link to="/products" className="btn btn-ghost"><Box size={18} />استكشف المنتجات ثلاثية الأبعاد</Link>
-              <Link to="/ar/d01-palm-shade-pavilion" className="btn btn-gold"><ScanLine size={18} />اعرض المظلة في موقعي</Link>
+              <Link to="/ar/p01-safa-woven-leaf-canopy" className="btn btn-gold"><ScanLine size={18} />اعرض المظلة في موقعي</Link>
             </div>
           </div>
         </div>

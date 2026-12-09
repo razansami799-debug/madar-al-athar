@@ -81,7 +81,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw);
-      if (s && s.version === 3) return s;
+      if (s && s.version === 4) return s;
     }
   } catch {
     /* corrupted storage: start fresh */

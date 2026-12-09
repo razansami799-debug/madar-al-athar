@@ -1,0 +1,25 @@
+{
+ "base": "p02-nakhla-jareed-tree-canopy",
+ "glb": "p02-nakhla-jareed-tree-canopy.glb",
+ "glb_bytes": 6577012,
+ "usdz": "p02-nakhla-jareed-tree-canopy.usdz",
+ "usdz_bytes": 4384403,
+ "dims_m": [
+  6.358,
+  6.346,
+  4.163
+ ],
+ "bbox_min": [
+  -3.18,
+  -3.179,
+  -0.02
+ ],
+ "bbox_max": [
+  3.177,
+  3.168,
+  4.163
+ ],
+ "triangles": 212214,
+ "objects": 10,
+ "removed_below_ground": 1
+}

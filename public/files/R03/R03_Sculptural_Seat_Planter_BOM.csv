@@ -1,9 +1,0 @@
-﻿group,item,material,material_ar,palm_part,qty,volume_m3,mass_kg,size_mm,note
-10 Planter,"Planter base band, date-seed composite",M_DateSeed_Composite,لوح مركب من نوى التمر والألياف,Date seed (Nawa) + fibre,1,0.0051,6.4,1080 x 723 x 40,
-10 Planter,"Planter cladding, vertical palm-leaflet panels",M_PalmFrond_Leaflets,وريقات السعف المتراكبة,Frond (Saaf/Khoos),1,0.0324,5.8,1070 x 710 x 370,
-10 Planter,"Planter top rim, date-seed composite",M_DateSeed_Composite,لوح مركب من نوى التمر والألياف,Date seed (Nawa) + fibre,1,0.0065,8.2,1094 x 740 x 35,
-20 Planting,Palm offshoot planting (by others),M_PalmTree_Frond,سعف نخلة (سياق),Supporting,72,0.0687,0.0,493 x 435 x 271,
-20 Planting,Planting soil (by others),M_Soil,تربة زراعية,Supporting,1,0.0108,0.0,967 x 632 x 20,
-30 Support,Central steel stem on footing (structural design by engineer),M_Steel_White,فولاذ مطلي حراريًا أبيض,Supporting,1,0.0015,11.5,170 x 110 x 110,
-30 Support,Seat carrier plate,M_Steel_White,فولاذ مطلي حراريًا أبيض,Supporting,1,0.0011,8.6,420 x 220 x 12,
-40 Seat,"Sculpted seat shell, date-seed + lif composite",M_DateSeed_Composite,لوح مركب من نوى التمر والألياف,Date seed (Nawa) + fibre,1,0.0461,57.6,1907 x 642 x 92,

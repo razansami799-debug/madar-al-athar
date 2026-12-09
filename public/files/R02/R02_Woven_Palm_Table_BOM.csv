@@ -1,8 +1,0 @@
-﻿group,item,material,material_ar,palm_part,qty,volume_m3,mass_kg,size_mm,note
-10 Top,"Top perimeter ring, bent-laminated palm lumber",M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0028,1.6,802 x 802 x 40,
-10 Top,Under-top support ring,M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0011,0.6,630 x 630 x 22,
-10 Top,"Woven tabletop infill, khoos webbing (radial)",M_PalmFrond_Woven,خوص سعف النخيل المنسوج,Frond (Saaf/Khoos),1,0.0042,1.1,730 x 730 x 10,
-20 Pedestal,Central hub block (concealed steel connector),M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0022,1.3,200 x 124 x 124,
-20 Pedestal,"Curved pedestal support, steam-bent / laminated",M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),8,0.0084,4.7,694 x 266 x 133,
-30 Base,"Circular base plate, laminated",M_PalmTrunk_Planed,خشب جذع النخيل المنشور,Trunk (Jidh'),1,0.0096,5.4,600 x 600 x 35,
-60 Hardware,Floor glide (felt / polymer pad),M_Steel_Bronze,حديد مجلفن مطلي برونزي (مادة مساندة),Supporting,4,0.0,0.1,36 x 36 x 4,

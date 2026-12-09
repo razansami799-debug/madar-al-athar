@@ -1,0 +1,33 @@
+﻿ref,description,unit,qty,rate_SAR,amount_SAR
+A,PALM-DERIVED MATERIALS,,,,
+A1,"Raw jareed from farms, incl. collection - finished 377 kg @ 70% yield",kg,539.24,1.2,647
+A2,Borate + fire-retardant treatment of finished jareed,kg,377.47,3.5,1321
+A3,Lif rope Ø15-18 mm: 5 trunk bands + 2 canopy tie rings,m,98.7,6.0,592
+A4,Lif twine for tying every rod to the steel rings,m²,28.27,7.5,212
+B,STRUCTURE & SUPPORTING MATERIALS,,,,
+B1,"Structural steel, fabricated, HDG + powder-coat (7 items, see schedule)",kg,410.77,16.0,6572
+B2,"RC pad footing 1600 x 1600 x 800, C32/40",m³,2.05,1400.0,2867
+B3,"Limestone base collar, 2 carved half-rings Ø800 > Ø660 x 340",no.,1,1600.0,1600
+B4,Stainless fixings & anchors (see Section 8 schedule),set,1,650.0,650
+C,PROTECTIVE FINISHES,,,,
+C1,UV oil + water-based sealer to all rods (rod surface area),m²,178.82,24.0,4292
+
+,LABOUR,h,,,
+step 1,Collection & sorting of long midribs (≥2.5 m) at farm hubs,h,14,,252
+step 2,"Washing, de-spining, rack drying (14 days elapsed)",h,16,,288
+step 3,"Straightening, end-trimming, borate + FR soak, lap-splicing trunk rods",h,50,,1250
+step 4,Pre-bending flare curves on a radial jig (heat/steam),h,24,,600
+step 5,"Bundling 300 rods around core, tier placement, infill rods (3 crafts x 5 days)",h,120,,3000
+step 5,Cutting and tying 1829 jareed tips into 5 thatch courses (~1.5 min each),h,50,,1250
+step 6,"Lashing trunk bands, tying rods to rings and arms, trimming rim",h,40,,1000
+step 7,Oiling + sealing rods (spray + brush),h,16,,288
+step 8,"Site installation: footing, core erection, rod bundle fitting (4 crew x 1.5 days)",h,48,,1440
+plant,Crane / hiab for steel core + arms (1 day),item,1,1800.0,1800
+plant,"Transport workshop -> site (rods bundled, 1 truck)",item,1,900.0,900
+,DIRECT,SAR,,,30822
+,OVERHEAD,SAR,,,4623
+,CONTINGENCY,SAR,,,3544
+,TOTAL,SAR,,,38989
+,LOW,SAR,,,33141
+,HIGH,SAR,,,46787
+,"All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin."

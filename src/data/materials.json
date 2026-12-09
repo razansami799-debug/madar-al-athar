@@ -149,5 +149,47 @@
   "en": "Graphic BinLabels",
   "process": "",
   "palm": "Date seed (Nawa) + fibre"
+ },
+ "M_PalmJareed_Dark": {
+  "ar": "جريد مشقوق منسوج (لون بني مُزيَّت)",
+  "en": "Split jareed strands, oil-finished brown",
+  "process": "إزالة الخوص والشوك ثم القص والتقويم والمعالجة بالبورات والتجفيف والصنفرة",
+  "palm": "Midrib (Jareed)",
+  "img": "/img/materials/PalmJareed.jpg"
+ },
+ "M_PalmJareed_Aged": {
+  "ar": "جريد مثني بالبخار (بني طبيعي)",
+  "en": "Steam-bent jareed, natural brown",
+  "process": "إزالة الخوص والشوك ثم القص والتقويم والمعالجة بالبورات والتجفيف والصنفرة",
+  "palm": "Midrib (Jareed)",
+  "img": "/img/materials/PalmJareed.jpg"
+ },
+ "M_PalmJareed_Sun": {
+  "ar": "جريد مجفف بالشمس (فاتح)",
+  "en": "Sun-dried jareed, light",
+  "process": "إزالة الخوص والشوك ثم القص والتقويم والمعالجة بالبورات والتجفيف والصنفرة",
+  "palm": "Midrib (Jareed)",
+  "img": "/img/materials/PalmJareed.jpg"
+ },
+ "M_Steel_LifWrapped": {
+  "ar": "هيكل فولاذي مخفي مغلّف بخيط الليف",
+  "en": "Hidden steel frame, lif-twine wrapped",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Steel_PowderCoat_Bronze.jpg"
+ },
+ "M_LimeRender_Beige": {
+  "ar": "لياسة جيرية بيج مع مسحوق نوى التمر",
+  "en": "Beige lime render with date-seed powder",
+  "process": "",
+  "palm": null,
+  "img": "/img/materials/Hijazi_LimePlaster.jpg"
+ },
+ "M_Soil": {
+  "ar": "تربة زراعة الحوض",
+  "en": "Planter soil",
+  "process": "",
+  "palm": null,
+  "color": "#4a3628"
  }
 }

@@ -6,11 +6,7 @@ import { PageHeader, Pill, Tone, Empty } from '../components/ui';
 
 const CATS = [
   { id: 'all', ar: 'الكل' },
-  { id: 'shade', ar: 'مظلات' },
-  { id: 'rest', ar: 'محطات استراحة' },
-  { id: 'seating', ar: 'جلسات وأثاث' },
-  { id: 'screens', ar: 'سواتر وممرات' },
-  { id: 'urban', ar: 'عناصر حضرية' },
+  { id: 'shade', ar: 'مظلات منحوتة' },
 ];
 
 export function ProductCard({ p }) {

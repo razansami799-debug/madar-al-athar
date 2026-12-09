@@ -1,0 +1,39 @@
+﻿ref,description,unit,qty,rate_SAR,amount_SAR
+A,PALM-DERIVED MATERIALS,,,,
+A1,"Raw jareed (midribs) from farms, incl. collection - finished 257 kg @ 70% yield",kg,367.13,1.2,441
+A2,Borate + fire-retardant treatment of finished jareed,kg,256.99,3.5,899
+A3,Lif rope Ø20 mm - drum binding bands (33 m) + rope-equivalent weaving ties,m,89.26,6.0,536
+A4,Lif twine for weaving ties at rib crossings,m²,18.62,15.0,279
+B,STRUCTURE & SUPPORTING MATERIALS,,,,
+B1,"Structural steel, fabricated, HDG + powder-coat (8 items, see schedule)",kg,505.18,16.0,8083
+B2,"RC pad footing Ø2200 x 700, C32/40",m³,2.66,1400.0,3725
+B3,"Limestone plinth 120 mm, 6 segments, Ø3040",m²,7.26,750.0,5444
+B4,"Counter ring 80 mm limestone / date-seed terrazzo, 8 segments",m²,4.58,950.0,4355
+B5,Drum core GRC panels (6 no.) on steel frame,m²,6.08,950.0,5778
+B6,"Trumpet stem shell, double-curved GRC (2 half-shells)",m²,3.1,1400.0,4340
+B7,"Disc cap Ø1500 x 140, GRC over spider plate",no.,1,1800.0,1800
+B8,Lime render + date-seed powder finish to GRC,m²,11.38,85.0,967
+B9,"Planter tray (galv.), soil mix, drip line + 3 young palm offshoots",set,1,1200.0,1200
+B10,Stainless fixings & anchors (see Section 8 schedule),set,1,1150.0,1150
+C,PROTECTIVE FINISHES,,,,
+C1,UV oil + water-based sealer to woven canopy (both faces) and drum rods,m²,42.11,40.0,1684
+
+,LABOUR,h,,,
+step 1,Collection & sorting of jareed at farm hubs,h,10,,180
+step 2,"Washing, de-spining, shade/solar drying (14 days elapsed)",h,12,,216
+step 3,"Splitting strands, straightening, borate + FR dip, conditioning",h,40,,1000
+step 4,Steam-bending 48 drum arch/branch rods + straightening 170 vertical rods; GRC & steel shop coordination,h,22,,550
+step 5,Free-form two-layer weaving of canopy on rib frame (2 weavers x 12 days),h,192,,4800
+step 5,Fitting & lashing drum rods to rings,h,24,,600
+step 6,"Bolting, stem/spider/rib connections, rim lacing, QA torque check",h,30,,900
+step 7,"Sanding, oiling and sealing (2 coats) + curing",h,16,,288
+step 8,"Site installation: footing setting-out, erection, stone & ring fixing (4 crew x 2 days)",h,64,,1920
+plant,Crane / hiab for canopy lift (1 day),item,1,1800.0,1800
+plant,"Transport workshop -> site (1 flatbed, canopy in 2 halves)",item,1,1200.0,1200
+,DIRECT,SAR,,,54136
+,OVERHEAD,SAR,,,8120
+,CONTINGENCY,SAR,,,6226
+,TOTAL,SAR,,,68481
+,LOW,SAR,,,58209
+,HIGH,SAR,,,82178
+,"All amounts in SAR, excluding 15% VAT, design fees, permits and profit margin."

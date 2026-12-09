@@ -7,7 +7,7 @@ import { useApp } from '../state/AppState';
 
 export const NAV = [
   { to: '/farmer', label: 'بوابة المزارع', short: 'المزارع', icon: Tractor },
-  { to: '/companies', label: 'بوابة الشركات', short: 'الشركات', icon: Building2 },
+  { to: '/companies', label: 'بوابة المصنّعين والجهات السياحية', short: 'المصنّعون والجهات', icon: Building2 },
   { to: '/waste', label: 'المخلفات الزراعية', short: 'المخلفات', icon: Recycle },
   { to: '/products', label: 'المنتجات ثلاثية الأبعاد', short: 'المنتجات 3D', icon: Box },
   { to: '/wallet', label: 'محفظة المكافآت', short: 'المحفظة', icon: Wallet },

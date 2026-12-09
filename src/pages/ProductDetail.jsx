@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router';
-import { ScanLine, Download, FileText, Ruler, Clock, Layers, Hammer, StickyNote, Handshake, Box, Image as ImageIcon, PencilRuler, Smartphone } from 'lucide-react';
+import { ScanLine, Download, FileText, Ruler, Clock, Layers, Hammer, StickyNote, Handshake, Box, Image as ImageIcon, PencilRuler, Smartphone, ClipboardList, Factory, Calculator, Palette, Wrench, Leaf } from 'lucide-react';
 import { productById, formatDims, fmtKg, fmtBytes, PALM_PARTS } from '../data/catalog';
 import { DEMO_COMPANIES } from '../data/demo';
 import { useApp } from '../state/AppState';
@@ -9,16 +9,38 @@ import ModelStage from '../components/ModelStage';
 import QR from '../components/QR';
 import { downloadCSV } from '../lib/files';
 
+const MAKE_AR = ['جمع المخلفات الزراعية وفرزها', 'التنظيف والتجفيف', 'معالجة المواد وتحضيرها', 'تشكيل العناصر الإنشائية',
+  'النسج والتجميع', 'التثبيت وربط المكونات', 'تطبيق التشطيبات الواقية', 'التركيب النهائي في الموقع'];
+
 const TABS = [
   { id: '3d', ar: 'النموذج 3D', icon: Box },
   { id: 'images', ar: 'الصور', icon: ImageIcon },
-  { id: 'bom', ar: 'جدول الكميات', icon: Layers },
-  { id: 'drawings', ar: 'الرسومات', icon: PencilRuler },
-  { id: 'assembly', ar: 'التجميع', icon: Hammer },
+  { id: 'specs', ar: 'المواصفات والمواد', icon: ClipboardList },
+  { id: 'drawings', ar: 'الرسومات الفنية', icon: PencilRuler },
+  { id: 'bom', ar: 'جدول الكميات BOQ', icon: Layers },
+  { id: 'make', ar: 'التصنيع والتركيب', icon: Factory },
+  { id: 'cost', ar: 'التكلفة التقديرية', icon: Calculator },
   { id: 'files', ar: 'الملفات', icon: Download },
 ];
 
-const IMG_LABEL = { hero: 'المنظور الرئيسي', closeup: 'لقطة قريبة', context: 'في الموقع', exploded: 'تفكيك المكونات', board: 'لوحة المواد', cutout: 'الصورة المعزولة' };
+const IMG_LABEL = {
+  studio: 'المنتج وحده (خلفية بسيطة)', hero: 'مركّب في وجهة سياحية بالمدينة المنورة', people: 'الزوار يتفاعلون مع المنتج',
+  dining: 'الجلوس وتناول الطعام تحت الظل', closeup: 'تفاصيل ملمس المادة', detail: 'تفاصيل الإنشاء والتركيب',
+  context: 'المنتج في محيطه', exploded: 'تفكيك المكونات', board: 'لوحة المواد', cutout: 'الصورة المعزولة',
+};
+const DRW_LABEL = { plan: 'المسقط الأفقي', front: 'الواجهة الأمامية', side: 'الواجهة الجانبية', section: 'القطاعات', details: 'تفاصيل الوصلات' };
+const sar = (v) => (v == null ? '' : Math.round(v).toLocaleString('en-US'));
+
+function SpecTable({ head, rows, cols }) {
+  return (
+    <div className="card overflow-x-auto">
+      <table className="w-full text-sm" style={{ minWidth: cols || 560 }}>
+        <thead className="bg-sand-soft text-muted"><tr>{head.map((h) => <th key={h} className="p-2.5 text-start ltr">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-line align-top">{r.map((c, j) => <td key={j} className="p-2.5 ltr text-start">{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -34,7 +56,9 @@ export default function ProductDetail() {
   const arUrl = `${window.location.origin}/ar/${p.id}`;
   const totalPalm = palmRows.reduce((s, [, v]) => s + v, 0);
   const totalRaw = Object.values(p.raw || {}).reduce((s, v) => s + v, 0);
-  const images = Object.entries(p.images || {}).filter(([k]) => k !== 'cutout' || !p.images.hero);
+  const ORDER = ['studio', 'hero', 'people', 'dining', 'closeup', 'detail', 'context', 'exploded', 'board', 'cutout'];
+  const images = Object.entries(p.images || {}).filter(([k]) => k !== 'cutout' || !p.images.hero)
+    .sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
 
   const exportBOM = () => downloadCSV(p.bom, [
     { label: 'group', key: 'group' }, { label: 'item', key: 'item' }, { label: 'material', key: 'material' }, { label: 'material_ar', key: 'material_ar' },
@@ -90,6 +114,89 @@ export default function ProductDetail() {
           ) : <Empty title="الصور قيد الإعداد" />)}
           {tab === 'images' && images.length > 0 && <p className="text-xs text-muted mt-2">صور مُصيَّرة من النموذج ثلاثي الأبعاد بمحرك Cycles (Blender) — ليست صورًا فوتوغرافية لمنتج منفَّذ.</p>}
 
+          {tab === 'specs' && (p.spec ? (
+            <div className="space-y-5">
+              <div className="card p-4">
+                <h3 className="font-bold mb-2">فكرة التصميم</h3>
+                <p className="text-sm leading-7">{p.spec.concept_ar}</p>
+                <div className="ltr text-start text-sm text-muted mt-2 space-y-2">{p.spec.concept.map((c) => <p key={c}>{c}</p>)}</div>
+                <p className="text-xs text-muted mt-2 ltr text-start"><b>Reference:</b> {p.spec.reference}</p>
+              </div>
+              <div><h3 className="font-bold mb-2 flex items-center gap-2"><Ruler size={17} className="text-gold" />الأبعاد</h3>
+                <SpecTable head={['Dimension', 'Value']} rows={p.spec.dims} /></div>
+              <div><h3 className="font-bold mb-2 flex items-center gap-2"><Leaf size={17} className="text-gold" />المخلفات الزراعية المستخدمة</h3>
+                <SpecTable head={['Palm residue', 'Source', 'Used for', 'Quantity / unit']} rows={p.spec.waste} cols={760} />
+                <p className="text-xs text-muted mt-1 ltr text-start">{p.spec.waste_note}</p></div>
+              <div><h3 className="font-bold mb-2 flex items-center gap-2"><Layers size={17} className="text-gold" />مواصفات المواد</h3>
+                <SpecTable head={['Component', 'Material', 'Specification', 'Finish', 'Colour']} rows={p.spec.materials} cols={860} /></div>
+              <div><h3 className="font-bold mb-2 flex items-center gap-2"><Palette size={17} className="text-gold" />لوحة ألوان المواد</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{p.spec.palette.map(([n, hx, use]) => (
+                  <div key={n} className="card overflow-hidden"><div className="h-16" style={{ background: hx }} />
+                    <div className="p-2 ltr text-start"><div className="font-bold text-sm">{n}</div><div className="text-xs text-muted">{hx}</div><div className="text-xs mt-1">{use}</div></div></div>))}</div></div>
+              <div><h3 className="font-bold mb-2">الأداء الفني (أهداف تحتاج تحققًا)</h3>
+                <SpecTable head={['Topic', 'Target / note']} rows={p.spec.tech} /></div>
+            </div>
+          ) : <Empty title="المواصفات قيد الإعداد" />)}
+
+          {tab === 'make' && (p.spec ? (
+            <div className="space-y-4">
+              <ol className="grid md:grid-cols-2 gap-3">
+                {p.spec.manufacturing.map((m, i) => (
+                  <li key={m.title} className="card p-4">
+                    <div className="flex items-center gap-2"><span className="w-8 h-8 rounded-full bg-olive text-white grid place-items-center font-bold num shrink-0">{i + 1}</span>
+                      <div><h3 className="font-bold">{MAKE_AR[i] || m.title}</h3><div className="text-xs text-muted ltr text-start">{m.title}</div></div></div>
+                    <div className="text-xs text-gold font-bold mt-1">المدة: <span className="ltr inline-block">{m.duration}</span></div>
+                    <ul className="list-disc ps-5 mt-2 space-y-1 text-sm ltr text-start">{m.steps.map((t) => <li key={t}>{t}</li>)}</ul>
+                  </li>
+                ))}
+              </ol>
+              <div><h3 className="font-bold mb-2 flex items-center gap-2"><Wrench size={17} className="text-gold" />البراغي وتفاصيل الوصلات</h3>
+                <SpecTable head={['Ref', 'Connection', 'Fixing / screw', 'Qty', 'Note']} rows={p.spec.fixings} cols={860} /></div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="card p-4"><h3 className="font-bold mb-2 flex items-center gap-2"><Hammer size={17} className="text-gold" />خطوات التركيب في الموقع</h3>
+                  <ol className="list-decimal ps-5 space-y-1.5 text-sm">{p.assemblyAr.map((t) => <li key={t}>{t}</li>)}</ol></div>
+                <div className="card p-4"><h3 className="font-bold mb-2 flex items-center gap-2"><StickyNote size={17} className="text-gold" />ملاحظات فنية</h3>
+                  <ul className="list-disc ps-5 space-y-1.5 text-sm">{p.notesAr.map((t) => <li key={t}>{t}</li>)}</ul></div>
+              </div>
+            </div>
+          ) : <Empty title="بيانات التصنيع قيد الإعداد" />)}
+
+          {tab === 'cost' && (p.spec ? (
+            <div className="space-y-4">
+              <Notice tone="warn">تكلفة إنتاج <b>تقديرية</b> لوحدة أولى (نموذج أولي) بالريال السعودي، محسوبة من كميات النموذج وأسعار وحدات مفترضة (المدينة المنورة 2026، دون ضريبة القيمة المضافة). ليست عرض سعر.</Notice>
+              <div className="grid sm:grid-cols-3 gap-3">
+                <div className="card p-4"><div className="text-xs text-muted">التكلفة التقديرية</div><div className="text-2xl font-extrabold text-olive-deep num">{sar(p.spec.cost.total)} <span className="text-sm">ر.س</span></div></div>
+                <div className="card p-4"><div className="text-xs text-muted">النطاق المتوقع</div><div className="text-lg font-bold num">{sar(p.spec.cost.low)} – {sar(p.spec.cost.high)}</div></div>
+                <div className="card p-4"><div className="text-xs text-muted">ساعات العمل</div><div className="text-lg font-bold num">{p.spec.cost.labour_hours} ساعة</div></div>
+              </div>
+              <SpecTable head={['Cost element', 'SAR']} rows={[
+                ['Palm-derived materials (jareed, treatment, lif)', sar(p.spec.cost.palm_materials)],
+                ['Structure & supporting materials', sar(p.spec.cost.materials - p.spec.cost.palm_materials)],
+                ['Labour (8 manufacturing steps)', sar(p.spec.cost.labour)],
+                ['Plant & transport', sar(p.spec.cost.plant)],
+                ['Workshop overheads 15%', sar(p.spec.cost.overhead)],
+                ['Contingency 10%', sar(p.spec.cost.contingency)],
+                [<b key="t">ESTIMATED PRODUCTION COST</b>, <b key="v">{sar(p.spec.cost.total)}</b>],
+              ]} />
+              <div><h3 className="font-bold mb-2">العمالة حسب خطوة التصنيع</h3>
+                <SpecTable head={['Step', 'Task', 'Hours', 'SAR']} rows={p.spec.labour.map((l) => [l.step, l.task, l.hours, sar(l.sar)])} cols={700} /></div>
+              <details className="card p-4"><summary className="font-bold cursor-pointer">افتراضات أسعار الوحدات</summary>
+                <ul className="mt-2 text-sm ltr text-start space-y-1">{p.spec.rates.map(([k, v, d]) => <li key={k}>{d}: <b className="num">{v < 1 ? `${Math.round(v * 100)}%` : v}</b></li>)}</ul></details>
+              <p className="text-xs text-muted ltr text-start">{p.spec.vat_note}</p>
+            </div>
+          ) : <Empty title="التكلفة قيد الإعداد" />)}
+
+          {tab === 'bom' && p.spec && (
+            <div className="mb-5">
+              <div className="flex items-center justify-between mb-2"><div className="text-sm text-muted">جدول الكميات BOQ لوحدة واحدة (مواد؛ العمالة في تبويب التكلفة)</div>
+                {p.files.find((f) => f.label.startsWith('BOQ')) && <a className="btn btn-ghost btn-sm" href={p.files.find((f) => f.label.startsWith('BOQ')).path} download><Download size={15} />BOQ CSV</a>}</div>
+              <SpecTable head={['Ref', 'Description', 'Unit', 'Qty', 'Rate', 'Amount (SAR)']} cols={820}
+                rows={p.spec.boq.map((b) => (b.unit ? [b.ref, b.desc, b.unit, b.qty, b.rate, sar(b.amount)] : [<b key="r">{b.ref}</b>, <b key="d">{b.desc}</b>, '', '', '', '']))} />
+              <h3 className="font-bold mt-4 mb-2 text-sm">جدول الحديد</h3>
+              <SpecTable head={['Steel item', 'kg']} rows={[...p.spec.steel, [<b key="s">Total</b>, <b key="k">{p.spec.steel_kg}</b>]]} />
+              <h3 className="font-bold mt-5 mb-1 text-sm">قائمة المكوّنات المستخرجة من النموذج ثلاثي الأبعاد</h3>
+            </div>
+          )}
           {tab === 'bom' && (p.bom.length ? (
             <>
               <div className="flex items-center justify-between mb-2"><div className="text-sm text-muted">{p.bom.length} بندًا · مستخرجة من النموذج ثلاثي الأبعاد (الكتل تقديرية)</div><button className="btn btn-ghost btn-sm" onClick={exportBOM}><Download size={15} />تصدير CSV</button></div>
@@ -114,7 +221,8 @@ export default function ProductDetail() {
           {tab === 'drawings' && (p.drawings.length ? (
             <div className="grid sm:grid-cols-2 gap-3">
               {p.drawings.map((src) => {
-                const label = src.split('/').pop().replace(/\.\w+$/, '').replace(/_/g, ' ');
+                const key = src.split('/').pop().replace(/\.\w+$/, '').split('_').pop();
+                const label = DRW_LABEL[key] || src.split('/').pop().replace(/\.\w+$/, '').replace(/_/g, ' ');
                 return (
                   <button key={src} className="card overflow-hidden text-start bg-white" onClick={() => setLightbox({ src, label })}>
                     <img src={src} alt={label} loading="lazy" className="w-full aspect-[4/3] object-contain bg-white" />
@@ -124,16 +232,6 @@ export default function ProductDetail() {
               })}
             </div>
           ) : <Empty icon={PencilRuler} title="الرسومات قيد الإعداد" text={p.files.some((f) => f.kind === 'pdf') ? 'يمكنك تنزيل ملف PDF من تبويب الملفات.' : 'لم تُولَّد رسومات لهذا المنتج بعد.'} />)}
-
-          {tab === 'assembly' && (
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="card p-4"><h3 className="font-bold mb-2 flex items-center gap-2"><Hammer size={17} className="text-gold" />خطوات التجميع</h3>
-                <ol className="list-decimal ps-5 space-y-1.5 text-sm">{p.assemblyAr.map((s) => <li key={s}>{s}</li>)}</ol></div>
-              <div className="card p-4"><h3 className="font-bold mb-2 flex items-center gap-2"><StickyNote size={17} className="text-gold" />ملاحظات فنية</h3>
-                <ul className="list-disc ps-5 space-y-1.5 text-sm">{p.notesAr.map((s) => <li key={s}>{s}</li>)}</ul></div>
-              {p.manufacturing_en && <div className="card p-4 md:col-span-2"><h3 className="font-bold mb-2">Manufacturing notes (EN)</h3><p className="text-sm ltr text-start whitespace-pre-line">{p.manufacturing_en}</p></div>}
-            </div>
-          )}
 
           {tab === 'files' && (
             <div className="card divide-y divide-line">

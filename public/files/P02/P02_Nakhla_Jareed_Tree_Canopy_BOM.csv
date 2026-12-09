@@ -1,0 +1,12 @@
+﻿group,item,material,material_ar,palm_part,qty,volume_m3,mass_kg,size_mm,note
+10 Foundation,"Base plate 450x450x30 S355, HDG, grouted",M_Steel_Bronze,حديد مجلفن مطلي برونزي (مادة مساندة),Supporting,1,0.0061,47.6,450 x 450 x 30,
+10 Foundation,"RC pad footing 1600x1600x800 (C32/40), 4 x M24 cast-in anchors",M_Concrete_Footing,قاعدة خرسانية مسبقة الصب,Supporting,1,2.0475,4914.1,1600 x 1600 x 800,
+20 Steel core,"Cantilever arms: 8 rolled CHS 60.3x4 + rings CHS 33.7 at R1150/R2150, welded collar, lif-twine wrapped",M_Steel_LifWrapped,فولاذ مغلف بخيط الليف,Supporting,10,0.049,384.5,4334 x 4334 x 2140,
+20 Steel core,"Core column CHS 168.3 x 7.1 S355, HDG + powder coat",M_Steel_Bronze,حديد مجلفن مطلي برونزي (مادة مساندة),Supporting,1,0.0617,484.0,2800 x 168 x 168,
+30 Jareed rods,"Full-length jareed rod 4.0-5.6 m (lap-spliced in trunk), Ø16-25 mm, borate + FR treated",M_PalmJareed_Sun,جريد نخيل طبيعي مجفف,Midrib (Jareed),300,0.3477,180.8,6194 x 6175 x 3843,
+40 Canopy infill,"Canopy infill jareed 1.9-2.4 m, Ø14-22 mm, tied to steel rings",M_PalmJareed,جريد النخيل,Midrib (Jareed),340,0.1928,100.3,6149 x 6061 x 1060,
+45 Thatch courses,"Course hoop: galvanised round bar Ø12 mm, clipped to the 8 arms, lif-wrapped",M_PalmFibre_LifRope,حبال الليف,Fibre (Lif),5,0.0093,6.0,4978 x 4978 x 1114,
+45 Thatch courses,"Thatch course: jareed tips 0.6-0.9 m, Ø10-14 mm, 5 overlapping courses, tied to hoops",M_PalmJareed,جريد النخيل,Midrib (Jareed),1829,0.3601,187.3,6358 x 6346 x 1320,
+50 Lif-rope bands,"Lif-rope Ø15 mm trunk lashing band, 6 turns",M_PalmFibre_LifRope,حبال الليف,Fibre (Lif),5,0.0063,4.1,1799 x 489 x 489,
+50 Lif-rope bands,"Lif-rope Ø17 mm canopy tie ring, 2 turns, lashed to every rod",M_PalmFibre_LifRope,حبال الليف,Fibre (Lif),2,0.0079,5.1,4317 x 4317 x 698,
+60 Base collar,"Base collar: 2 half-rings local limestone, outer Ø800 > Ø660, H340, drained",M_Limestone_Paver,بلاط حجر جيري محلي,Supporting,2,0.1423,327.4,800 x 800 x 340,

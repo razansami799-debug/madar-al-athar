@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, Maximize2, Minimize2, Camera, Pause, Play, ScanLine, CircleAlert, Layers, Loader2 } from 'lucide-react';
+import { RotateCcw, Maximize2, Minimize2, Camera, Pause, Play, ScanLine, CircleAlert, Layers, Loader2, Eye } from 'lucide-react';
 import { downloadBlob } from '../lib/files';
 import { MATERIAL_INFO } from '../data/materials';
+
+// Preset viewing angles (theta = around, phi = from the zenith; radius % of the framed distance)
+export const VIEW_PRESETS = [
+  { id: 'persp', ar: 'منظور', orbit: '45deg 70deg auto', fov: 'auto' },
+  { id: 'front', ar: 'أمامي', orbit: '0deg 88deg auto', fov: 'auto' },
+  { id: 'side', ar: 'جانبي', orbit: '90deg 88deg auto', fov: 'auto' },
+  { id: 'back', ar: 'خلفي', orbit: '180deg 80deg auto', fov: 'auto' },
+  { id: 'top', ar: 'علوي', orbit: '0deg 0.5deg auto', fov: 'auto' },
+  { id: 'below', ar: 'من الأسفل', orbit: '30deg 128deg 55%', fov: 'auto' },
+  { id: 'close', ar: 'تفاصيل قريبة', orbit: '35deg 78deg 45%', fov: '20deg' },
+];
 
 let mvPromise = null;
 export function loadModelViewer() {
@@ -26,6 +37,7 @@ export default function ModelStage({ product, height = 520, onARStatus, showMate
   const [mats, setMats] = useState([]);
   const [activeMat, setActiveMat] = useState(null);
   const [arState, setArState] = useState('not-presenting');
+  const [view, setView] = useState('persp');
 
   useEffect(() => {
     let alive = true;
@@ -73,6 +85,16 @@ export default function ModelStage({ product, height = 520, onARStatus, showMate
     el.cameraTarget = 'auto auto auto';
     el.fieldOfView = 'auto';
     el.jumpCameraToGoal?.();
+    setView('persp');
+  }, []);
+
+  const goView = useCallback((v) => {
+    const el = mv.current; if (!el) return;
+    setRotate(false);
+    el.cameraTarget = 'auto auto auto';
+    el.cameraOrbit = v.orbit;
+    el.fieldOfView = v.fov;
+    setView(v.id);
   }, []);
 
   const toggleFull = useCallback(async () => {
@@ -123,6 +145,9 @@ export default function ModelStage({ product, height = 520, onARStatus, showMate
             auto-rotate-delay="1500"
             rotation-per-second="18deg"
             camera-orbit="45deg 70deg auto"
+            min-camera-orbit="auto 0deg auto"
+            max-camera-orbit="auto 140deg auto"
+            min-field-of-view="12deg"
             shadow-intensity="1"
             shadow-softness="0.8"
             exposure="1.05"
@@ -169,6 +194,15 @@ export default function ModelStage({ product, height = 520, onARStatus, showMate
           <button className="btn btn-ghost btn-sm !px-2.5 shadow-sm" onClick={toggleFull} aria-label="ملء الشاشة" title="ملء الشاشة">{full ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>
           <button className="btn btn-ghost btn-sm !px-2.5 shadow-sm" onClick={shot} disabled={!loaded} aria-label="لقطة شاشة للعرض" title="لقطة شاشة"><Camera size={17} /></button>
         </div>
+        {loaded && (
+          <div className="absolute top-3 left-3 right-16 flex gap-1.5 overflow-x-auto no-print" role="toolbar" aria-label="زوايا العرض">
+            <span className="chip bg-white/90 border border-line text-xs shrink-0"><Eye size={13} />زوايا العرض</span>
+            {VIEW_PRESETS.map((v) => (
+              <button key={v.id} onClick={() => goView(v)} aria-pressed={view === v.id}
+                className={`chip text-xs shrink-0 border shadow-sm ${view === v.id ? 'bg-olive text-white border-olive' : 'bg-white/95 border-line'}`}>{v.ar}</button>
+            ))}
+          </div>
+        )}
         {product.dims && (
           <div className="absolute bottom-3 right-3 chip bg-white/90 border border-line text-ink num">المقاس الحقيقي: {product.dims[0].toFixed(2)} × {product.dims[1].toFixed(2)} × {product.dims[2].toFixed(2)} م</div>
         )}

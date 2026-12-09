@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { Building2, Package, Scale, Handshake, MapPin, Download, CheckCircle2, XCircle, QrCode, Boxes, Filter } from 'lucide-react';
+import { Building2, Package, Scale, Handshake, MapPin, Download, CheckCircle2, XCircle, QrCode, Boxes, Filter, Factory } from 'lucide-react';
 import { useApp } from '../state/AppState';
 import { DEMO_COMPANIES, DEMO_SUPPLIERS } from '../data/demo';
 import { WASTE_MATERIALS, QUALITIES, LOCATIONS, PRODUCTS, productById, fmtKg } from '../data/catalog';
@@ -19,7 +19,7 @@ export default function Companies() {
   const [verifyRec, setVerifyRec] = useState(null);
   const [kg, setKg] = useState('');
   const [instOpen, setInstOpen] = useState(false);
-  const [inst, setInst] = useState({ product: 'D01', site: '', region: 'oyoun', source: '' });
+  const [inst, setInst] = useState({ product: 'P01', site: '', region: 'oyoun', source: '' });
   const [created, setCreated] = useState(null);
 
   const pk = derived.allPackages;
@@ -58,14 +58,14 @@ export default function Companies() {
       material: src?.material || productTopMaterial(inst.product), kg: src?.verifiedKg || 0, verified: Boolean(src),
       date: new Date().toISOString().slice(0, 10), farm: src ? state.farmer.farm : undefined, company: me, source: src?.id,
     });
-    setInstOpen(false); setInst({ product: 'D01', site: '', region: 'oyoun', source: '' });
+    setInstOpen(false); setInst({ product: 'P01', site: '', region: 'oyoun', source: '' });
     setCreated(i);
     toast('تم تأكيد التركيب وإنشاء صفحة القصة ورمز QR');
   };
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
-      <PageHeader eyebrow="بوابة الشركات والجهات السياحية" title="لوحة الجهة"
+      <PageHeader eyebrow="بوابة المصنّعين والجهات السياحية" title="لوحة الجهة"
         subtitle="تصفّح دفعات المخلفات المتاحة، احجزها، وثّق الاستلام بالوزن، واطلب المنتجات، ثم أكّد التركيب لإنشاء قصة سياحية برمز QR."
         actions={<Link to="/products" className="btn btn-primary"><Boxes size={17} />كتالوج المنتجات</Link>}>
         <div className="mt-4 card p-3 flex flex-wrap items-center gap-2">
@@ -83,6 +83,38 @@ export default function Companies() {
         <Stat icon={Handshake} label="طلبات التعاون" value={state.requests.length.toLocaleString('ar-SA-u-nu-latn')} sub={`${state.requests.filter((r) => r.status === 'pending').length} قيد المراجعة`} />
         <Stat icon={QrCode} label="تركيبات بقصص QR" value={state.installations.length.toLocaleString('ar-SA-u-nu-latn')} />
       </div>
+
+      <Section title="جاهزية التصنيع: من مخلفات المزارع إلى المنتج">
+        <p className="text-sm text-muted mb-3">يربط هذا الجدول كمية الجريد التي يحتاجها كل منتج (من جدول الكميات) بدفعات الجريد المتاحة حاليًا في سوق المخلفات. الأرقام تقديرية للتخطيط.</p>
+        <div className="grid md:grid-cols-2 gap-3">
+          {PRODUCTS.filter((p) => p.spec).map((p) => {
+            const need = p.spec.raw_jareed;
+            const have = avail.filter((r) => r.material === 'midribs').reduce((s, r) => s + r.quantity, 0);
+            const pct = need ? Math.min(100, Math.round((have / need) * 100)) : 0;
+            return (
+              <div key={p.code} className="card p-4">
+                <div className="flex items-start gap-3">
+                  {p.images?.studio && <img src={p.images.studio} alt="" className="w-20 h-14 rounded-lg object-cover bg-sand" />}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold">{p.name} <span className="text-xs text-muted num">{p.code}</span></div>
+                    <div className="text-xs text-muted">جريد خام مطلوب: <span className="num">{fmtKg(need)}</span> · المتاح في السوق: <span className="num">{fmtKg(have)}</span></div>
+                  </div>
+                </div>
+                <div className="mt-3 h-2.5 rounded-full bg-sand overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`تغطية الجريد لـ ${p.name}`}>
+                  <div className={`h-full ${pct >= 100 ? 'bg-olive' : 'bg-gold'}`} style={{ width: `${pct}%` }} />
+                </div>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="num">{pct >= 100 ? 'الكمية متوفرة لوحدة واحدة' : `تغطية ${pct}٪ — يلزم ${fmtKg(Math.max(0, need - have))} إضافية`}</span>
+                  <span className="text-muted">التكلفة التقديرية: <span className="num">{Math.round(p.spec.cost.low).toLocaleString('en-US')}–{Math.round(p.spec.cost.high).toLocaleString('en-US')}</span> ر.س</span>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <Link to={`/products/${p.id}`} className="btn btn-ghost btn-sm"><Factory size={15} />خطوات التصنيع والتكلفة</Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Section>
 
       {toVerify.length > 0 && (
         <Section title="توريدات بانتظار توثيق الوزن">

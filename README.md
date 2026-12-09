@@ -2,7 +2,7 @@
 
 > من المخلفات الزراعية إلى أثر سياحي مستدام — From Agricultural Waste to Sustainable Tourism Impact.
 
-Arabic-first (RTL) web MVP that connects **farmers** (palm-waste registration and rewards), **companies / tourism sites** (sourcing, verification, product ordering, installations) and **tourists** (QR stories, 3D and AR) around five palm-waste tourism products (D01–D05) plus three reference reconstructions (R01–R03).
+Arabic-first (RTL) web MVP that connects **farmers** (palm-waste registration and rewards), **companies / tourism sites** (sourcing, verification, product ordering, installations) and **tourists** (QR stories, 3D and AR) around two sculptural palm-waste shade products: **P01 SA'FA Woven Palm-Leaf Canopy** (مظلة السعفة المنسوجة) and **P02 Nakhla Jareed Tree Canopy** (شجرة الجريد). The earlier D01–D05 and R01–R03 models were removed from the site.
 
 ## Run locally
 
@@ -43,8 +43,9 @@ The live version of this table is on the `/status` page, which also tests the vi
 | 6-step waste registration (upload / phone camera / live webcam / samples), farmer correction, confirmation before save | Implemented |
 | Shared state in `localStorage` (records, wallet, vouchers, requests, installations), cross-tab sync, reset | Implemented |
 | Recommendation engine: transparent rules from real model BOMs (coverage 40 + relevance 30 + quality 30) | Implemented (planning score, not a measured accuracy) |
-| 3D viewer: rotate, zoom, pan, auto-rotate, reset, fullscreen, screenshot, loading/error/retry, material highlighting | Implemented (`@google/model-viewer`) |
-| A distinct GLB + USDZ for every product at real metric scale | Implemented (D01–D04, R01–R03); D05 is listed in the Limitations section |
+| 3D viewer: 360° rotate, zoom, pan, auto-rotate, reset, fullscreen, screenshot, 7 camera presets (perspective, front, side, back, top, from below, close detail), loading/error/retry, material highlighting | Implemented (`@google/model-viewer`, Three.js) |
+| Product pages: images (studio, Madinah setting, visitors, dining, close-ups, exploded), specs and materials, colour palette, technical drawings, BOQ, 8-step manufacturing, fixings, indicative cost (SAR), downloads (PDF, DXF, CSV, GLB, USDZ) | Implemented for P01 and P02 |
+| A distinct GLB + USDZ for every product at real metric scale | Implemented (P01, P02) |
 | True AR: WebXR hit-test (Android Chrome + ARCore), Scene Viewer (Android), AR Quick Look (iOS USDZ). Fixed real scale, move and rotate in AR | Device-dependent |
 | Camera-only preview (live camera behind the model, no tracking, no scale), labelled "not AR", composite capture and share | Implemented; needs a camera and HTTPS |
 | Wallet: real deductions, no negative balance, no duplicate active voucher, unique `MDR-XXXX-XXXX` codes (crypto RNG), history, CSV | Implemented |
@@ -104,7 +105,9 @@ The tests were automated with Playwright (Chromium) against `npm run preview`:
 - Product designs are **conceptual** and need structural and engineering approval before fabrication.
 - Masses in the BOMs are estimates from model volumes and assumed densities.
 - Renders come from Blender Cycles. They are **not D5 Render images** and not photos of built products.
-- R01–R03 are conceptual reconstructions from the uploaded reference specifications and videos. R03's dimensions are estimated from video.
+- P01 and P02 are modelled from the two supplied reference images. P02 is inspired by the reed "tree" canopies of Lucida Restaurant (Shahira Fahmy Architects); it is credited as a reference and is not a reproduction.
+- Costs are indicative estimates (SAR, excluding VAT) from assumed 2026 Madinah rates. They are not quotations.
+- People in the renders are stylised, faceless 3D figures, not photographs.
 - The environmental "palm-equivalent" figure assumes 20 kg of residue per palm per year and needs local validation.
 - The official Al Madinah font file was not supplied. Tajawal, Readex Pro and Amiri are open-source substitutes and are never labelled as the official font.
 - Data lives in each visitor's browser (`localStorage`). There is no shared backend.

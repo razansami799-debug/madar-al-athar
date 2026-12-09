@@ -1,0 +1,25 @@
+{
+ "base": "p01-safa-woven-leaf-canopy",
+ "glb": "p01-safa-woven-leaf-canopy.glb",
+ "glb_bytes": 5684464,
+ "usdz": "p01-safa-woven-leaf-canopy.usdz",
+ "usdz_bytes": 3968901,
+ "dims_m": [
+  5.912,
+  3.929,
+  3.767
+ ],
+ "bbox_min": [
+  -2.956,
+  -1.964,
+  0.0
+ ],
+ "bbox_max": [
+  2.956,
+  1.965,
+  3.767
+ ],
+ "triangles": 201214,
+ "objects": 13,
+ "removed_below_ground": 1
+}

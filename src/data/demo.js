@@ -36,7 +36,7 @@ const d = (s) => new Date(s).toISOString();
 
 export function initialState() {
   return {
-    version: 3,
+    version: 4,
     farmer: DEMO_FARMER,
     wallet: {
       balance: 450,
@@ -66,7 +66,7 @@ export function initialState() {
       { id: 'w-2005', owner: 's2', material: 'fronds', quality: 'excellent', quantity: 180, location: 'quba', image: '/img/samples/sample-fronds.jpg', status: 'reserved', buyer: 'c2', createdAt: d('2026-11-18T10:00:00'), demo: true },
     ],
     requests: [
-      { id: 'rq-1', company: 'c2', product: 'D01', message: 'نرغب بدراسة تركيب مظلة في موقع استقبال الزوار.', status: 'pending', createdAt: d('2026-11-30T12:00:00'), demo: true },
+      { id: 'rq-1', company: 'c2', product: 'P02', message: 'نرغب بدراسة بستان من 3 مظلات «النخلة» فوق منطقة المطعم الخارجي.', status: 'pending', createdAt: d('2026-11-30T12:00:00'), demo: true },
     ],
     installations: [],
     settings: { headingEditorial: true, storyShowFarm: false },
@@ -75,14 +75,14 @@ export function initialState() {
 
 // Built-in demo stories: work from any device (no localStorage needed).
 export const DEMO_STORIES = {
-  'demo-d01-oyoun': {
-    id: 'demo-d01-oyoun', product: 'D01', site: 'موقع عرض تجريبي — العيون', region: 'العيون، المدينة المنورة',
+  'demo-p01-oyoun': {
+    id: 'demo-p01-oyoun', product: 'P01', site: 'ساحة عرض تجريبية — العيون', region: 'العيون، المدينة المنورة',
     material: 'midribs', kg: 380, verified: true, demo: true, date: '2026-11-05', ref: 'MDR-ST-2026-0001',
     farm: 'مزرعة خالد التجريبية',
   },
-  'demo-d04-quba': {
-    id: 'demo-d04-quba', product: 'D04', site: 'ممر عرض تجريبي — قباء', region: 'قباء، المدينة المنورة',
-    material: 'fronds', kg: 520, verified: true, demo: true, date: '2026-11-12', ref: 'MDR-ST-2026-0002',
+  'demo-p02-quba': {
+    id: 'demo-p02-quba', product: 'P02', site: 'مطعم خارجي تجريبي — قباء', region: 'قباء، المدينة المنورة',
+    material: 'midribs', kg: 520, verified: true, demo: true, date: '2026-11-12', ref: 'MDR-ST-2026-0002',
     farm: 'مزرعة تجريبية — قباء',
   },
 };
