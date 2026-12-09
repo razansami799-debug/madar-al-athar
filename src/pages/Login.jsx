@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router';
-import { Tractor, Building2, Loader2, ShieldCheck, FlaskConical, ArrowLeft, CircleAlert, IdCard, Smartphone, FileBadge } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams, Link, Navigate, useLocation } from 'react-router';
+import { Tractor, Building2, Loader2, ShieldCheck, FlaskConical, ArrowLeft, ArrowRight, CircleAlert, IdCard, Smartphone, FileBadge, Repeat } from 'lucide-react';
 import MadarLogo from '../components/MadarLogo';
 import { Modal } from '../components/ui';
 import Toasts from '../components/Toasts';
-import { DemoFooter, PORTALS } from '../components/Layout';
+import { PORTALS } from '../components/Layout';
 import { useApp } from '../state/AppState';
 import { DEMO_CREDENTIALS } from '../data/demo';
 import { authProvider, validateNationalId, validateMobile, validateCR, normalizeDigits } from '../lib/auth';
@@ -23,7 +23,7 @@ function Field({ id, label, icon: Icon, value, onChange, error, hint }) {
   );
 }
 
-function PortalCard({ kind, onVerified, highlight }) {
+function PortalCard({ kind, onVerified }) {
   const isFarmer = kind === 'farmer';
   const c = DEMO_CREDENTIALS[kind];
   const [a, setA] = useState(isFarmer ? c.nationalId : c.cr);
@@ -48,7 +48,7 @@ function PortalCard({ kind, onVerified, highlight }) {
 
   const Icon = isFarmer ? Tractor : Building2;
   return (
-    <section id={`portal-${kind}`} className={`card p-5 lg:p-6 flex flex-col ${highlight ? 'ring-2 ring-gold/50' : ''}`} aria-labelledby={`h-${kind}`}>
+    <section id={`portal-${kind}`} className="card p-5 sm:p-7 flex flex-col shadow-[0_30px_80px_-40px_rgba(48,59,33,.45)]" aria-labelledby={`h-${kind}`}>
       <div className="flex items-start gap-3">
         <span className="w-12 h-12 rounded-2xl bg-olive text-white grid place-items-center shrink-0"><Icon size={24} /></span>
         <div className="min-w-0">
@@ -82,11 +82,33 @@ function PortalCard({ kind, onVerified, highlight }) {
   );
 }
 
-export default function Gateway() {
+const COPY = {
+  farmer: {
+    eyebrow: 'بوابة المزارعين',
+    title: 'مخلفات مزرعتك، بداية فرصة جديدة.',
+    text: 'سجّل السعف والجريد والليف ومخلفات التقليم، وتابع طلبات التوريد ومكافآتك من مكانٍ واحد.',
+  },
+  company: {
+    eyebrow: 'بوابة الجهات والشركات',
+    title: 'اكتشف فرص التوريد وصناعة الأثر.',
+    text: 'استكشف المواد المتاحة من مزارع المدينة، أرسل طلبات التوريد، واطّلع على تصاميم P01 وP02.',
+  },
+};
+
+export default function Login() {
+  const { role } = useParams();
   const nav = useNavigate();
-  const [params] = useSearchParams();
+  const loc = useLocation();
   const { actions, session, derived } = useApp();
   const [verify, setVerify] = useState(null);
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [role]);
+  if (role !== 'farmer' && role !== 'company') return <Navigate to="/#roles" replace />;
+
+  const other = role === 'farmer' ? 'company' : 'farmer';
+  const C = COPY[role];
+  const visual = role === 'farmer'
+    ? { portrait: '/img/landing/portal-farmer-portrait-600.webp 600w, /img/landing/portal-farmer-portrait-900.webp 900w', wide: '/img/landing/portal-farmer-wide-1200.webp', wideSet: '/img/landing/portal-farmer-wide-720.webp 720w, /img/landing/portal-farmer-wide-1200.webp 1200w' }
+    : { portrait: '/img/landing/portal-company-portrait-600.webp 600w, /img/landing/portal-company-portrait-900.webp 900w', wide: '/img/landing/portal-company-wide-1200.webp', wideSet: '/img/landing/portal-company-wide-720.webp 720w, /img/landing/portal-company-wide-1200.webp 1200w' };
 
   const onVerified = (kind, r, ident) => setVerify({ kind, r, ident });
   const proceed = () => {
@@ -98,28 +120,52 @@ export default function Gateway() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-sand">
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 lg:px-6 py-8 lg:py-12">
-        <div className="text-center">
-          <MadarLogo variant="full" height={112} />
-          <h1 className="text-2xl lg:text-4xl font-extrabold text-olive-deep mt-4">مرحباً بك في مدار الأثر</h1>
-          <p className="text-muted mt-2 max-w-2xl mx-auto">منصة ربط المخلفات الزراعية بالجهات الصناعية والتصنيعية لإعادة توظيفها.</p>
-        </div>
-
-        {session && (
-          <div className="card-soft p-3 mt-6 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span>أنت مسجّل حاليًا في <b>{PORTALS[session.role].label}</b>.</span>
-            <Link to={`/${session.role}`} className="btn btn-ghost btn-sm">متابعة<ArrowLeft size={15} /></Link>
+    <div className={`min-h-dvh flex flex-col bg-sand ${loc.state?.fromRoles ? 'login-enter' : ''}`}>
+      <div className="flex-1 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        {/* form side (first in RTL = right) */}
+        <main className="order-2 lg:order-1 flex flex-col px-4 sm:px-8 lg:px-14 py-6 lg:py-8">
+          <div className="flex items-center justify-between gap-3">
+            <Link to="/#roles" className="inline-flex items-center gap-2 text-sm font-bold text-olive hover:text-olive-deep min-h-11" data-testid="back-to-roles">
+              <ArrowRight size={17} />العودة لاختيار الدور
+            </Link>
+            <Link to="/" aria-label="مدار الأثر — الصفحة الرئيسية" className="hidden lg:inline"><MadarLogo variant="compact" height={34} /></Link>
           </div>
-        )}
+          <div className="flex-1 flex flex-col justify-center w-full max-w-lg mx-auto py-6 lg:py-10">
+            <p className="text-gold font-semibold text-sm lg:hidden">{C.eyebrow}</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-olive-deep leading-snug lg:hidden mb-5">{C.title}</h1>
+            <h1 className="hidden lg:block sr-only">{`تسجيل الدخول — ${PORTALS[role].label}`}</h1>
+            {session && (
+              <div className="card-soft p-3 mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span>أنت مسجّل حاليًا في <b>{PORTALS[session.role].label}</b>.</span>
+                <Link to={`/${session.role}`} className="btn btn-ghost btn-sm">متابعة<ArrowLeft size={15} /></Link>
+              </div>
+            )}
+            <PortalCard key={role} kind={role} onVerified={onVerified} />
+            <Link to={`/login/${other}`} className="mt-5 self-center inline-flex items-center gap-2 text-sm text-muted hover:text-olive min-h-11" data-testid="switch-role">
+              <Repeat size={15} />لست {role === 'farmer' ? 'مزارعًا' : 'جهة أو شركة'}؟ انتقل إلى {PORTALS[other].label}
+            </Link>
+          </div>
+          <p className="text-[11px] text-muted text-center flex items-center justify-center gap-1.5">
+            <FlaskConical size={12} className="text-gold" />نسخة عرض تجريبية — البيانات محفوظة في هذا المتصفح فقط. <Link to="/status" className="underline">الحدود</Link>
+          </p>
+        </main>
 
-        <div className="grid md:grid-cols-2 gap-4 lg:gap-6 mt-8">
-          <PortalCard kind="farmer" onVerified={onVerified} highlight={params.get('portal') === 'farmer'} />
-          <PortalCard kind="company" onVerified={onVerified} highlight={params.get('portal') === 'company'} />
-        </div>
-      </main>
-      <DemoFooter />
-
+        {/* visual side */}
+        <aside className="order-1 lg:order-2 relative overflow-hidden bg-olive-deep text-ivory min-h-[190px] sm:min-h-[240px] lg:min-h-0 cine" aria-label={C.eyebrow}>
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={visual.portrait} sizes="52vw" />
+            <img src={visual.wide} srcSet={visual.wideSet} sizes="100vw" alt="" className="absolute inset-0 w-full h-full object-cover login-visual" width="1200" height="675" />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1f2614] via-[#263019]/70 to-[#263019]/20" />
+          <div className="relative h-full flex flex-col justify-end p-5 sm:p-8 lg:p-14">
+            <Link to="/" aria-label="مدار الأثر — الصفحة الرئيسية" className="lg:hidden absolute top-4 left-4"><MadarLogo variant="compact" onDark height={24} /></Link>
+            <p className="eyebrow">{C.eyebrow}</p>
+            <p className="hidden lg:block text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-tight mt-3 max-w-[16ch]">{C.title}</p>
+            <p className="hidden lg:block text-ivory/75 mt-4 max-w-md leading-relaxed font-light">{C.text}</p>
+            <div className="hidden lg:block gold-rule w-32 mt-8" />
+          </div>
+        </aside>
+      </div>
       <Modal open={Boolean(verify)} onClose={() => setVerify(null)} title={verify?.kind === 'farmer' ? 'تأكيد الهوية — محاكاة' : 'التحقق من السجل التجاري — محاكاة'}>
         {verify && (
           <div className="space-y-4 text-sm">

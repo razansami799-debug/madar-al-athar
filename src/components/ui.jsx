@@ -19,10 +19,10 @@ export function Tone({ tone = 'olive', children, className = '', ...rest }) {
 export function PageHeader({ eyebrow, title, subtitle, actions, children }) {
   return (
     <header className="mb-6 lg:mb-8">
-      {eyebrow && <div className="text-gold font-bold text-sm mb-1">{eyebrow}</div>}
+      {eyebrow && <div className="text-gold font-bold text-sm mb-1 flex items-center gap-2"><span className="w-6 h-px bg-gold/70" aria-hidden="true" />{eyebrow}</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl lg:text-4xl font-extrabold text-olive-deep">{title}</h1>
+          <h1 className="font-display text-2xl lg:text-[2.4rem] font-semibold text-olive-deep leading-snug">{title}</h1>
           {subtitle && <p className="text-muted mt-2 max-w-3xl">{subtitle}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

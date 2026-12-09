@@ -10,9 +10,42 @@ One platform, two portals, one connected agricultural-waste marketplace:
 
 Arabic-first (RTL), React 19 + Vite + Tailwind 4 + Lucide, model-viewer (Three.js) for 3D/AR.
 
-## Demo login (fictional credentials only)
+## Landing page
 
-The site opens directly on the login gateway, which offers two options:
+`/` is a single-viewport landing page (`src/pages/Landing.jsx`). It contains only:
+
+- the official logo;
+- the headline «من أرض المدينة… إلى أثرٍ مستدام» and its supporting line;
+- two portal cards: «بوابة المزارعين» → `/login/farmer` and «بوابة الجهات والشركات» → `/login/company`.
+
+No login form appears until a portal is chosen.
+
+**Opening sequence** (GSAP, about 2.6 s, never blocks interaction):
+1. The canvas fades in, and the logo's own infinity curve draws as a faint gold hairline.
+2. The logo's infinity ribbon is revealed by a mask stroked along its centreline, which was fitted to the ribbon's pixels.
+3. The emblem and the name appear.
+4. The headline enters word by word, then the two cards rise.
+
+**How the logo is animated:**
+- The logo is never redrawn. `public/brand/anim/` holds the official artwork split into ribbon, emblem and wordmark pixel layers, which recombine to the original.
+- The untouched `madar-logo-full.webp` settles on top at the end.
+
+**Behaviour and accessibility:**
+- Any wheel, touch, key or pointer input completes the intro instantly. Return visits play it about 2.6× faster (localStorage flag `madar:intro-seen`).
+- `prefers-reduced-motion` shows everything statically.
+- The cards are real links: keyboard focus ring, Enter, middle-click.
+- On desktop the cards have hover lift, controlled image parallax and a cursor light. On touch screens they work without hover.
+- On mobile the cards stack, and both stay within the first screen down to iPhone SE size.
+
+**Imagery:** the card images are the project's own Blender renders with an olive/gold duotone grade (`public/img/landing/`):
+- farmers: date-palm crowns at dusk;
+- companies: the P02 woven jareed canopy close-up.
+
+No third-party photography is used.
+
+The login pages (`/login/:role`) use the same imagery in a split layout, with a link back to the portal choice and a link to switch portal. The route guard sends anonymous visitors to the matching login page. Logout returns to `/`.
+
+## Demo login (fictional credentials only)
 
 | Portal | Field 1 | Field 2 |
 |---|---|---|
@@ -96,8 +129,10 @@ npm run preview    # http://localhost:4173
 
 ## Testing
 
-Playwright (Chromium) was run against `npm run preview`: 58 automated checks, all passing.
-- **Gateway:** exactly two portals, prefilled demo credentials, wrong credentials rejected, route guards.
+Playwright (Chromium) was run against `npm run preview`: 78 automated checks, all passing.
+- **Landing:** no form on `/`, the exact headline, the official logo, exactly two portal cards with the specified copy and CTAs, no extra sections, the intro animates and completes, a key press finishes it, it fits one desktop viewport, and both cards are visible in the first mobile screen.
+- **Reduced motion:** everything is static and visible.
+- **Login:** each card opens its own login with prefilled demo credentials and a single form; wrong credentials are rejected; the back and switch-portal links work; keyboard Enter on a card works; the guard redirects to the role login.
 - **Farmer journey:** login → profile setup (validation) → dashboard → upload a photo → type, quantity, quality, location → review → listing ID → visible in مخلفاتي with status جديد and 250 kg. No points are awarded on registration.
 - **Company journey (second tab, same browser):** login → company setup → the marketplace shows the farmer's listing with the actual uploaded image → filters → a 300 kg request is blocked → a 200 kg request is sent.
 - **Transaction:**
@@ -116,4 +151,4 @@ Playwright (Chromium) was run against `npm run preview`: 58 automated checks, al
 - The data is single-browser (`localStorage`), with no multi-user backend.
 - The designs are conceptual and need structural and fire-test approval before fabrication. Costs are indicative estimates, not quotations.
 - The renders are Blender Cycles images, not photographs. P02 is inspired by the Lucida Restaurant reed canopies (Shahira Fahmy Architects) and is not a reproduction.
-- The official Al Madinah font file was not supplied; Tajawal is used as a substitute until it is.
+- The official Al Madinah font file was not supplied, and none exists in the project. The landing page and headings use **Readex Pro** as a clearly labelled substitute, and the UI text uses Tajawal. The font stack already lists `MadinahOfficial` first: set `VITE_CUSTOM_MADINAH_FONT_URL` to the licensed file and it is loaded and used automatically.

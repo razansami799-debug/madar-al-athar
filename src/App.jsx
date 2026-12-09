@@ -2,7 +2,8 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router';
 import { Loader2 } from 'lucide-react';
 import PortalLayout, { PublicLayout } from './components/Layout';
-import Gateway from './pages/Gateway';
+import Landing from './pages/Landing';
+const Login = lazy(() => import('./pages/Login'));
 
 const FarmerSetup = lazy(() => import('./pages/farmer/Setup'));
 const FarmerDashboard = lazy(() => import('./pages/farmer/Dashboard'));
@@ -35,7 +36,9 @@ export default function App() {
   return (
     <Suspense fallback={<Fallback />}>
       <Routes>
-        <Route index element={<Gateway />} />
+        <Route index element={<Landing />} />
+        <Route path="login/:role" element={<Login />} />
+        <Route path="login" element={<Navigate to="/#roles" replace />} />
 
         <Route path="farmer" element={<PortalLayout role="farmer" />}>
           <Route index element={<FarmerDashboard />} />

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { NavLink, Link, Outlet, Navigate, useLocation, useNavigate } from 'react-router';
 import { Home, Camera, Recycle, Handshake, Wallet, Sprout, Box, Factory, Building2, LogOut, FlaskConical } from 'lucide-react';
 import MadarLogo from './MadarLogo';
@@ -45,9 +45,11 @@ export default function PortalLayout({ role }) {
   const loc = useLocation();
   const nav = useNavigate();
   const { session, derived, actions, storageError } = useApp();
+  const leaving = useRef(false);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [loc.pathname]);
 
-  if (session?.role !== role) return <Navigate to="/" replace />;
+  // While logging out, let the navigation to the role selection win over the guard.
+  if (session?.role !== role) return leaving.current ? null : <Navigate to={`/login/${role}`} replace />;
   const profile = role === 'farmer' ? derived.farmerProfile : derived.companyProfile;
   const onSetup = loc.pathname === `/${role}/setup`;
   if (!profile && !onSetup) return <Navigate to={`/${role}/setup`} replace />;
@@ -58,12 +60,12 @@ export default function PortalLayout({ role }) {
     company: derived.companyRequests.filter((r) => ['revision', 'delivered'].includes(r.status)).length,
   };
   const who = role === 'farmer' ? profile?.name : profile?.orgName;
-  const logout = () => { nav('/', { replace: true }); actions.logout(); };
+  const logout = () => { leaving.current = true; nav('/#roles', { replace: true }); actions.logout(); };
   const showNav = Boolean(profile) && !onSetup;
 
   return (
     <div className="min-h-dvh flex flex-col overflow-x-clip">
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-line portal-header">
         <div className="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center gap-3">
           <Link to={`/${role}`} className="shrink-0" aria-label="الرئيسية">
             <span className="hidden sm:inline"><MadarLogo variant="compact" height={40} /></span>
@@ -74,7 +76,7 @@ export default function PortalLayout({ role }) {
             <nav className="hidden lg:flex items-center gap-0.5 text-[0.9rem] ms-2" aria-label="التنقل الرئيسي">
               {P.nav.map(({ to, label, short, icon: Icon, end, badge }) => (
                 <NavLink key={to} to={to} end={end} title={label} aria-label={label}
-                  className={({ isActive }) => `relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl font-bold whitespace-nowrap transition-colors ${isActive ? 'bg-olive text-white' : 'text-ink hover:bg-sand'}`}>
+                  className={({ isActive }) => `relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl font-bold whitespace-nowrap transition-colors ${isActive ? 'bg-olive-deep text-ivory shadow-[inset_0_-2px_0_var(--color-gold)]' : 'text-ink hover:bg-sand'}`}>
                   <Icon size={16} />{short}
                   {badge && badges[badge] > 0 && <span className="min-w-5 h-5 px-1 rounded-full bg-gold text-white text-[11px] grid place-items-center num">{badges[badge]}</span>}
                 </NavLink>
@@ -120,7 +122,7 @@ export function PublicLayout() {
         <header className="bg-white/95 border-b border-line">
           <div className="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
             <Link to="/" aria-label="مدار الأثر"><MadarLogo variant="compact" height={40} /></Link>
-            <Link to="/" className="btn btn-ghost btn-sm">تسجيل الدخول</Link>
+            <Link to="/#roles" className="btn btn-ghost btn-sm">تسجيل الدخول</Link>
           </div>
         </header>
       )}
